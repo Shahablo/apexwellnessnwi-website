@@ -10,7 +10,7 @@ export const visitDetails = Object.freeze({
   directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=8550%20Broadway%2C%20Suite%20B%2C%20Merrillville%2C%20IN%2046410',
   quickAnswers: [
     { question: 'Where will visits take place?', answer: `At 8550 Broadway, Suite B, Merrillville, IN 46410. Visits are in person. ${bookingStatus}`, bookOnline: true },
-    { question: 'Will Apex offer telehealth at launch?', answer: 'No. Visits are in person.' },
+    { question: 'Does Apex offer telehealth?', answer: 'No. Visits are in person.' },
     { question: 'What will care cost, and is insurance accepted?', answer: 'Apex is planning a cash-pay model. Final prices will be published on the Pricing page, with package inclusions and any separate costs explained.' }
   ],
   planningLinks: [

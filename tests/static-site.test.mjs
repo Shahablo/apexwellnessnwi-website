@@ -528,7 +528,7 @@ test('the confirmed clinic identity and owner-confirmed hours appear consistentl
   const thanksgivingClosure = [
     { '@type': 'OpeningHoursSpecification', validFrom: '2026-11-26', validThrough: '2026-11-26', opens: '00:00', closes: '00:00' },
   ];
-  const footerHours = '<p class="footer-hours"><strong>Hours from November 20</strong><br>Wednesday, Thursday and Friday: 11 a.m. to 5 p.m.<br>Saturday: 9 a.m. to 1 p.m.<br>Closed Sunday through Tuesday.<br>Closed Thanksgiving Day, November 26.</p>';
+  const footerHours = '<p class="footer-hours"><strong>Hours</strong><br>Wednesday, Thursday and Friday: 11 a.m. to 5 p.m.<br>Saturday: 9 a.m. to 1 p.m.<br>Closed Sunday through Tuesday.<br>Closed Thanksgiving Day, November 26.</p>';
   for (const [slug, html] of htmlBySlug) {
     assert.ok(html.includes(footerHours), `${slug} footer needs the confirmed clinic hours`);
     assert.ok(html.includes(site.address.label), `${slug} needs the confirmed address`);
@@ -983,10 +983,10 @@ test('no generated page, guide answer or email still says scheduling or booking 
   }
 
   // Clinic hours where the site talks about visiting or booking.
-  const hours = '<strong>Hours from November 20</strong><br>Wednesday, Thursday and Friday: 11 a.m. to 5 p.m.<br>Saturday: 9 a.m. to 1 p.m.<br>Closed Sunday through Tuesday.<br>Closed Thanksgiving Day, November 26.';
+  const hours = '<strong>Hours</strong><br>Wednesday, Thursday and Friday: 11 a.m. to 5 p.m.<br>Saturday: 9 a.m. to 1 p.m.<br>Closed Sunday through Tuesday.<br>Closed Thanksgiving Day, November 26.';
   assert.ok(htmlBySlug.get('/plan-your-visit/').includes(`<div class="visit-fact"><p class="clinic-hours">${hours}</p></div>`), 'Plan Your Visit lists the hours');
-  assert.match(htmlBySlug.get('/merrillville/'), /<dt>Hours from November 20<\/dt><dd>Wednesday, Thursday and Friday: 11 a\.m\. to 5 p\.m\.<br>Saturday: 9 a\.m\. to 1 p\.m\.<br>Closed Sunday through Tuesday\.<br>Closed Thanksgiving Day, November 26\.<\/dd>/);
-  assert.match(htmlBySlug.get('/faq/'), /Hours from November 20: Wednesday, Thursday and Friday, 11 a\.m\. to 5 p\.m\. Saturday, 9 a\.m\. to 1 p\.m\. Closed Sunday through Tuesday\. Closed Thanksgiving Day, November 26\./);
+  assert.match(htmlBySlug.get('/merrillville/'), /<dt>Hours<\/dt><dd>Wednesday, Thursday and Friday: 11 a\.m\. to 5 p\.m\.<br>Saturday: 9 a\.m\. to 1 p\.m\.<br>Closed Sunday through Tuesday\.<br>Closed Thanksgiving Day, November 26\.<\/dd>/);
+  assert.match(htmlBySlug.get('/faq/'), /Hours: Wednesday, Thursday and Friday, 11 a\.m\. to 5 p\.m\. Saturday, 9 a\.m\. to 1 p\.m\. Closed Sunday through Tuesday\. Closed Thanksgiving Day, November 26\./);
 });
 
 test('new booking and offer copy follows the public-copy rules', () => {

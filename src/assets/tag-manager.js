@@ -22,6 +22,9 @@ document.addEventListener('click', function (event) {
   window.dataLayer.push({ event: link.hasAttribute('data-book-online') ? 'apex_book_online_click' : 'apex_call_click' });
 });
 
+// Since November 30, 2026 every other Book online link on the site opens a booking page's embedded scheduler
+// (data-booking-link). Those clicks are navigation, not conversions: the conversion is the first click into the
+// scheduler below, so a visitor who clicks Book online and then starts booking counts once, not twice.
 // Booking pages embed Tebra's scheduler in a frame (#schedule). A frame from another site cannot report its
 // clicks, but when a visitor clicks into it, focus moves into the frame and this window blurs. The first time
 // that happens on a page counts once as apex_book_online_click, the same Google Ads conversion as a Book online

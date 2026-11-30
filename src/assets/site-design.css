@@ -598,9 +598,11 @@ h1,h2,h3{letter-spacing:-.042em}
 /* Embedded Tebra scheduler on the booking pages (#schedule). The frame scrolls inside itself; its height leaves room for the page header. */
 .booking-scheduler{background:#fffdf8;border-bottom:1px solid var(--color-border);scroll-margin-top:0}
 .booking-scheduler-inner{padding-block:clamp(1.5rem,2.6vw,2.4rem)}
-.booking-scheduler-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3rem 1.5rem;margin-bottom:1rem}
+/* Heading names the service being booked (November 30, 2026); Book online links from other pages land here. */
+.booking-scheduler-head{margin-bottom:1rem;max-width:52rem}
 .booking-scheduler h2{margin:0;color:var(--color-ink);font:400 clamp(2rem,3.2vw,2.8rem)/1.05 var(--font-display);letter-spacing:-.025em}
-.booking-scheduler-head p{margin:0;color:var(--color-muted);font-size:1rem;line-height:1.5}
+.booking-scheduler-head p{margin:.45rem 0 0;color:var(--color-muted);font-size:1rem;line-height:1.5}
+.booking-scheduler-head .booking-scheduler-offer{color:var(--color-ink);font-size:.95rem}
 .booking-frame{border:1px solid var(--color-border);border-top:3px solid #a46d4b;background:#fff;box-shadow:0 1rem 2.4rem #183d3614}
 .booking-frame iframe{display:block;width:100%;height:max(34rem,min(46rem,calc(100vh - 9rem)));border:0;background:#fff}
 .booking-frame-note{margin:.85rem 0 0;color:var(--color-muted);font-size:.85rem;line-height:1.6;max-width:none}
@@ -648,6 +650,8 @@ h1,h2,h3{letter-spacing:-.042em}
   .booking-bar-call{display:inline-flex;align-items:center;justify-content:center;min-width:4.75rem;padding:0 1rem;border:1px solid #f6f4ed99;color:#fff;font-size:1rem;font-weight:700;text-decoration:none}
   .booking-scheduler-inner{padding-block:1.25rem 1.5rem}
   .booking-scheduler-head{margin-bottom:.75rem}
+  .booking-scheduler h2{font-size:1.75rem}
+  .booking-scheduler-head p{font-size:.95rem}
   .booking-frame iframe{height:max(30rem,min(44rem,calc(100svh - 11rem)))}
   body.scheduler-in-view .booking-bar{display:none}
   .landing-page .footer-grid{gap:1.4rem 1rem}

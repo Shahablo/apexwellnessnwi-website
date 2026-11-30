@@ -149,6 +149,32 @@ assert.ok(existsSync(publicRoot), "public/ is missing; run `node scripts/build.m
 
 // /founding-patients/ and the four ad booking pages: short landing header, booking announcement, no site navigation.
 const bookingSlugs = new Set(Object.values(pages).filter((page) => page.landing).map((page) => page.slug));
+// Owner request November 30, 2026: every Book online link opens an embedded scheduler on this site, on the booking
+// page for the service the visitor is reading about. Care pages, their sub-pages and articles about that care open
+// the matching /book/ page; every other page opens the general booking page. Booking pages jump to their own calendar.
+const serviceBookingPages = {
+  '/weight-management/': '/book/weight-loss/',
+  '/blog/medical-weight-management-what-it-means/': '/book/weight-loss/',
+  '/blog/midwest-obesity-map-merrillville/': '/book/weight-loss/',
+  '/mens-hormone-health/': '/book/hormone-health/',
+  '/blog/movember-mens-health-merrillville/': '/book/hormone-health/',
+  '/womens-midlife-care/': '/book/womens-midlife/',
+  '/womens-hormone-replacement-therapy/': '/book/womens-midlife/',
+  '/blog/menopause-symptoms-more-than-hot-flashes/': '/book/womens-midlife/',
+  '/blog/womens-midlife-care-merrillville-conversation/': '/book/womens-midlife/',
+  '/hair-loss-care/': '/book/hair-loss/',
+  '/peptide-therapy/': '/book/peptide-therapy/',
+  '/peptide-therapy/bpc-157/': '/book/peptide-therapy/',
+  '/peptide-therapy/tb-500/': '/book/peptide-therapy/',
+  '/peptide-therapy/wolverine-stack/': '/book/peptide-therapy/',
+  '/peptide-therapy/sermorelin/': '/book/peptide-therapy/',
+  '/peptide-therapy/gonadorelin/': '/book/peptide-therapy/'
+};
+const expectedBookingPage = (slug) => (bookingSlugs.has(slug) ? slug : serviceBookingPages[slug] ?? '/founding-patients/');
+const expectedBookOnlineHref = (slug) => (bookingSlugs.has(slug) ? '#schedule' : `${expectedBookingPage(slug)}#schedule`);
+const onSiteBookOnline = (slug, className = '') => bookingSlugs.has(slug)
+  ? `<a${className ? ` class="${className}"` : ''} href="#schedule">Book online</a>`
+  : `<a${className ? ` class="${className}"` : ''} href="${expectedBookingPage(slug)}#schedule" data-booking-link>Book online</a>`;
 const adBookingSlugs = ['/book/weight-loss/', '/book/hormone-health/', '/book/womens-midlife/', '/book/hair-loss/', '/book/peptide-therapy/'];
 
 const htmlBySlug = new Map();
@@ -721,7 +747,7 @@ test('homepage replaces the generic introduction with one staff-neutral approach
 test('homepage names the care and location, shows it is open and offers online booking', async () => {
   const home = htmlBySlug.get('/');
   assert.match(home, /<meta name="description" content="[^"]*peptide care in Merrillville, Indiana\. Now open at 8550 Broadway, Suite B\. Book online or call \(219\) 525-5100\.">/);
-  assert.match(home, /<div class="hero-actions"><a class="button" href="https:\/\/d2oe0ra32qx05a\.cloudfront\.net\/\?practiceKey=k_1_117405"[^>]*data-book-online>Book online<span class="visually-hidden"> \(opens a new tab\)<\/span><\/a><a class="button-secondary hero-call" href="tel:\+12195255100">Call \(219\) 525-5100<\/a><a class="hero-explore" href="#care-areas">Explore care areas /);
+  assert.ok(home.includes('<div class="hero-actions"><a class="button" href="/founding-patients/#schedule" data-booking-link>Book online</a><a class="button-secondary hero-call" href="tel:+12195255100">Call (219) 525-5100</a><a class="hero-explore" href="#care-areas">Explore care areas '), 'home hero Book online opens the general booking calendar');
   assert.match(home, /<h3>Book when you are ready\.<\/h3><p>Online booking is open\. Book online or call \(219\) 525-5100\.<\/p>/);
   assert.equal(site.launch.date, '2026-11-20');
   assert.match(home, /Now open in Merrillville · Northwest Indiana/);
@@ -741,7 +767,8 @@ test('homepage names the care and location, shows it is open and offers online b
       continue;
     }
     assert.match(html, /class="announcement-copy">Now open in Merrillville · Northwest Indiana/, `${slug} shows the opening date`);
-    assert.match(html, /class="announcement-cta" href="\/founding-patients\/">Book online/, `${slug} announcement links to the booking page`);
+    assert.ok(html.includes(`class="announcement-cta" href="${expectedBookOnlineHref(slug)}" data-booking-link>Book online <span aria-hidden="true">↗</span></a>`), `${slug} announcement opens its booking calendar`);
+    assert.ok(html.includes(`<a class="nav-cta" href="${expectedBookOnlineHref(slug)}" data-booking-link>Book online</a>`), `${slug} header Book online opens its booking calendar`);
     assert.doesNotMatch(html, /Join the Launch List|Get opening updates/, `${slug} must not invite people to the removed Launch List signup`);
   }
   const css = await readFile(join(publicRoot, 'assets', 'site-design.css'), 'utf8');
@@ -866,6 +893,16 @@ const offerBandPages = new Set(['/weight-management/', '/hormone-care-merrillvil
 // The booking pages embed Tebra's hosted scheduler (owner request November 28, 2026): Google Ads will not send
 // ad clicks straight to Tebra. One frame per booking page, right after the offer, with the exact booking address,
 // no referrer, an accessible title and the new-tab link and phone number underneath as a fallback.
+// Heading above each calendar names the service (owner request November 30, 2026).
+const schedulerHeadings = {
+  '/founding-patients/': 'Book your first visit',
+  '/book/weight-loss/': 'Book your medical weight loss visit',
+  '/book/hormone-health/': 'Book your men’s hormone health visit',
+  '/book/womens-midlife/': 'Book your perimenopause and menopause visit',
+  '/book/hair-loss/': 'Book your hair-loss visit',
+  '/book/peptide-therapy/': 'Book your peptide therapy visit'
+};
+
 function assertEmbeddedScheduler(slug, main) {
   const frames = startTags(main, 'iframe');
   assert.equal(frames.length, 1, slug + ' has one embedded scheduler');
@@ -877,37 +914,50 @@ function assertEmbeddedScheduler(slug, main) {
   const section = main.match(/<section class="booking-scheduler" id="schedule" aria-labelledby="schedule-heading">[\s\S]*?<\/section>/)?.[0];
   assert.ok(section, slug + ' scheduler section');
   assert.ok(main.indexOf('booking-hero') < main.indexOf(section) && main.indexOf(section) < main.indexOf('booking-details'), slug + ' scheduler sits right after the offer');
-  assert.match(section, /<h2 id="schedule-heading">Pick a day and time<\/h2>/);
+  assert.ok(section.includes(`<h2 id="schedule-heading">${schedulerHeadings[slug]}</h2>`), slug + ' scheduler heading names the service');
+  assert.ok(section.includes('<p class="booking-scheduler-offer"><strong>$49 for labs and your first visit.</strong> First 50 appointments only. Pick a day and time below. Booking takes about a minute.</p>'), slug + ' offer line above the calendar');
   assert.ok(section.includes('<p class="booking-frame-note">Booking is handled securely by Tebra, our patient scheduling system. Calendar not showing? <a href="https://d2oe0ra32qx05a.cloudfront.net/?practiceKey=k_1_117405" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-book-online>Book online<span class="visually-hidden"> (opens a new tab)</span></a> or call <a href="tel:+12195255100">(219) 525-5100</a>.</p>'), slug + ' fallback link and phone');
 }
 
-test('every Book online link is the one exact Tebra address, opened in a new tab without a referrer', async () => {
-  const offerButton = `<a class="button" href="${bookingUrl}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-describedby="book-online-note" data-book-online>Book online</a>`;
-  const note = '<p id="book-online-note" class="book-online-note">Online booking opens our secure scheduling page (Tebra) in a new tab. Prefer the phone? Call <a href="tel:+12195255100">(219) 525-5100</a>.</p>';
+test('every Book online link opens an embedded scheduler on this site, on the booking page for the service the visitor is reading about', async () => {
+  const fallback = `<a href="${bookingUrl}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-book-online>Book online<span class="visually-hidden"> (opens a new tab)</span></a>`;
 
   for (const [slug, html] of htmlBySlug) {
     const mentions = html.split('cloudfront.net').length - 1;
-    const bookingLinks = startTags(html, 'a').filter(({ attrs }) => 'data-book-online' in attrs);
+    const tebraLinks = startTags(html, 'a').filter(({ attrs }) => (attrs.href || '').includes('cloudfront.net'));
     const bookingFrames = startTags(html, 'iframe').filter(({ attrs }) => (attrs.src || '').includes('cloudfront.net'));
-    // Links, plus the one scheduler frame on a booking page. No script, image, pixel, form or tracking parameter points at the booking host.
+    // Tebra itself appears only on booking pages: the scheduler frame and the one new-tab fallback link under it.
     assert.equal(bookingFrames.length, bookingSlugs.has(slug) ? 1 : 0, `${slug} scheduler frames`);
-    assert.equal(mentions, bookingLinks.length + bookingFrames.length, `${slug} may reference the booking host only in Book online links and the booking-page scheduler`);
+    assert.equal(tebraLinks.length, bookingSlugs.has(slug) ? 1 : 0, `${slug} Tebra links (fallback under the scheduler only)`);
+    assert.equal(mentions, tebraLinks.length + bookingFrames.length, `${slug} may reference the booking host only in the scheduler and its fallback`);
+    if (bookingSlugs.has(slug)) assert.ok(html.includes(`Calendar not showing? ${fallback} or call`), `${slug} fallback link`);
     assert.doesNotMatch(html, /cloudfront\.net[^"]*(?:utm_|&)/, `${slug} must not add parameters to the booking address`);
-    for (const { attrs, raw } of bookingLinks) {
-      assert.equal(attrs.href, bookingUrl, `${slug} Book online must use the exact booking address`);
-      assert.equal(attrs.target, '_blank', `${slug} Book online opens a new tab`);
-      assert.equal(attrs.rel, 'noopener noreferrer', `${slug} Book online must not expose the opener or referrer`);
-      assert.equal(attrs.referrerpolicy, 'no-referrer', `${slug} Book online sends no referrer`);
-      assert.ok(attrs['aria-describedby'] === 'book-online-note' || html.includes(`${raw}Book online<span class="visually-hidden"> (opens a new tab)</span></a>`), `${slug} Book online must say it opens a new tab`);
+
+    // Every other Book online link goes to this page's booking calendar, and nowhere else.
+    const bookOnline = [...html.matchAll(/<a\b([^>]*)>Book online(?: <span aria-hidden="true">↗<\/span>)?<\/a>/g)].map(([raw]) => raw);
+    for (const raw of bookOnline) {
+      if (raw.includes('cloudfront.net')) continue;
+      const href = raw.match(/href="([^"]*)"/)[1];
+      assert.equal(href, expectedBookOnlineHref(slug), `${slug} Book online opens ${expectedBookOnlineHref(slug)}: ${raw}`);
+      assert.doesNotMatch(raw, /target=|data-book-online/, `${slug} on-site Book online stays in the tab and is not a Tag Manager conversion`);
+      assert.equal(raw.includes('data-booking-link'), !href.startsWith('#'), `${slug} links to another page carry data-booking-link; same-page jumps do not`);
     }
-    for (const { attrs } of startTags(html, 'a').filter(({ attrs }) => (attrs.href || '').includes('cloudfront.net'))) {
-      assert.ok('data-book-online' in attrs, `${slug} booking links must carry data-book-online so first-party measurement counts them`);
+    // Every page with a header shows Book online at least once.
+    if (slug !== '/blog/' && !/privacy|terms|communications-consent|accessibility|cancellation-refunds/.test(slug)) {
+      assert.ok(bookOnline.length > 0, `${slug} offers Book online`);
     }
   }
 
-  // Blog index and policy pages stay informational: no booking link.
+  // The care pages, peptide pages and women's HRT make Book online their call to action: the hero's first button opens the service calendar.
+  for (const slug of ['/weight-management/', '/mens-hormone-health/', '/womens-midlife-care/', '/womens-hormone-replacement-therapy/', '/hair-loss-care/', '/peptide-therapy/', '/peptide-therapy/bpc-157/']) {
+    const hero = htmlBySlug.get(slug).match(/<div class="hero-actions">([\s\S]*?)<\/div>/)?.[1];
+    assert.ok(hero?.startsWith(onSiteBookOnline(slug, 'button')), `${slug} hero leads with Book online for its service`);
+  }
+
+  // Blog index and policy pages stay informational: no Book online in the page body.
   for (const slug of ['/blog/', '/privacy/', '/terms/', '/communications-consent/', '/accessibility/', '/cancellation-refunds/']) {
-    assert.doesNotMatch(htmlBySlug.get(slug), /data-book-online/, `${slug} must not carry a Book online link`);
+    const main = htmlBySlug.get(slug).match(/<main[\s\S]*?<\/main>/)[0];
+    assert.doesNotMatch(main, /data-booking-link|data-book-online/, `${slug} must not carry a Book online link in its content`);
   }
 
   // The QR page is the booking page: the embedded scheduler, one new-tab fallback link under it, and no form.
@@ -916,6 +966,8 @@ test('every Book online link is the one exact Tebra address, opened in a new tab
   assert.equal(startTags(landing, 'iframe').length, 1);
   assert.doesNotMatch(landing, /<form id="consultation-form"/);
 
+  const offerButton = '<a class="button" href="/founding-patients/#schedule" aria-describedby="book-online-note" data-booking-link>Book online</a>';
+  const note = '<p id="book-online-note" class="book-online-note">Book online opens our booking calendar, where you pick a day and time. Prefer the phone? Call <a href="tel:+12195255100">(219) 525-5100</a>.</p>';
   const visit = htmlBySlug.get('/plan-your-visit/');
   assert.equal(visit.split(`<p class="book-online">${offerButton}</p>${note}`).length - 1, 1, 'the Plan Your Visit cost box has one Book online button and note');
   const costBox = visit.match(/<div class="visit-fact"><strong>Grand opening: \$49 for labs and your first visit<\/strong>([\s\S]*?)<\/div>/)?.[1];
@@ -923,14 +975,16 @@ test('every Book online link is the one exact Tebra address, opened in a new tab
   assert.match(visit, /<form id="consultation-form" action="\/api\/appointment-contact"/);
   assert.doesNotMatch(visit, /Continue to Tebra|Continue to scheduling/);
 
+  const notFound = await readFile(join(publicRoot, '404.html'), 'utf8');
+  assert.ok(notFound.includes('<a class="button-secondary" href="/founding-patients/#schedule" data-booking-link>Book online</a>'), '404 Book online opens the general booking calendar');
+
   const measurement = await readFile(join(publicRoot, 'assets', 'site-measurement.js'), 'utf8');
-  assert.match(measurement, /hasAttribute\("data-book-online"\)\) return "plan_visit";/);
+  assert.match(measurement, /hasAttribute\("data-book-online"\) \|\| anchor\.hasAttribute\("data-booking-link"\)\) return "plan_visit";/);
   assert.doesNotMatch(measurement, /cloudfront|book_online/);
 });
 
 test('the ad landing pages open with the grand-opening offer band above the page title', () => {
-  const bookOnline = `<a class="button" href="${bookingUrl}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-book-online>Book online<span class="visually-hidden"> (opens a new tab)</span></a>`;
-  const band = `<aside class="offer-band" aria-label="Grand opening offer"><div class="container offer-band-inner">
+  const bandFor = (bookOnline) => `<aside class="offer-band" aria-label="Grand opening offer"><div class="container offer-band-inner">
       <div class="offer-band-copy">
         <p class="offer-band-headline">Grand opening: $49 for labs and your first visit</p>
         <p class="offer-band-limit">First 50 appointments scheduled. <a href="/founding-patients/">Offer details</a></p>
@@ -940,6 +994,9 @@ test('the ad landing pages open with the grand-opening offer band above the page
 
   for (const [slug, html] of htmlBySlug) {
     const bands = html.split('class="offer-band"').length - 1;
+    // Book online in the band and the hero opens this page's service calendar (November 30, 2026).
+    const bookOnline = onSiteBookOnline(slug, 'button');
+    const band = bandFor(bookOnline);
     if (!offerBandPages.has(slug)) {
       assert.equal(bands, 0, `${slug} must not carry the offer band`);
       continue;
@@ -1140,7 +1197,7 @@ test('homepage hero has a call button that dials the public clinic number', () =
   const home = htmlBySlug.get('/');
   const call = `<a class="button-secondary hero-call" href="${clinicPhone.href}">Call ${clinicPhone.display}</a>`;
   assert.equal(home.split(call).length - 1, 1, 'one call button in the hero');
-  assert.ok(home.indexOf('data-book-online>Book online') < home.indexOf(call), 'Book online stays first');
+  assert.ok(home.indexOf('data-booking-link>Book online') < home.indexOf(call), 'Book online stays first');
 });
 
 test('every Book online button and every call link tells Tag Manager, which maps each to one Google Ads conversion', async () => {

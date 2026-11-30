@@ -5,7 +5,17 @@ import { pages, site } from '../src/content.mjs';
 
 const output = (path) => readFile(new URL(`../public/${path}`, import.meta.url), 'utf8');
 
-const bookOnlineLink = '<a href="https://d2oe0ra32qx05a.cloudfront.net/?practiceKey=k_1_117405" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-book-online>Book online<span class="visually-hidden"> (opens a new tab)</span></a>';
+// Since November 30, 2026 Book online opens a booking page's embedded scheduler: the care page's own service,
+// or the general booking page from pages that are not about one service.
+const bookOnlineLink = (bookingPage = '/founding-patients/') => `<a href="${bookingPage}#schedule" data-booking-link>Book online</a>`;
+const careBookingPages = {
+  '/weight-management/': '/book/weight-loss/',
+  '/mens-hormone-health/': '/book/hormone-health/',
+  '/womens-midlife-care/': '/book/womens-midlife/',
+  '/womens-hormone-replacement-therapy/': '/book/womens-midlife/',
+  '/hair-loss-care/': '/book/hair-loss/',
+  '/peptide-therapy/': '/book/peptide-therapy/'
+};
 
 test('the location route is discoverable and shows clinic hours, opening status and online booking', async () => {
   const location = await output('merrillville/index.html');
@@ -14,7 +24,7 @@ test('the location route is discoverable and shows clinic hours, opening status 
   assert.match(home, /href="\/merrillville\/"/);
   assert.match(sitemap, /<loc>https:\/\/apexwellnessnwi.com\/merrillville\/<\/loc>/);
   assert.match(location, /8550 Broadway, Suite B/);
-  assert.ok(location.includes(`<dt>Availability</dt><dd>Now open. Online booking is open. ${bookOnlineLink}</dd>`));
+  assert.ok(location.includes(`<dt>Availability</dt><dd>Now open. Online booking is open. ${bookOnlineLink()}</dd>`));
   assert.ok(location.includes('<dt>Hours from November 20</dt><dd>Wednesday, Thursday and Friday: 11 a.m. to 5 p.m.<br>Saturday: 9 a.m. to 1 p.m.<br>Closed Sunday through Tuesday.<br>Closed Thanksgiving Day, November 26.</dd>'));
   assert.match(location, /Walk-in visits have not been announced/);
   assert.match(location, /Visits are in person/);
@@ -30,7 +40,7 @@ test('each care page links to practical next steps and its own working FAQ ancho
     for (const href of ['/merrillville/', '/pricing/', '/how-it-works/']) assert.ok(html.includes(`href="${href}"`), `${item.href}: ${href}`);
     assert.match(html, /In-person visits at launch/);
     assert.ok(html.includes('<dt>Hours from November 20</dt><dd>Wednesday, Thursday and Friday: 11 a.m. to 5 p.m.<br>Saturday: 9 a.m. to 1 p.m.</dd>'), `${item.href}: clinic hours`);
-    assert.ok(html.includes(`<p class="visit-details-note">Now open. Online booking is open. ${bookOnlineLink}<a href="#`), `${item.href}: booking status`);
+    assert.ok(html.includes(`<p class="visit-details-note">Now open. Online booking is open. ${bookOnlineLink(careBookingPages[item.href] ?? '/founding-patients/')}<a href="#`), `${item.href}: booking status`);
     const anchor = html.match(/href="#([^"]+)">Jump to common questions/);
     assert.ok(anchor, item.href);
     assert.ok(html.includes(`id="${anchor[1]}"`), `${item.href}: resolved FAQ target`);

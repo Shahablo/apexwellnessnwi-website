@@ -52,8 +52,9 @@
     const href = anchor.getAttribute("href") || "";
     if (href.startsWith("tel:")) return "call";
     if (href.startsWith("mailto:")) return "email";
-    // The off-site "Book online" button is counted with Plan Your Visit. Its address is never sent.
-    if (anchor.hasAttribute("data-book-online")) return "plan_visit";
+    // "Book online" is counted with Plan Your Visit: the Tebra fallback link (data-book-online, its address is never
+    // sent) and, since November 30, 2026, links that open a booking page's embedded scheduler (data-booking-link).
+    if (anchor.hasAttribute("data-book-online") || anchor.hasAttribute("data-booking-link")) return "plan_visit";
 
     let url;
     try {

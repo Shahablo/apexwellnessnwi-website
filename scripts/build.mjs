@@ -8,6 +8,7 @@ import { visitDetails } from "../src/visit-details.mjs";
 import { bookingStatus, clinicHours, grandOpeningOffer, openingDay, clinicPhone } from "../src/clinic-facts.mjs";
 import { bookOnlineUrl, bookingFrameOrigin, bookingFrameUrl, schedulingUrl } from "../src/visit-planner.mjs";
 import { blogPosts } from "../src/blog-posts.mjs";
+import { bookingSlugFor, generalBookingSlug } from "../src/booking-pages.mjs";
 
 const rootDirectory = fileURLToPath(new URL("../", import.meta.url));
 const publicDirectory = join(rootDirectory, "public");
@@ -305,38 +306,66 @@ function imageMarkup(image, { hero = false } = {}) {
 }
 
 function buttonMarkup(cta, secondary = false) {
+  if (isBookOnlineCta(cta) && bookOnlineUrl()) return bookOnlineLinkMarkup(secondary ? "button-secondary" : "button");
   return `<a class="${secondary ? "button-secondary" : "button"}" href="${escapeHtml(cta.href)}">${escapeHtml(cta.label)}</a>`;
 }
 
-// The same booking address as a plain link or a button, for places outside the two offer blocks.
-// It opens in a new tab and sends no referrer; data-book-online is what first-party measurement counts.
-function bookOnlineLinkMarkup(className = "") {
+// The sitewide call to action (label "Book online", pointing at the general booking page) in a page's content.
+function isBookOnlineCta(cta) {
+  return cta.label === "Book online" && cta.href === generalBookingSlug;
+}
+
+// The page being rendered and the booking page its Book online links open. renderDocument sets both before it renders
+// a page; pages are built one at a time. See bookingSlugFor in src/booking-pages.mjs for which page opens which.
+let renderingSlug = "";
+let renderingBookingSlug = generalBookingSlug;
+
+// Tebra's booking page in a new tab, with no referrer. Since November 30, 2026 this is only the fallback under an
+// embedded scheduler ("Calendar not showing?"), or every Book online link if the scheduler ever cannot be embedded.
+// data-book-online is what Tag Manager and first-party measurement count.
+function tebraLinkMarkup(className = "") {
   const url = bookOnlineUrl();
   if (!url) return "";
   return `<a${className ? ` class="${className}"` : ""} href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-book-online>Book online<span class="visually-hidden"> (opens a new tab)</span></a>`;
 }
 
-// Booking pages only: Book online jumps to the scheduler embedded on the same page (#schedule) instead of
-// opening Tebra in a new tab. Falls back to the new-tab link when no scheduler can be embedded.
-// The jump is not counted as a conversion; starting to use the scheduler is (see tag-manager.js).
-function bookingJumpMarkup(className = "") {
-  if (!bookingFrameUrl()) return bookOnlineLinkMarkup(className);
-  return `<a${className ? ` class="${className}"` : ""} href="#schedule">Book online</a>`;
+// Where Book online goes from the page being rendered: the calendar on the same page (booking pages) or on the
+// page's booking page. Null when online booking is off or no scheduler can be embedded.
+function bookOnlineHref() {
+  if (!bookOnlineUrl() || !bookingFrameUrl()) return null;
+  return renderingBookingSlug === renderingSlug ? "#schedule" : `${renderingBookingSlug}#schedule`;
+}
+
+// Every Book online button and link (owner request November 30, 2026): it opens the embedded scheduler on this site,
+// on the booking page for the service the visitor is reading about, instead of Tebra in a new tab.
+// - On a booking page it jumps to the calendar on the same page. That jump is not counted.
+// - Elsewhere it opens that booking page at the calendar. data-booking-link lets first-party measurement count the
+//   click with Plan Your Visit. Tag Manager does not: the Google Ads conversion is the first click into the scheduler.
+// `content` replaces the visible label (the announcement bar adds an arrow).
+function bookOnlineLinkMarkup(className = "", content = "Book online") {
+  const href = bookOnlineHref();
+  if (!href) return tebraLinkMarkup(className);
+  return `<a${className ? ` class="${className}"` : ""} href="${escapeHtml(href)}"${href.startsWith("#") ? "" : " data-booking-link"}>${content}</a>`;
 }
 
 // The embedded Tebra scheduler. Tebra runs everything inside the frame on its own site: what a patient types goes
 // to Tebra, and this page, its Tag Manager tags and its measurement cannot read it. No referrer is sent.
 // The new-tab link stays under the frame for anyone whose browser blocks or cannot show it.
-function bookingSchedulerMarkup() {
+// Above the calendar: the service being booked (booking.schedule, owner request November 30, 2026), what the first
+// visit covers and the offer, because Book online links from the rest of the site land here, past the page's headline.
+function bookingSchedulerMarkup(page) {
   const url = bookingFrameUrl();
   if (!url) return "";
+  const { heading, body } = page.booking.schedule;
+  const offerBreak = page.intro.indexOf(". ") + 1;
   return `<section class="booking-scheduler" id="schedule" aria-labelledby="schedule-heading"><div class="container booking-scheduler-inner">
       <div class="booking-scheduler-head">
-        <h2 id="schedule-heading">Pick a day and time</h2>
-        <p>Choose a time below. Booking takes about a minute.</p>
+        <h2 id="schedule-heading">${escapeHtml(heading)}</h2>
+        <p>${escapeHtml(body)}</p>
+        <p class="booking-scheduler-offer"><strong>${escapeHtml(page.intro.slice(0, offerBreak))}</strong> ${escapeHtml(page.intro.slice(offerBreak + 1))} Pick a day and time below. Booking takes about a minute.</p>
       </div>
       <div class="booking-frame"><iframe src="${escapeHtml(url)}" title="Apex Wellness online booking (Tebra)" referrerpolicy="no-referrer" data-booking-frame></iframe></div>
-      <p class="booking-frame-note">Booking is handled securely by Tebra, our patient scheduling system. Calendar not showing? ${bookOnlineLinkMarkup()} or call <a href="${escapeHtml(site.phoneHref)}">${escapeHtml(site.phone)}</a>.</p>
+      <p class="booking-frame-note">Booking is handled securely by Tebra, our patient scheduling system. Calendar not showing? ${tebraLinkMarkup()} or call <a href="${escapeHtml(site.phoneHref)}">${escapeHtml(site.phone)}</a>.</p>
     </div></section>`;
 }
 
@@ -365,11 +394,14 @@ function offerBandMarkup() {
     </div></aside>`;
 }
 
-// Off-site scheduling button for the launch-offer blocks. The address and its on/off switch live in src/visit-planner.mjs.
+// Book online button and note for the launch-offer block on Plan Your Visit. It opens the booking page's calendar,
+// or Tebra in a new tab if no scheduler can be embedded. The address and its on/off switch live in src/visit-planner.mjs.
 function bookOnlineMarkup() {
   const url = bookOnlineUrl();
   if (!url) return "";
-  return `<p class="book-online"><a class="button" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-describedby="book-online-note" data-book-online>Book online</a></p><p id="book-online-note" class="book-online-note">Online booking opens our secure scheduling page (Tebra) in a new tab. Prefer the phone? Call <a href="${escapeHtml(clinicPhone.href)}">${escapeHtml(clinicPhone.display)}</a>.</p>`;
+  const href = bookOnlineHref();
+  if (!href) return `<p class="book-online"><a class="button" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-describedby="book-online-note" data-book-online>Book online</a></p><p id="book-online-note" class="book-online-note">Online booking opens our secure scheduling page (Tebra) in a new tab. Prefer the phone? Call <a href="${escapeHtml(clinicPhone.href)}">${escapeHtml(clinicPhone.display)}</a>.</p>`;
+  return `<p class="book-online"><a class="button" href="${escapeHtml(href)}" aria-describedby="book-online-note" data-booking-link>Book online</a></p><p id="book-online-note" class="book-online-note">Book online opens our booking calendar, where you pick a day and time. Prefer the phone? Call <a href="${escapeHtml(clinicPhone.href)}">${escapeHtml(clinicPhone.display)}</a>.</p>`;
 }
 
 function headingMarkup(section, id) {
@@ -711,13 +743,15 @@ function renderBlogInline(paragraph, richText) {
   return escapeHtml(paragraph)
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, (_, label, href) =>
-      `<a href="${href}">${label}</a>`);
+      // "[Book online](…/founding-patients/)" in an article opens the article's booking calendar like every Book online link.
+      label === "Book online" && href === `${site.canonicalUrl}${generalBookingSlug}` && bookOnlineUrl() ? bookOnlineLinkMarkup() : `<a href="${href}">${label}</a>`);
 }
 
 // Dated editorial update shown above an article or one of its sections (page.updateNote / section.updateNote).
 function updateNoteMarkup(note) {
   if (!note) return "";
-  return `<p class="editorial-note">${escapeHtml(note.text)} <a href="${escapeHtml(note.href)}">${escapeHtml(note.linkLabel)}</a></p>`;
+  const link = isBookOnlineCta({ label: note.linkLabel, href: note.href }) && bookOnlineUrl() ? bookOnlineLinkMarkup() : `<a href="${escapeHtml(note.href)}">${escapeHtml(note.linkLabel)}</a>`;
+  return `<p class="editorial-note">${escapeHtml(note.text)} ${link}</p>`;
 }
 
 function renderBlogPost(page) {
@@ -794,10 +828,10 @@ function renderBookingLanding(page) {
       <p class="booking-badge" aria-hidden="true"><span>${escapeHtml(booking.badge.top)}</span><strong>${escapeHtml(booking.badge.price)}</strong><span>${escapeHtml(booking.badge.bottom)}</span></p>
       ${booking.lead ? `<p class="booking-lead">${escapeHtml(booking.lead)}</p>` : ""}
       <p class="booking-offer"><strong>${escapeHtml(page.intro.slice(0, offerBreak))}</strong> ${escapeHtml(page.intro.slice(offerBreak + 1))}</p>
-      <div class="booking-actions">${bookingJumpMarkup("button")}${call}</div>
+      <div class="booking-actions">${bookOnlineLinkMarkup("button")}${call}</div>
       <p class="booking-strip"><span>${escapeHtml(booking.hoursLine)}</span> <span>${escapeHtml(booking.addressLine)}</span></p>
     </div></section>
-    ${bookingSchedulerMarkup()}
+    ${bookingSchedulerMarkup(page)}
     <section class="booking-details" aria-labelledby="booking-steps-heading"><div class="container booking-details-inner">
       ${covers}
       <div class="booking-steps-block">
@@ -805,7 +839,7 @@ function renderBookingLanding(page) {
         <ol class="booking-steps">${booking.steps.map((step, index) => `<li><span class="booking-step-number" aria-hidden="true">${index + 1}</span><span>${escapeHtml(step)}</span></li>`).join("")}</ol>
       </div>
       ${care}
-      <div class="booking-actions booking-actions-close">${bookingJumpMarkup("button")}${call}</div>
+      <div class="booking-actions booking-actions-close">${bookOnlineLinkMarkup("button")}${call}</div>
       <p class="booking-fine-print">${escapeHtml(booking.finePrint)} ${escapeHtml(booking.closedNote)}</p>
       ${more}
     </div></section>`;
@@ -899,7 +933,7 @@ function renderNavigation(page) {
       </button>
       <nav id="primary-navigation" class="site-nav" aria-label="Primary navigation">
         <ul><li class="care-navigation"><details><summary>Our care</summary><div class="care-dropdown">${site.navigation.filter((item) => item.section === 'care').map((item) => `<a href="${item.href}"${item.href === (page.navParent ?? page.slug) ? ' aria-current="page"' : ''}>${escapeHtml(item.label)}<span aria-hidden="true">↗</span></a>`).join('')}</div></details></li>${links}</ul>
-        <a class="nav-cta" href="${escapeHtml(site.cta.href)}"${site.cta.href === page.slug ? ' aria-current="page"' : ""}>${escapeHtml(site.cta.label)}</a>
+        ${isBookOnlineCta(site.cta) && bookOnlineHref() ? bookOnlineLinkMarkup("nav-cta") : `<a class="nav-cta" href="${escapeHtml(site.cta.href)}"${site.cta.href === page.slug ? ' aria-current="page"' : ""}>${escapeHtml(site.cta.label)}</a>`}
       </nav>
     </div>
   </header><noscript><nav class="no-js-navigation container" aria-label="Navigation without JavaScript">${site.navigation.map((item) => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`).join('')}</nav></noscript>`;
@@ -910,7 +944,7 @@ function renderLandingNavigation(page) {
     <div class="container site-header-inner">
       <a class="brand premium-brand" href="/" aria-label="Apex Wellness home"><img src="/assets/images/apex-icon-as-a-lockup-20261026.svg" width="172" height="98" alt="Apex Wellness"></a>
       <nav class="landing-nav" aria-label="Booking">
-        ${bookingJumpMarkup("nav-cta")}
+        ${bookOnlineLinkMarkup("nav-cta")}
       </nav>
     </div>
   </header>`;
@@ -970,6 +1004,8 @@ function renderSiteHelp(page) {
 }
 
 function renderDocument(pageKey, page, jsonLd, { noIndex = false, mainOverride = "" } = {}) {
+  renderingSlug = page.slug;
+  renderingBookingSlug = bookingSlugFor(page);
   const canonical = canonicalUrl(page.slug);
   const heroImage = (page.kind === 'blogPost' ? imageForPage(pageKey, page) : null) || { file: 'apex-social-preview.png', width: 1731, height: 909, alt: 'Apex Wellness — Thoughtful care. Built around you. Northwest Indiana.' };
   const socialImage = `${site.canonicalUrl}${assetUrl(`images/${heroImage.file}`)}`;
@@ -1018,11 +1054,11 @@ function renderDocument(pageKey, page, jsonLd, { noIndex = false, mainOverride =
 </head>
 <body class="page-${escapeHtml(pageKey)}${page.landing ? ' landing-page' : ''}">
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div class="announcement" role="status"><span class="announcement-copy">${escapeHtml(page.announcement || site.announcement)}</span>${page.landing ? '' : ` <a class="announcement-cta" href="${escapeHtml(site.cta.href)}">${escapeHtml(site.cta.label)} <span aria-hidden="true">↗</span></a>`}</div>
+  <div class="announcement" role="status"><span class="announcement-copy">${escapeHtml(page.announcement || site.announcement)}</span>${page.landing ? '' : ` ${isBookOnlineCta(site.cta) && bookOnlineHref() ? bookOnlineLinkMarkup("announcement-cta", 'Book online <span aria-hidden="true">↗</span>') : `<a class="announcement-cta" href="${escapeHtml(site.cta.href)}">${escapeHtml(site.cta.label)} <span aria-hidden="true">↗</span></a>`}`}</div>
   ${page.landing ? renderLandingNavigation(page) : renderNavigation(page)}
   ${mainOverride || renderMain(pageKey, page)}
   ${renderFooter(page)}
-  ${page.landing && bookOnlineUrl() ? `<div class="booking-bar">${bookingJumpMarkup("button")}<a class="booking-bar-call" href="${escapeHtml(site.phoneHref)}">Call</a></div>` : ""}
+  ${page.landing && bookOnlineUrl() ? `<div class="booking-bar">${bookOnlineLinkMarkup("button")}<a class="booking-bar-call" href="${escapeHtml(site.phoneHref)}">Call</a></div>` : ""}
   ${renderSiteHelp(page)}
 </body>
 </html>
@@ -1326,7 +1362,7 @@ async function build() {
     intro: "The address may have changed. Return home or review the areas of care.",
   };
   const notFoundJsonLd = pageJsonLd(notFoundPage);
-  const notFoundMain = `<main id="main-content" class="page" tabindex="-1"><section class="hero" aria-labelledby="page-title"><div class="container section-narrow"><p class="eyebrow">${escapeHtml(notFoundPage.eyebrow)}</p><h1 id="page-title">${escapeHtml(notFoundPage.h1)}</h1><p>${escapeHtml(notFoundPage.intro)}</p><div class="button-row"><a class="button" href="/">Return home</a><a class="button-secondary" href="/founding-patients/">Book online</a></div></div></section></main>`;
+  const notFoundMain = `<main id="main-content" class="page" tabindex="-1"><section class="hero" aria-labelledby="page-title"><div class="container section-narrow"><p class="eyebrow">${escapeHtml(notFoundPage.eyebrow)}</p><h1 id="page-title">${escapeHtml(notFoundPage.h1)}</h1><p>${escapeHtml(notFoundPage.intro)}</p><div class="button-row"><a class="button" href="/">Return home</a><a class="button-secondary" href="${bookingFrameUrl() ? "/founding-patients/#schedule" : "/founding-patients/"}"${bookingFrameUrl() ? " data-booking-link" : ""}>Book online</a></div></div></section></main>`;
   await writeOutput(join(publicDirectory, "404.html"), renderDocument("404", notFoundPage, notFoundJsonLd, { noIndex: true, mainOverride: notFoundMain }));
 
   await Promise.all([

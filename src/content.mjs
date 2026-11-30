@@ -116,7 +116,12 @@ const generalBooking = Object.freeze({
   // Owner-supplied fine print for this page, word for word.
   finePrint:
     'The $49 covers your first visit and the labs. Labs as clinically appropriate. One per person. First 50 appointments scheduled. Additional testing or treatment is separate. Appointments subject to availability.',
-  closedNote: `${clinicHours.closed} ${clinicHours.holiday.note}`
+  closedNote: `${clinicHours.closed} ${clinicHours.holiday.note}`,
+  // Heading and line above the embedded scheduler. Each /book/ page replaces it with its own service (src/booking-pages.mjs).
+  schedule: {
+    heading: 'Book your first visit',
+    body: 'One first visit for weight, men’s hormones, women’s midlife care, hair loss or peptides, with labs as clinically appropriate.'
+  }
 });
 
 export const pages = Object.freeze({

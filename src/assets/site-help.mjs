@@ -25,7 +25,7 @@ export function answerWebsiteQuestion(input, launchLabel = 'November 20, 2026') 
   // Mirrors clinicPhone in src/clinic-facts.mjs (display and callOrText, lowercased here).
   const phone = '(219) 525-5100';
   const callOrText = 'call';
-  const clinicHours = 'Hours from November 20: Wednesday, Thursday and Friday, 11 a.m. to 5 p.m. Saturday, 9 a.m. to 1 p.m. Closed Sunday through Tuesday. Closed Thanksgiving Day, November 26.';
+  const clinicHours = 'Hours: Wednesday, Thursday and Friday, 11 a.m. to 5 p.m. Saturday, 9 a.m. to 1 p.m. Closed Sunday through Tuesday. Closed Thanksgiving Day, November 26.';
 
   // Safety and privacy take priority over promotional or navigation answers.
   if (asks(/\b(emergency|chest pain|trouble breathing|cannot breathe|can't breathe|suicid\w*|overdose|stroke)\b/)) {

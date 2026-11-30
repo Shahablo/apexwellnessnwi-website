@@ -551,7 +551,7 @@ export const pages = Object.freeze({
     navLabel: 'Hair-Loss Care',
     title: 'Hair-Loss Care in Merrillville & NWI | Apex Wellness',
     description:
-      'Hair-loss care is coming to Apex Wellness in Merrillville, Northwest Indiana. Explore the service. Online booking is open.',
+      'Hair-loss care at Apex Wellness in Merrillville, Northwest Indiana. Now open. Explore the service. Online booking is open.',
     eyebrow: 'Merrillville, Indiana · Hair-loss care',
     h1: 'Hair-Loss Care in Merrillville, IN',
     intro:

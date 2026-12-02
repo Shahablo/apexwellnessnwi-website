@@ -770,7 +770,7 @@ test('the QR landing page is a short booking page: the $49 offer, Book online, c
   assert.equal(main.split(bookOnline + call).length - 1, 2, 'hero and closing actions');
   assert.ok(main.indexOf(bookOnline) < main.indexOf('booking-strip'), 'the first Book online button sits above the hours and address');
   assert.ok(html.includes('<div class="booking-bar">' + bookOnline + '<a class="booking-bar-call" href="tel:+12192072456">Call</a></div>'), 'phone-width booking bar');
-  assert.match(html, /<nav class="landing-nav" aria-label="Booking">\s*<div class="nav-actions"><a class="nav-cta" href="#schedule">Book online<\/a><a class="nav-call" href="tel:\+12192072456" aria-label="Call now, \(219\) 207-2456">Call now<\/a><\/div>/);
+  assert.match(html, /<nav class="landing-nav" aria-label="Booking">\s*<div class="nav-actions"><a class="nav-call" href="tel:\+12192072456" data-call-location="header" aria-label="Call now, \(219\) 207-2456">Call now<\/a><a class="nav-cta" href="#schedule">Book online<\/a><\/div>/);
   assertEmbeddedScheduler('/founding-patients/', main);
   assert.match(main, /<p class="booking-strip"><span>Wed–Fri 11 a\.m\.–5 p\.m\. · Sat 9 a\.m\.–1 p\.m\.<\/span> <span>8550 Broadway, Suite B, Merrillville, IN 46410<\/span><\/p>/);
 
@@ -1163,7 +1163,7 @@ test('every Book online button and every call link tells Tag Manager, which maps
   assert.equal(injected[0].src, 'https://www.googletagmanager.com/gtm.js?id=GTM-KXG4NF6G');
   assert.equal(injected[0].async, true);
   const events = () => sandbox.window.dataLayer.filter((entry) => entry && entry.event).map((entry) => entry.event);
-  const link = (attrs) => ({ hasAttribute: (name) => name in attrs });
+  const link = (attrs) => ({ hasAttribute: (name) => name in attrs, getAttribute: (name) => (name in attrs ? attrs[name] : null) });
   const target = (found) => ({ closest: (selector) => {
     assert.equal(selector, 'a[data-book-online], a[href^="tel:"]');
     return found;
@@ -1172,6 +1172,11 @@ test('every Book online button and every call link tells Tag Manager, which maps
   clickHandler({ target: target(link({ href: 'tel:+12192072456' })) });
   clickHandler({ target: target(null) });
   assert.deepEqual(events(), ['apex_book_online_click', 'apex_call_click']);
+  // The header Call now button is the same call conversion, labeled call_location "header"; other call links say "page".
+  clickHandler({ target: target(link({ href: 'tel:+12192072456', 'data-call-location': 'header' })) });
+  const callEvents = sandbox.window.dataLayer.filter((entry) => entry && entry.event === 'apex_call_click');
+  assert.deepEqual(callEvents.map((entry) => entry.call_location), ['page', 'header']);
+  sandbox.window.dataLayer.splice(sandbox.window.dataLayer.indexOf(callEvents[1]), 1);
 
   // Clicking into the embedded scheduler moves focus into its frame: counted once per page as the same Book online
   // conversion. A blur to anything else (another tab, another frame) is not counted.
@@ -1188,7 +1193,9 @@ test('every Book online button and every call link tells Tag Manager, which maps
   await blurTo(frame({ 'data-booking-frame': '' }));
   assert.deepEqual(events(), ['apex_book_online_click', 'apex_call_click', 'apex_book_online_click'], 'first click into the scheduler counts once');
   for (const entry of sandbox.window.dataLayer.filter((item) => item && item.event)) {
-    assert.deepEqual(Object.keys(entry), ['event'], 'events carry no other data');
+    const allowed = entry.event === 'apex_call_click' ? ['event', 'call_location'] : ['event'];
+    assert.deepEqual(Object.keys(entry), allowed, 'events carry no other data');
+    if (entry.call_location !== undefined) assert.ok(['header', 'page'].includes(entry.call_location));
   }
 
   // The Tag Manager container kept in the repo maps those two events to the two Google Ads conversions.
@@ -1218,10 +1225,10 @@ test('every Book online button and every call link tells Tag Manager, which maps
 });
 
 
-test('every page header has a tracked Call now button beside Book online, using (219) 207-2456', async () => {
+test('every page header has a tracked Call now button to the left of Book online, using (219) 207-2456', async () => {
   const { readFile, readdir } = await import('node:fs/promises');
   const { join } = await import('node:path');
-  const call = '<a class="nav-call" href="tel:+12192072456" aria-label="Call now, (219) 207-2456">Call now</a>';
+  const call = '<a class="nav-call" href="tel:+12192072456" data-call-location="header" aria-label="Call now, (219) 207-2456">Call now</a>';
   const pages = [];
   const walk = async (dir) => {
     for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -1237,6 +1244,7 @@ test('every page header has a tracked Call now button beside Book online, using 
     if (!html.includes('class="site-header')) continue;
     assert.ok(html.includes('<div class="nav-actions">'), `${path} header actions`);
     assert.ok(html.includes(call), `${path} header Call now button`);
+    assert.ok(html.includes(`<div class="nav-actions">${call}<a class="nav-cta"`), `${path} Call now sits left of Book online`);
     assert.ok(!/525-5100|2195255100/.test(html), `${path} has no old practice number`);
   }
   const tags = await readFile('src/assets/tag-manager.js', 'utf8');

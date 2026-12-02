@@ -899,10 +899,16 @@ function renderNavigation(page) {
       </button>
       <nav id="primary-navigation" class="site-nav" aria-label="Primary navigation">
         <ul><li class="care-navigation"><details><summary>Our care</summary><div class="care-dropdown">${site.navigation.filter((item) => item.section === 'care').map((item) => `<a href="${item.href}"${item.href === (page.navParent ?? page.slug) ? ' aria-current="page"' : ''}>${escapeHtml(item.label)}<span aria-hidden="true">↗</span></a>`).join('')}</div></details></li>${links}</ul>
-        <a class="nav-cta" href="${escapeHtml(site.cta.href)}"${site.cta.href === page.slug ? ' aria-current="page"' : ""}>${escapeHtml(site.cta.label)}</a>
+        <div class="nav-actions"><a class="nav-cta" href="${escapeHtml(site.cta.href)}"${site.cta.href === page.slug ? ' aria-current="page"' : ""}>${escapeHtml(site.cta.label)}</a>${navCallMarkup()}</div>
       </nav>
     </div>
   </header><noscript><nav class="no-js-navigation container" aria-label="Navigation without JavaScript">${site.navigation.map((item) => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`).join('')}</nav></noscript>`;
+}
+
+// Header Call now button beside Book online (owner request, December 2, 2026). It is a plain tel: link, so
+// tag-manager.js counts a tap as apex_call_click, the same event as every other call link on the site.
+function navCallMarkup() {
+  return `<a class="nav-call" href="${escapeHtml(clinicPhone.href)}" aria-label="Call now, ${escapeHtml(clinicPhone.display)}">Call now</a>`;
 }
 
 function renderLandingNavigation(page) {
@@ -910,7 +916,7 @@ function renderLandingNavigation(page) {
     <div class="container site-header-inner">
       <a class="brand premium-brand" href="/" aria-label="Apex Wellness home"><img src="/assets/images/apex-icon-as-a-lockup-20261026.svg" width="172" height="98" alt="Apex Wellness"></a>
       <nav class="landing-nav" aria-label="Booking">
-        ${bookingJumpMarkup("nav-cta")}
+        <div class="nav-actions">${bookingJumpMarkup("nav-cta")}${navCallMarkup()}</div>
       </nav>
     </div>
   </header>`;

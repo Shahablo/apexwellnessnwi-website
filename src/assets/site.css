@@ -1735,3 +1735,59 @@ div.pricing-table {
     color: #000000;
   }
 }
+
+/* Header Call now button beside Book online (December 2, 2026). */
+.nav-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.nav-actions .nav-cta {
+  margin: 0;
+}
+
+.nav-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 0.1rem solid var(--color-brand);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-brand);
+  font-weight: 720;
+  text-decoration: none;
+}
+
+.nav-call:hover,
+.nav-call:focus-visible {
+  background: var(--color-brand);
+  color: #ffffff;
+}
+
+.site-nav .nav-actions {
+  margin-top: 0.65rem;
+}
+
+@media (min-width: 70rem) {
+  .site-nav .nav-actions {
+    margin: 0 0 0 clamp(0.3rem, 0.8vw, 0.8rem);
+    flex-wrap: nowrap;
+  }
+}
+
+/* Price list (December 2, 2026): a posted price, or a Call for pricing phone link. */
+.pricing-table .price,
+.pricing-card .price {
+  font-weight: 720;
+  white-space: nowrap;
+}
+
+.price-call {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

@@ -5,7 +5,7 @@ import { merrillvillePage, visitDetails } from './visit-details.mjs';
 import { visitPlannerPage } from './visit-planner.mjs';
 import { nearbyVisitPages } from './nearby-visit-pages.mjs';
 import { bookingAdPages } from './booking-pages.mjs';
-import { bookingStatus, clinicHours, grandOpeningOffer, clinicPhone } from './clinic-facts.mjs';
+import { bookingStatus, callForPricing, clinicHours, grandOpeningOffer, clinicPhone } from './clinic-facts.mjs';
 
 // Sitewide call to action. Since November 16, 2026 it opens the booking page; the Launch List signup is no longer on the site.
 const bookingPageCta = Object.freeze({
@@ -351,7 +351,7 @@ export const pages = Object.freeze({
           {
             question: 'Will medication be included in the clinical fee?',
             answer:
-              'Pricing is being finalized. Published fees will explain whether medication, laboratory work or supplies are included in a package or billed separately.'
+              `${callForPricing.sentence} We’ll explain whether medication, lab work or supplies are included or billed separately.`
           },
           {
             question: 'What if medication is not right for me?',
@@ -648,43 +648,34 @@ export const pages = Object.freeze({
     navLabel: 'Pricing',
     title: 'Pricing | Apex Wellness',
     description:
-      'Learn how Apex Wellness plans to present cash-pay fees and which pricing details are still pending.',
+      `Apex Wellness is cash-pay. ${callForPricing.sentence} Your first visit with labs is $49 for the first 50 appointments scheduled.`,
     eyebrow: 'Pricing',
     h1: 'Clarity before commitment.',
     intro:
-      'Apex plans to publish the evaluation fee, care-area fees, common outside costs, billing cadence, and cancellation terms together. Final amounts are still being confirmed, so no placeholder prices are displayed.',
+      `Apex is cash-pay. Prices depend on your care plan, so call ${clinicPhone.display} and we’ll go over the cost with you before you commit, including what’s included and anything billed separately.`,
     cta: bookingPageCta,
     sections: [
       {
         type: 'status',
-        heading: 'Pricing is coming before we open.',
+        heading: 'Call for pricing.',
         body:
-          'Apex is cash-pay. Fees will be posted here, with what is included spelled out.'
+          `Your first visit and labs are $49 for the first 50 appointments scheduled. For everything else, call ${clinicPhone.display} and we’ll go over pricing with you.`
       },
       {
         type: 'pricingPrinciples',
-        heading: 'What the published pricing will explain',
+        heading: 'Prices',
         items: [
           {
-            title: 'Evaluation fee',
-            body: 'The amount, what the evaluation includes, and whether any credit applies to later enrollment.'
+            title: 'First visit and labs',
+            price: '$49',
+            body: grandOpeningOffer.finePrint
           },
-          {
-            title: 'Clinical-care fee',
-            body: 'The billing cadence, included follow-up, monitoring, and communications for each care area.'
-          },
-          {
-            title: 'Separately billed items',
-            body: 'Laboratory testing, medication, supplies, delivery, or outside services that are not included.'
-          },
-          {
-            title: 'Representative early-care total',
-            body: 'A practical estimate combining typical first-month or first-90-day costs, with clear limits and assumptions.'
-          },
-          {
-            title: 'Payment and cancellation terms',
-            body: 'When billing begins, how to cancel or reschedule, when refunds may apply, and what happens if treatment is not clinically appropriate.'
-          }
+          { title: 'Weight and metabolic care', body: 'Depends on your care plan.' },
+          { title: 'Men’s hormone health', body: 'Depends on your care plan.' },
+          { title: 'Women’s midlife care and HRT', body: 'Depends on your care plan.' },
+          { title: 'Hair-loss care', body: 'Depends on your care plan.' },
+          { title: 'Peptide therapy', body: 'Depends on what is prescribed.' },
+          { title: 'Labs, medication and supplies', body: 'We’ll tell you what’s included in your plan and what’s billed separately.' }
         ]
       },
       {
@@ -694,12 +685,12 @@ export const pages = Object.freeze({
           {
             question: 'Is Apex Wellness cash-pay?',
             answer:
-              'The model is cash-pay. Final fees, payment methods, documentation, and any insurance-related information will be published on this page.'
+              `Yes. Apex is cash-pay and does not take insurance. ${callForPricing.sentence}`
           },
           {
             question: 'Are labs or medications included?',
             answer:
-              'No inclusion should be assumed. The final pricing page will distinguish clinical fees from outside labs, medication, supplies, delivery, and other separate costs.'
+              `Your first visit includes promotional labs under the $49 grand-opening offer. After that, it depends on your plan. Call ${clinicPhone.display} and we’ll tell you what’s included and what’s billed separately.`
           },
           {
             question: 'Can I pay or reserve an appointment now?',
@@ -710,7 +701,7 @@ export const pages = Object.freeze({
           {
             question: 'Can I cancel or receive a refund?',
             answer:
-              'There is currently no paid service to cancel or refund. Final booking, cancellation, rescheduling, pause, and refund terms will be presented before any future payment.'
+              `To change or cancel a visit, call ${clinicPhone.display}.`
           }
         ]
       }
@@ -853,7 +844,7 @@ export const pages = Object.freeze({
           {
             question: 'Will Apex offer hair-loss treatment?',
             answer:
-              'Yes. Hair-loss care is part of our care, alongside weight and metabolic care, men’s hormone health, and women’s midlife care. Specific treatment options and fees are being finalized.'
+              'Yes. Hair-loss care is part of our care, alongside weight and metabolic care, men’s hormone health, and women’s midlife care. ' + callForPricing.sentence
           },
           {
             question: 'Does an evaluation guarantee treatment or a prescription?',
@@ -885,17 +876,17 @@ export const pages = Object.freeze({
           {
             question: 'What will care cost?',
             answer:
-              'Apex is cash-pay. Full pricing will be posted on the Pricing page.'
+              `Apex is cash-pay. ${callForPricing.sentence}`
           },
           {
             question: 'Will Apex accept insurance?',
             answer:
-              'The model is cash-pay. Final billing and documentation details will be published on the Pricing page.'
+              `No. Apex is cash-pay and does not take insurance. ${callForPricing.sentence}`
           },
           {
             question: 'Will labs and medications be included?',
             answer:
-              'No inclusion should be assumed. Pricing will clearly separate clinical fees from laboratory testing, medication, supplies, delivery, and outside services.'
+              `It depends on your plan. Call ${clinicPhone.display} and we’ll tell you what’s included and what’s billed separately.`
           },
           {
             question: 'How will clinical information and messages be handled?',

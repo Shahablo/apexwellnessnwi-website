@@ -4,7 +4,8 @@
 //   1. turns off ad personalization and Google signals before any tag runs,
 //   2. tells Tag Manager when a Book online button or a phone link is clicked, or when a
 //      visitor starts using the embedded scheduler on a booking page
-//      (dataLayer events apex_book_online_click and apex_call_click), and
+//      (dataLayer events apex_book_online_click and apex_call_click, which carries
+//      call_location "header", "pricing" or "page"), and
 //   3. loads the container.
 // It never sends form values, contact details or the number dialed.
 // The site's Content-Security-Policy only lets Google's ad and tag hosts run,
@@ -19,7 +20,14 @@ gtag('set', 'allow_google_signals', false);
 document.addEventListener('click', function (event) {
   var link = event.target && event.target.closest ? event.target.closest('a[data-book-online], a[href^="tel:"]') : null;
   if (!link) return;
-  window.dataLayer.push({ event: link.hasAttribute('data-book-online') ? 'apex_book_online_click' : 'apex_call_click' });
+  if (link.hasAttribute('data-book-online')) {
+    window.dataLayer.push({ event: 'apex_book_online_click' });
+    return;
+  }
+  // call_location says which call link was tapped: "header" for the header Call now button, "pricing" for the
+  // Call for pricing links on the Pricing page, "page" for the rest. It is a fixed label, never the number dialed.
+  var location = link.getAttribute('data-call-location');
+  window.dataLayer.push({ event: 'apex_call_click', call_location: location === 'header' || location === 'pricing' ? location : 'page' });
 });
 
 // Booking pages embed Tebra's scheduler in a frame (#schedule). A frame from another site cannot report its

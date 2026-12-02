@@ -173,7 +173,7 @@ test('the new planned care area is discoverable without displacing information l
     assert.doesNotMatch(html.match(/<main[\s\S]*?<\/main>/)[0].replace(/<[^>]+>/g, ' '), /coming soon|preparing to|prelaunch/i, slug + ' drops prelaunch wording');
   }
   const hair = htmlBySlug.get('/hair-loss-care/');
-  assert.match(hair, /Yes\. Online booking is open\. You can also call \(219\) 525-5100\./);
+  assert.match(hair, /Yes\. Online booking is open\. You can also call \(219\) 207-2456\./);
   assert.match(hair, /8550 Broadway, Suite B/);
   assert.doesNotMatch(hair, /minoxidil|finasteride|dutasteride|PRP|transplant|guaranteed regrowth/i);
   assert.match(htmlBySlug.get('/founding-patients/'), /href="\/hair-loss-care\/"/);
@@ -538,7 +538,7 @@ test('the confirmed clinic identity and owner-confirmed hours appear consistentl
     assert.equal(clinic['@id'], 'https://apexwellnessnwi.com/#organization');
     assert.equal(clinic.address.streetAddress, '8550 Broadway, Suite B');
     assert.equal(clinic.address.postalCode, '46410');
-    assert.equal(clinic.telephone, '+12195255100');
+    assert.equal(clinic.telephone, '+12192072456');
     assert.ok(clinic.sameAs.includes('https://www.linkedin.com/company/apex-wellness-nwi/'));
     assert.ok(clinic.sameAs.includes(site.googleBusinessUrl));
     assert.equal(clinic['@type'], 'MedicalClinic', `${slug} keeps the existing clinic schema type`);
@@ -720,9 +720,9 @@ test('homepage replaces the generic introduction with one staff-neutral approach
 
 test('homepage names the care and location, shows it is open and offers online booking', async () => {
   const home = htmlBySlug.get('/');
-  assert.match(home, /<meta name="description" content="[^"]*peptide care in Merrillville, Indiana\. Now open at 8550 Broadway, Suite B\. Book online or call \(219\) 525-5100\.">/);
-  assert.match(home, /<div class="hero-actions"><a class="button" href="https:\/\/d2oe0ra32qx05a\.cloudfront\.net\/\?practiceKey=k_1_117405"[^>]*data-book-online>Book online<span class="visually-hidden"> \(opens a new tab\)<\/span><\/a><a class="button-secondary hero-call" href="tel:\+12195255100">Call \(219\) 525-5100<\/a><a class="hero-explore" href="#care-areas">Explore care areas /);
-  assert.match(home, /<h3>Book when you are ready\.<\/h3><p>Online booking is open\. Book online or call \(219\) 525-5100\.<\/p>/);
+  assert.match(home, /<meta name="description" content="[^"]*peptide care in Merrillville, Indiana\. Now open at 8550 Broadway, Suite B\. Book online or call \(219\) 207-2456\.">/);
+  assert.match(home, /<div class="hero-actions"><a class="button" href="https:\/\/d2oe0ra32qx05a\.cloudfront\.net\/\?practiceKey=k_1_117405"[^>]*data-book-online>Book online<span class="visually-hidden"> \(opens a new tab\)<\/span><\/a><a class="button-secondary hero-call" href="tel:\+12192072456">Call \(219\) 207-2456<\/a><a class="hero-explore" href="#care-areas">Explore care areas /);
+  assert.match(home, /<h3>Book when you are ready\.<\/h3><p>Online booking is open\. Book online or call \(219\) 207-2456\.<\/p>/);
   assert.equal(site.launch.date, '2026-11-20');
   assert.match(home, /Now open in Merrillville · Northwest Indiana/);
   assert.doesNotMatch(home, /November 4, 2026|2026-11-04/);
@@ -758,7 +758,7 @@ test('the QR landing page is a short booking page: the $49 offer, Book online, c
   const main = html.match(/<main[\s\S]*?<\/main>/)?.[0];
   assert.ok(main);
   assert.match(html, /<title>Book Online \| \$49 Grand Opening \| Apex Wellness Merrillville<\/title>/);
-  assert.match(html, /<meta name="description" content="Grand opening: promotional labs for \$49\. The \$49 covers your first visit and the labs, for the first 50 appointments scheduled\. Book online or call \(219\) 525-5100\.">/);
+  assert.match(html, /<meta name="description" content="Grand opening: promotional labs for \$49\. The \$49 covers your first visit and the labs, for the first 50 appointments scheduled\. Book online or call \(219\) 207-2456\.">/);
   assert.match(main, /<p class="eyebrow">Grand opening · Now open · Merrillville<\/p>\s*<h1 id="page-title">Now booking <em>first visits\.<\/em><\/h1>/);
   assert.match(main, /<p class="booking-offer"><strong>\$49 for labs and your first visit\.<\/strong> First 50 appointments only\.<\/p>/);
   assert.match(main, /<p class="booking-badge" aria-hidden="true"><span>Grand opening<\/span><strong>\$49<\/strong><span>Labs \+ first visit<\/span><\/p>/);
@@ -766,11 +766,11 @@ test('the QR landing page is a short booking page: the $49 offer, Book online, c
   // One action: Book online first, the phone second, in the hero and again at the end.
   // Since November 28, 2026 Book online jumps to the Tebra scheduler embedded on this page (#schedule).
   const bookOnline = '<a class="button" href="#schedule">Book online</a>';
-  const call = '<a class="booking-call" href="tel:+12195255100">Call (219) 525-5100</a>';
+  const call = '<a class="booking-call" href="tel:+12192072456">Call (219) 207-2456</a>';
   assert.equal(main.split(bookOnline + call).length - 1, 2, 'hero and closing actions');
   assert.ok(main.indexOf(bookOnline) < main.indexOf('booking-strip'), 'the first Book online button sits above the hours and address');
-  assert.ok(html.includes('<div class="booking-bar">' + bookOnline + '<a class="booking-bar-call" href="tel:+12195255100">Call</a></div>'), 'phone-width booking bar');
-  assert.match(html, /<nav class="landing-nav" aria-label="Booking">\s*<a class="nav-cta" href="#schedule">Book online<\/a>/);
+  assert.ok(html.includes('<div class="booking-bar">' + bookOnline + '<a class="booking-bar-call" href="tel:+12192072456">Call</a></div>'), 'phone-width booking bar');
+  assert.match(html, /<nav class="landing-nav" aria-label="Booking">\s*<div class="nav-actions"><a class="nav-call" href="tel:\+12192072456" data-call-location="header" aria-label="Call now, \(219\) 207-2456">Call now<\/a><a class="nav-cta" href="#schedule">Book online<\/a><\/div>/);
   assertEmbeddedScheduler('/founding-patients/', main);
   assert.match(main, /<p class="booking-strip"><span>Wed–Fri 11 a\.m\.–5 p\.m\. · Sat 9 a\.m\.–1 p\.m\.<\/span> <span>8550 Broadway, Suite B, Merrillville, IN 46410<\/span><\/p>/);
 
@@ -808,7 +808,7 @@ test('the QR landing page is a short booking page: the $49 offer, Book online, c
 
 test('the four ad booking pages build from the shared booking template with the offer, fine print, embedded scheduler and noindex', async () => {
   const bookOnline = '<a class="button" href="#schedule">Book online</a>';
-  const call = '<a class="booking-call" href="tel:+12195255100">Call (219) 525-5100</a>';
+  const call = '<a class="booking-call" href="tel:+12192072456">Call (219) 207-2456</a>';
   const expected = new Map([
     ['/book/weight-loss/', ['Medical weight loss in Merrillville. ', 'Learn more about medical weight loss', '/weight-management/']],
     ['/book/hormone-health/', ['Men’s hormone health in Merrillville. ', 'Learn more about men’s hormone health', '/mens-hormone-health/']],
@@ -878,12 +878,12 @@ function assertEmbeddedScheduler(slug, main) {
   assert.ok(section, slug + ' scheduler section');
   assert.ok(main.indexOf('booking-hero') < main.indexOf(section) && main.indexOf(section) < main.indexOf('booking-details'), slug + ' scheduler sits right after the offer');
   assert.match(section, /<h2 id="schedule-heading">Pick a day and time<\/h2>/);
-  assert.ok(section.includes('<p class="booking-frame-note">Booking is handled securely by Tebra, our patient scheduling system. Calendar not showing? <a href="https://d2oe0ra32qx05a.cloudfront.net/?practiceKey=k_1_117405" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-book-online>Book online<span class="visually-hidden"> (opens a new tab)</span></a> or call <a href="tel:+12195255100">(219) 525-5100</a>.</p>'), slug + ' fallback link and phone');
+  assert.ok(section.includes('<p class="booking-frame-note">Booking is handled securely by Tebra, our patient scheduling system. Calendar not showing? <a href="https://d2oe0ra32qx05a.cloudfront.net/?practiceKey=k_1_117405" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-book-online>Book online<span class="visually-hidden"> (opens a new tab)</span></a> or call <a href="tel:+12192072456">(219) 207-2456</a>.</p>'), slug + ' fallback link and phone');
 }
 
 test('every Book online link is the one exact Tebra address, opened in a new tab without a referrer', async () => {
   const offerButton = `<a class="button" href="${bookingUrl}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-describedby="book-online-note" data-book-online>Book online</a>`;
-  const note = '<p id="book-online-note" class="book-online-note">Online booking opens our secure scheduling page (Tebra) in a new tab. Prefer the phone? Call <a href="tel:+12195255100">(219) 525-5100</a>.</p>';
+  const note = '<p id="book-online-note" class="book-online-note">Online booking opens our secure scheduling page (Tebra) in a new tab. Prefer the phone? Call <a href="tel:+12192072456">(219) 207-2456</a>.</p>';
 
   for (const [slug, html] of htmlBySlug) {
     const mentions = html.split('cloudfront.net').length - 1;
@@ -935,7 +935,7 @@ test('the ad landing pages open with the grand-opening offer band above the page
         <p class="offer-band-headline">Grand opening: $49 for labs and your first visit</p>
         <p class="offer-band-limit">First 50 appointments scheduled. <a href="/founding-patients/">Offer details</a></p>
       </div>
-      <div class="offer-band-actions">${bookOnline}<a class="button-secondary" href="tel:+12195255100">Call 219-525-5100</a></div>
+      <div class="offer-band-actions">${bookOnline}<a class="button-secondary" href="tel:+12192072456">Call 219-207-2456</a></div>
     </div></aside>`;
 
   for (const [slug, html] of htmlBySlug) {
@@ -951,7 +951,7 @@ test('the ad landing pages open with the grand-opening offer band above the page
     assert.ok(html.indexOf('class="offer-band"') < html.indexOf('<section class="hero"'), `${slug} band comes before the hero`);
     assert.equal(startTags(html, 'h1').length, 1, `${slug} keeps one H1`);
     // The hero offers Book online; only the hormone hub adds its own phone action as a second button.
-    assert.match(html, new RegExp(`<div class="hero-actions">${bookOnline.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:<a class="button-secondary" href="tel:\\+12195255100">Call Apex with a general question</a>)?</div>`), `${slug} hero actions`);
+    assert.match(html, new RegExp(`<div class="hero-actions">${bookOnline.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:<a class="button-secondary" href="tel:\\+12192072456">Call Apex with a general question</a>)?</div>`), `${slug} hero actions`);
     assert.ok(html.includes(bookingStatus), `${slug} must say online booking is open`);
     // Dated blog articles, and the blog index that lists them, keep their original wording.
     if (!slug.startsWith('/blog/')) assert.doesNotMatch(html, /Coming soon/, `${slug} drops the Coming soon wording`);
@@ -1019,12 +1019,12 @@ test('the retired launch-offer wording is absent from every generated page', asy
   const visit = htmlBySlug.get('/plan-your-visit/');
   assert.match(visit, /<strong>Grand opening: \$49 for labs and your first visit<\/strong><p class="offer-limit">First 50 appointments scheduled\.<\/p>/);
   assert.match(visit, /\$49 covers your first visit and the promotional labs\. Labs as clinically appropriate\. One per person\. First 50 appointments scheduled\. Additional testing or treatment is separate\. Appointments subject to availability\./);
-  assert.match(visit, /Book online or call <a href="tel:\+12195255100">\(219\) 525-5100<\/a> to schedule\. A contact request does not reserve this offer\./);
+  assert.match(visit, /Book online or call <a href="tel:\+12192072456">\(219\) 207-2456<\/a> to schedule\. A contact request does not reserve this offer\./);
   assert.match(visit, /data-help-question="How does the \$49 promotional labs offer work\?">\$49 labs<\/button>/);
   assert.match(visit, /data-help-question="How do I book a visit\?">Book a visit<\/button><button type="button" data-help-question="What are your hours\?">Hours<\/button>/);
 
   const story = htmlBySlug.get('/blog/before-the-doors-open-apex-wellness/');
-  assert.match(story, /Our grand-opening offer is promotional labs for \$49 for the first 50 appointments scheduled\. The \$49 covers your first visit and the promotional labs\. Labs as clinically appropriate\. One per person\. Additional testing or treatment is separate\. Appointments subject to availability\. Book online or call \(219\) 525-5100 to schedule/);
+  assert.match(story, /Our grand-opening offer is promotional labs for \$49 for the first 50 appointments scheduled\. The \$49 covers your first visit and the promotional labs\. Labs as clinically appropriate\. One per person\. Additional testing or treatment is separate\. Appointments subject to availability\. Book online or call \(219\) 207-2456 to schedule/);
 });
 
 test('all CSS assets and self-hosted fonts resolve without third-party runtime calls', async () => {
@@ -1163,7 +1163,7 @@ test('every Book online button and every call link tells Tag Manager, which maps
   assert.equal(injected[0].src, 'https://www.googletagmanager.com/gtm.js?id=GTM-KXG4NF6G');
   assert.equal(injected[0].async, true);
   const events = () => sandbox.window.dataLayer.filter((entry) => entry && entry.event).map((entry) => entry.event);
-  const link = (attrs) => ({ hasAttribute: (name) => name in attrs });
+  const link = (attrs) => ({ hasAttribute: (name) => name in attrs, getAttribute: (name) => (name in attrs ? attrs[name] : null) });
   const target = (found) => ({ closest: (selector) => {
     assert.equal(selector, 'a[data-book-online], a[href^="tel:"]');
     return found;
@@ -1172,6 +1172,13 @@ test('every Book online button and every call link tells Tag Manager, which maps
   clickHandler({ target: target(link({ href: 'tel:+12192072456' })) });
   clickHandler({ target: target(null) });
   assert.deepEqual(events(), ['apex_book_online_click', 'apex_call_click']);
+  // The header Call now button is the same call conversion, labeled call_location "header"; other call links say "page".
+  clickHandler({ target: target(link({ href: 'tel:+12192072456', 'data-call-location': 'header' })) });
+  clickHandler({ target: target(link({ href: 'tel:+12192072456', 'data-call-location': 'pricing' })) });
+  clickHandler({ target: target(link({ href: 'tel:+12192072456', 'data-call-location': 'anything-else' })) });
+  const callEvents = sandbox.window.dataLayer.filter((entry) => entry && entry.event === 'apex_call_click');
+  assert.deepEqual(callEvents.map((entry) => entry.call_location), ['page', 'header', 'pricing', 'page']);
+  for (const extra of callEvents.slice(1)) sandbox.window.dataLayer.splice(sandbox.window.dataLayer.indexOf(extra), 1);
 
   // Clicking into the embedded scheduler moves focus into its frame: counted once per page as the same Book online
   // conversion. A blur to anything else (another tab, another frame) is not counted.
@@ -1188,7 +1195,9 @@ test('every Book online button and every call link tells Tag Manager, which maps
   await blurTo(frame({ 'data-booking-frame': '' }));
   assert.deepEqual(events(), ['apex_book_online_click', 'apex_call_click', 'apex_book_online_click'], 'first click into the scheduler counts once');
   for (const entry of sandbox.window.dataLayer.filter((item) => item && item.event)) {
-    assert.deepEqual(Object.keys(entry), ['event'], 'events carry no other data');
+    const allowed = entry.event === 'apex_call_click' ? ['event', 'call_location'] : ['event'];
+    assert.deepEqual(Object.keys(entry), allowed, 'events carry no other data');
+    if (entry.call_location !== undefined) assert.ok(['header', 'pricing', 'page'].includes(entry.call_location));
   }
 
   // The Tag Manager container kept in the repo maps those two events to the two Google Ads conversions.
@@ -1215,4 +1224,57 @@ test('every Book online button and every call link tells Tag Manager, which maps
     }
   }
   assert.ok(bookLinks > 0 && callLinks > 0);
+});
+
+
+test('every page header has a tracked Call now button to the left of Book online, using (219) 207-2456', async () => {
+  const { readFile, readdir } = await import('node:fs/promises');
+  const { join } = await import('node:path');
+  const call = '<a class="nav-call" href="tel:+12192072456" data-call-location="header" aria-label="Call now, (219) 207-2456">Call now</a>';
+  const pages = [];
+  const walk = async (dir) => {
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) await walk(path);
+      else if (entry.name === 'index.html') pages.push(path);
+    }
+  };
+  await walk('public');
+  assert.ok(pages.length > 10, 'found generated pages');
+  for (const path of pages) {
+    const html = await readFile(path, 'utf8');
+    if (!html.includes('class="site-header')) continue;
+    assert.ok(html.includes('<div class="nav-actions">'), `${path} header actions`);
+    assert.ok(html.includes(call), `${path} header Call now button`);
+    assert.ok(html.includes(`<div class="nav-actions">${call}<a class="nav-cta"`), `${path} Call now sits left of Book online`);
+    assert.ok(!/525-5100|2195255100/.test(html), `${path} has no old practice number`);
+  }
+  const tags = await readFile('src/assets/tag-manager.js', 'utf8');
+  assert.match(tags, /a\[href\^="tel:"\]/, 'tel: links are counted as apex_call_click');
+});
+
+test('pricing says Call for pricing, with no pending or coming-soon price wording on any page', async () => {
+  const { readFile, readdir } = await import('node:fs/promises');
+  const { join } = await import('node:path');
+  const pages = [];
+  const walk = async (dir) => {
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) await walk(path);
+      else if (entry.name === 'index.html') pages.push(path);
+    }
+  };
+  await walk('public');
+  // Dated blog articles and the dated Terms keep their original wording; every other page must not promise prices later.
+  const pending = /Not yet published|coming before we open|what fees will explain|(fees?|prices?|pricing)[^.<]{0,40}(will be|are being|is being) (posted|published|finalized|shared)/i;
+  for (const path of pages) {
+    if (/[\\/](blog|terms)[\\/]/.test(path)) continue;
+    const html = await readFile(path, 'utf8');
+    assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ''), pending, `${path} still says pricing is pending`);
+  }
+  const pricing = await readFile('public/pricing/index.html', 'utf8');
+  assert.match(pricing, /Call for pricing\./);
+  const callLinks = pricing.match(/<a class="price price-call" href="tel:\+12192072456" data-call-location="pricing">Call for pricing<\/a>/g) ?? [];
+  assert.ok(callLinks.length >= 6, 'each care area has a Call for pricing phone link');
+  assert.match(pricing, /<strong class="price">\$49<\/strong>/, 'the grand-opening price stays posted');
 });

@@ -1,4 +1,4 @@
-import { bookingStatus, clinicPhone } from './clinic-facts.mjs';
+import { bookingStatus, callForPricing, clinicPhone } from './clinic-facts.mjs';
 
 // Owner-confirmed October 25 launch format. Online booking and clinic hours were
 // owner-confirmed November 16; no clinical eligibility promise.
@@ -11,10 +11,10 @@ export const visitDetails = Object.freeze({
   quickAnswers: [
     { question: 'Where will visits take place?', answer: `At 8550 Broadway, Suite B, Merrillville, IN 46410. Visits are in person. ${bookingStatus}`, bookOnline: true },
     { question: 'Does Apex offer telehealth?', answer: 'No. Visits are in person.' },
-    { question: 'What will care cost, and is insurance accepted?', answer: 'Apex is planning a cash-pay model. Final prices will be published on the Pricing page, with package inclusions and any separate costs explained.' }
+    { question: 'What will care cost, and is insurance accepted?', answer: `Apex is cash-pay and does not take insurance. ${callForPricing.sentence}` }
   ],
   planningLinks: [
-    { title: 'Costs and inclusions', body: 'See what is still being finalized, what fees will explain, and how to compare the full cost of care.', href: '/pricing/', label: 'Review pricing details' },
+    { title: 'Costs and inclusions', body: 'Apex is cash-pay. See the $49 first-visit offer, and call for pricing on everything else.', href: '/pricing/', label: 'Review pricing details' },
     { title: 'Your first steps', body: 'Understand the process from opening updates to a possible appointment and evaluation.', href: '/how-it-works/', label: 'See how it works' },
     { title: 'Our Merrillville location', body: 'Find Suite B, open directions and read about the in-person visit format.', href: '/merrillville/', label: 'View location details' }
   ]
@@ -50,7 +50,7 @@ export const merrillvillePage = Object.freeze({
       { question: 'Do I have to live in Merrillville to visit?', answer: 'No. Neighbors in Munster and elsewhere in Northwest Indiana are welcome too. Apex has one location at 8550 Broadway, Suite B, Merrillville; visits are in person there.' },
       visitDetails.quickAnswers[1],
       { question: 'Can I ask about the location or access?', answer: `Call ${clinicPhone.display} or email hello@apexwellnessnwi.com with a general location or accessibility question. Please keep medical details out of ordinary email.` },
-      { question: 'Where can I find fees and visit details?', answer: `The Pricing and How It Works pages explain the process. Final fees will be posted on the Pricing page. ${bookingStatus}`, bookOnline: true }
+      { question: 'Where can I find fees and visit details?', answer: `${callForPricing.sentence} The How It Works page explains the visit process. ${bookingStatus}`, bookOnline: true }
     ] }
   ]
 });

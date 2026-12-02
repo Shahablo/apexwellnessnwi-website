@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 import { pages, site } from "../src/content.mjs";
 import { visitDetails } from "../src/visit-details.mjs";
-import { bookingStatus, clinicHours, grandOpeningOffer, openingDay, clinicPhone } from "../src/clinic-facts.mjs";
+import { bookingStatus, callForPricing, clinicHours, grandOpeningOffer, openingDay, clinicPhone } from "../src/clinic-facts.mjs";
 import { bookOnlineUrl, bookingFrameOrigin, bookingFrameUrl, schedulingUrl } from "../src/visit-planner.mjs";
 import { blogPosts } from "../src/blog-posts.mjs";
 
@@ -429,20 +429,28 @@ function careCardsMarkup(items) {
   </div>`;
 }
 
+// Price list (owner direction, December 2, 2026). An item with a price shows it; every other item shows
+// "Call for pricing" as a tel: link, which tag-manager.js counts as apex_call_click with call_location "pricing".
+function priceMarkup(item) {
+  return item.price
+    ? `<strong class="price">${escapeHtml(item.price)}</strong>`
+    : `<a class="price price-call" href="${escapeHtml(clinicPhone.href)}" data-call-location="pricing">${escapeHtml(callForPricing.label)}</a>`;
+}
+
 function pricingMarkup(items) {
   return `<table class="pricing-table">
-    <caption>Pricing details Apex will publish before accepting payment.</caption>
+    <caption>Apex prices. ${escapeHtml(callForPricing.sentence)}</caption>
     <thead>
-      <tr><th scope="col">Pricing detail</th><th scope="col">What will be published</th></tr>
+      <tr><th scope="col">Care</th><th scope="col">Price</th><th scope="col">Notes</th></tr>
     </thead>
     <tbody>
-      ${items.map((item) => `<tr><th scope="row">${escapeHtml(item.title)}</th><td>${escapeHtml(item.body)}</td></tr>`).join("\n")}
+      ${items.map((item) => `<tr><th scope="row">${escapeHtml(item.title)}</th><td>${priceMarkup(item)}</td><td>${escapeHtml(item.body)}</td></tr>`).join("\n")}
     </tbody>
   </table>
-  <div class="pricing-cards" aria-label="Pricing details">
+  <div class="pricing-cards" aria-label="Prices">
     ${items.map((item) => `<article class="pricing-card">
       <h3>${escapeHtml(item.title)}</h3>
-      <dl><dt>Status</dt><dd>Not yet published</dd><dt>What Apex will explain</dt><dd>${escapeHtml(item.body)}</dd></dl>
+      <dl><dt>Price</dt><dd>${priceMarkup(item)}</dd><dt>Notes</dt><dd>${escapeHtml(item.body)}</dd></dl>
     </article>`).join("\n")}
   </div>`;
 }
@@ -855,7 +863,7 @@ function renderVisitPlanner(page) {
           <div class="visit-actions"><button class="button" type="button" data-visit-next hidden>Next: costs</button></div>
         </section>
         <section data-visit-step aria-labelledby="visit-step-two"><h2 id="visit-step-two" tabindex="-1">Know the costs before you commit.</h2>
-          <p>Apex is a cash-pay practice. Final prices and what is included will be published on the Pricing page.</p>
+          <p>Apex is a cash-pay practice. ${escapeHtml(callForPricing.sentence)}</p>
           <div class="visit-fact"><strong>${escapeHtml(grandOpeningOffer.headline)}</strong><p class="offer-limit">${escapeHtml(grandOpeningOffer.limit)}</p><p>${escapeHtml(grandOpeningOffer.finePrint)} Book online or call <a href="${escapeHtml(clinicPhone.href)}">${escapeHtml(clinicPhone.display)}</a> to schedule. A contact request does not reserve this offer.</p>${bookOnlineMarkup()}</div>
           <p><a href="/pricing/">Review our pricing information</a></p>
           <div class="visit-actions"><button class="button-secondary" type="button" data-visit-back hidden>Back</button><button class="button" type="button" data-visit-next hidden>Next: your next step</button></div>
@@ -899,10 +907,17 @@ function renderNavigation(page) {
       </button>
       <nav id="primary-navigation" class="site-nav" aria-label="Primary navigation">
         <ul><li class="care-navigation"><details><summary>Our care</summary><div class="care-dropdown">${site.navigation.filter((item) => item.section === 'care').map((item) => `<a href="${item.href}"${item.href === (page.navParent ?? page.slug) ? ' aria-current="page"' : ''}>${escapeHtml(item.label)}<span aria-hidden="true">↗</span></a>`).join('')}</div></details></li>${links}</ul>
-        <a class="nav-cta" href="${escapeHtml(site.cta.href)}"${site.cta.href === page.slug ? ' aria-current="page"' : ""}>${escapeHtml(site.cta.label)}</a>
+        <div class="nav-actions">${navCallMarkup()}<a class="nav-cta" href="${escapeHtml(site.cta.href)}"${site.cta.href === page.slug ? ' aria-current="page"' : ""}>${escapeHtml(site.cta.label)}</a></div>
       </nav>
     </div>
   </header><noscript><nav class="no-js-navigation container" aria-label="Navigation without JavaScript">${site.navigation.map((item) => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`).join('')}</nav></noscript>`;
+}
+
+// Header Call now button, to the left of Book online (owner request, December 2, 2026). It is a tel: link, so
+// tag-manager.js counts a tap as apex_call_click, the same event (and Google Ads conversion) as every other call
+// link. data-call-location="header" adds call_location: "header" to that event so this button can be reported apart.
+function navCallMarkup() {
+  return `<a class="nav-call" href="${escapeHtml(clinicPhone.href)}" data-call-location="header" aria-label="Call now, ${escapeHtml(clinicPhone.display)}">Call now</a>`;
 }
 
 function renderLandingNavigation(page) {
@@ -910,7 +925,7 @@ function renderLandingNavigation(page) {
     <div class="container site-header-inner">
       <a class="brand premium-brand" href="/" aria-label="Apex Wellness home"><img src="/assets/images/apex-icon-as-a-lockup-20261026.svg" width="172" height="98" alt="Apex Wellness"></a>
       <nav class="landing-nav" aria-label="Booking">
-        ${bookingJumpMarkup("nav-cta")}
+        <div class="nav-actions">${navCallMarkup()}${bookingJumpMarkup("nav-cta")}</div>
       </nav>
     </div>
   </header>`;

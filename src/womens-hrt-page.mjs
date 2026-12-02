@@ -1,8 +1,9 @@
 import { menopauseSymptomsArticle } from './menopause-symptoms-article.mjs';
+import { callForPricing } from './clinic-facts.mjs';
 
 export const womensHrtPage = {
   "slug": "/womens-hormone-replacement-therapy/",
-  "modified": "2026-11-23",
+  "modified": "2026-12-02",
   "navLabel": "Women's HRT",
   "title": "Women's Hormone Replacement Therapy in Merrillville | Apex Wellness",
   "description": "Explore women’s hormone replacement therapy at Apex Wellness in Merrillville, including menopause symptoms, potential benefits, options and FAQs.",
@@ -121,7 +122,7 @@ export const womensHrtPage = {
         },
         {
           "question": "What will care cost?",
-          "answer": "Fees and what they include will be posted on the Pricing page."
+          "answer": `Apex is cash-pay. ${callForPricing.sentence}`
         }
       ]
     },

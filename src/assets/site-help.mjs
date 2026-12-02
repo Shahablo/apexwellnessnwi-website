@@ -8,11 +8,14 @@ export function shouldOfferPexy({ elapsedMs, desktop, topExit = false, engaged =
     ((topExit && elapsedMs >= 15000) || (engaged && elapsedMs >= 40000));
 }
 
+// Mirrors clinicPhone in src/clinic-facts.mjs (display and callOrText, lowercased here).
+const phone = '(219) 207-2456';
+
 export function pexyNudgeCopy(pathname = '/') {
-  if (/^\/pricing\/?$/.test(pathname)) return 'Prices are being finalized. I can tell you what is confirmed now and where updates will appear.';
+  if (/^\/pricing\/?$/.test(pathname)) return `Pricing questions? Call ${phone} for pricing, or ask me about the grand-opening offer.`;
   if (/^\/founding-patients\/?$/.test(pathname)) return 'Questions about the $49 promotional labs offer? I can explain the terms and how to book.';
   if (/^\/plan-your-visit\/?$/.test(pathname)) return 'Wondering how to book a first visit? I can explain online booking and the contact request form. A request does not book a time.';
-  return 'Need a quick answer? I can help with opening plans, care areas, booking, clinic hours, and pricing updates.';
+  return 'Need a quick answer? I can help with care areas, booking, clinic hours, and pricing.';
 }
 
 export function answerWebsiteQuestion(input, launchLabel = 'November 20, 2026') {
@@ -22,8 +25,6 @@ export function answerWebsiteQuestion(input, launchLabel = 'November 20, 2026') 
   const asks = (pattern) => pattern.test(question);
   const launchOffer = 'Apex’s grand-opening offer is promotional labs for $49 for the first 50 appointments scheduled. The $49 covers your first visit and the promotional labs. Labs as clinically appropriate. One per person. Additional testing or treatment is separate. Appointments subject to availability.';
   const bookingOpen = 'Online booking is open.';
-  // Mirrors clinicPhone in src/clinic-facts.mjs (display and callOrText, lowercased here).
-  const phone = '(219) 525-5100';
   const callOrText = 'call';
   const clinicHours = 'Hours: Wednesday, Thursday and Friday, 11 a.m. to 5 p.m. Saturday, 9 a.m. to 1 p.m. Closed Sunday through Tuesday. Closed Thanksgiving Day, November 26.';
 
@@ -59,10 +60,10 @@ export function answerWebsiteQuestion(input, launchLabel = 'November 20, 2026') 
   }
 
   if (asks(/\b(labs?|blood ?work|tests?|testing)\b/) && asks(/\b(included|free|covered|cost)\b/)) {
-    return result(`${launchOffer} Outside the grand-opening offer, do not assume testing is included in a visit fee; final pricing will explain any separate costs. Pexy cannot determine which tests anyone needs.`, '$49 promotional labs details', '/founding-patients/');
+    return result(`${launchOffer} Outside the grand-opening offer, do not assume testing is included in a visit fee; call ${phone} for pricing. Pexy cannot determine which tests anyone needs.`, '$49 promotional labs details', '/founding-patients/');
   }
   if (asks(/\b(price|pricing|cost|fees?|payment|pay|cash|insurance|medicare|medicaid|afford|included|billing)\b/)) {
-    return result('Apex plans to be cash-pay. The final prices, what each fee includes, payment details, and any separate testing, medication, or outside costs are not public yet. They will be posted on the Pricing page. No insurance coverage or reimbursement is promised.', 'Pricing and what to expect', '/pricing/');
+    return result(`Apex is cash-pay and does not take insurance. Call ${phone} for pricing, including what is included and anything billed separately.`, 'Pricing', '/pricing/');
   }
   if (asks(/\b(call|text|phone|email|contact|reach|talk to (?:someone|staff)|speak to (?:someone|staff))\b/)) {
     return result(`You can ${callOrText} ${phone}, or email hello@apexwellnessnwi.com with general questions. Please do not send medical records or sensitive health details through those public contact routes. Pexy does not automatically forward your question to staff.`, 'Contact and location', '/merrillville/');

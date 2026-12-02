@@ -1,8 +1,8 @@
-import { bookingStatus, clinicHours, clinicPhone } from './clinic-facts.mjs';
+import { bookingStatus, callForPricing, clinicHours, clinicPhone } from './clinic-facts.mjs';
 
 export const hormoneCareHubPage = {
   slug: '/hormone-care-merrillville/',
-  modified: '2026-11-16',
+  modified: '2026-12-02',
   offerBand: true,
   navLabel: 'Hormone Care',
   title: 'Hormone Care in Merrillville, IN | Apex Wellness',
@@ -37,7 +37,7 @@ export const hormoneCareHubPage = {
       type: 'detail',
       eyebrow: 'One local location',
       heading: 'The clinic is on Broadway in Merrillville.',
-      body: `Apex Wellness offers in-person visits at 8550 Broadway, Suite B, Merrillville, IN 46410. ${bookingStatus} ${clinicHours.sentence} Fees will be posted on the Pricing page.`
+      body: `Apex Wellness offers in-person visits at 8550 Broadway, Suite B, Merrillville, IN 46410. ${bookingStatus} ${clinicHours.sentence} ${callForPricing.sentence}`
     },
     {
       type: 'linkCards',
@@ -73,7 +73,7 @@ export const hormoneCareHubPage = {
         },
         {
           question: 'Where can I learn more about the visit process?',
-          answer: 'The How It Works page explains the steps. Clinic hours are on the Location page, and fees will be posted on the Pricing page.'
+          answer: `The How It Works page explains the steps, and clinic hours are on the Location page. ${callForPricing.sentence}`
         }
       ]
     },

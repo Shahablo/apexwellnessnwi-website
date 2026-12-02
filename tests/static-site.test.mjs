@@ -1174,9 +1174,11 @@ test('every Book online button and every call link tells Tag Manager, which maps
   assert.deepEqual(events(), ['apex_book_online_click', 'apex_call_click']);
   // The header Call now button is the same call conversion, labeled call_location "header"; other call links say "page".
   clickHandler({ target: target(link({ href: 'tel:+12192072456', 'data-call-location': 'header' })) });
+  clickHandler({ target: target(link({ href: 'tel:+12192072456', 'data-call-location': 'pricing' })) });
+  clickHandler({ target: target(link({ href: 'tel:+12192072456', 'data-call-location': 'anything-else' })) });
   const callEvents = sandbox.window.dataLayer.filter((entry) => entry && entry.event === 'apex_call_click');
-  assert.deepEqual(callEvents.map((entry) => entry.call_location), ['page', 'header']);
-  sandbox.window.dataLayer.splice(sandbox.window.dataLayer.indexOf(callEvents[1]), 1);
+  assert.deepEqual(callEvents.map((entry) => entry.call_location), ['page', 'header', 'pricing', 'page']);
+  for (const extra of callEvents.slice(1)) sandbox.window.dataLayer.splice(sandbox.window.dataLayer.indexOf(extra), 1);
 
   // Clicking into the embedded scheduler moves focus into its frame: counted once per page as the same Book online
   // conversion. A blur to anything else (another tab, another frame) is not counted.
@@ -1195,7 +1197,7 @@ test('every Book online button and every call link tells Tag Manager, which maps
   for (const entry of sandbox.window.dataLayer.filter((item) => item && item.event)) {
     const allowed = entry.event === 'apex_call_click' ? ['event', 'call_location'] : ['event'];
     assert.deepEqual(Object.keys(entry), allowed, 'events carry no other data');
-    if (entry.call_location !== undefined) assert.ok(['header', 'page'].includes(entry.call_location));
+    if (entry.call_location !== undefined) assert.ok(['header', 'pricing', 'page'].includes(entry.call_location));
   }
 
   // The Tag Manager container kept in the repo maps those two events to the two Google Ads conversions.
@@ -1249,4 +1251,30 @@ test('every page header has a tracked Call now button to the left of Book online
   }
   const tags = await readFile('src/assets/tag-manager.js', 'utf8');
   assert.match(tags, /a\[href\^="tel:"\]/, 'tel: links are counted as apex_call_click');
+});
+
+test('pricing says Call for pricing, with no pending or coming-soon price wording on any page', async () => {
+  const { readFile, readdir } = await import('node:fs/promises');
+  const { join } = await import('node:path');
+  const pages = [];
+  const walk = async (dir) => {
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) await walk(path);
+      else if (entry.name === 'index.html') pages.push(path);
+    }
+  };
+  await walk('public');
+  // Dated blog articles and the dated Terms keep their original wording; every other page must not promise prices later.
+  const pending = /Not yet published|coming before we open|what fees will explain|(fees?|prices?|pricing)[^.<]{0,40}(will be|are being|is being) (posted|published|finalized|shared)/i;
+  for (const path of pages) {
+    if (/[\\/](blog|terms)[\\/]/.test(path)) continue;
+    const html = await readFile(path, 'utf8');
+    assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ''), pending, `${path} still says pricing is pending`);
+  }
+  const pricing = await readFile('public/pricing/index.html', 'utf8');
+  assert.match(pricing, /Call for pricing\./);
+  const callLinks = pricing.match(/<a class="price price-call" href="tel:\+12192072456" data-call-location="pricing">Call for pricing<\/a>/g) ?? [];
+  assert.ok(callLinks.length >= 6, 'each care area has a Call for pricing phone link');
+  assert.match(pricing, /<strong class="price">\$49<\/strong>/, 'the grand-opening price stays posted');
 });

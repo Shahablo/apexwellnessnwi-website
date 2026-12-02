@@ -22,7 +22,7 @@ test('Pexy invites only after a qualified desktop exit or engagement', () => {
 });
 
 test('Pexy invitation reflects the page without inventing a price or booking', () => {
-  assert.match(pexyNudgeCopy('/pricing/'), /being finalized/);
+  assert.match(pexyNudgeCopy('/pricing/'), /Call \(219\) 207-2456 for pricing/);
   assert.doesNotMatch(pexyNudgeCopy('/pricing/'), /\$\d+/);
   assert.match(pexyNudgeCopy('/founding-patients/'), /\$49 promotional labs offer/);
   assert.match(pexyNudgeCopy('/plan-your-visit/'), /does not book a time/);
@@ -116,10 +116,11 @@ test('Pexy separates the $49 promotional labs offer, online booking, contact req
   assert.doesNotMatch(cancel.text, /not open/i);
 });
 
-test('prices and clinician identity remain unresolved while the confirmed hours are given', () => {
+test('pricing answers say call for pricing, and clinician identity stays unresolved while the confirmed hours are given', () => {
   const pricing = answerWebsiteQuestion('What does care cost?');
   assert.equal(pricing.href, '/pricing/');
-  assert.match(pricing.text, /final prices.*not public yet/);
+  assert.match(pricing.text, /cash-pay and does not take insurance\. Call \(219\) 207-2456 for pricing/);
+  assert.doesNotMatch(pricing.text, /not public yet|will be posted|being finalized/);
   assert.doesNotMatch(pricing.text, /\$\d+/);
 
   const hours = answerWebsiteQuestion('When are your hours?');

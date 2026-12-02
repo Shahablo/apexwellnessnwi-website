@@ -15,6 +15,13 @@ export const clinicPhone = Object.freeze({
   callOrText: 'Call'
 });
 
+// Owner direction (December 2, 2026): prices are not posted and nothing says pricing is "coming". Pages say
+// "Call for pricing" with the clinic phone. The $49 grand-opening offer is the one price the site shows.
+export const callForPricing = Object.freeze({
+  label: 'Call for pricing',
+  sentence: `Call ${clinicPhone.display} for pricing.`
+});
+
 export const openingDay = Object.freeze({ date: '2026-11-20', label: 'Friday, November 20, 2026' });
 
 // The clinic opened on November 20, 2026 and is open now.

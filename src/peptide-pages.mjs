@@ -1,3 +1,5 @@
+import { callForPricing } from './clinic-facts.mjs';
+
 // Peptide therapy pages, added November 17, 2026 at the owner's request.
 // Regulatory basis checked November 17, 2026:
 // - HHS interim enforcement discretion policy for 503A compounding of six peptides, including BPC-157 and TB-500
@@ -20,7 +22,7 @@ const athleteFaq = Object.freeze({
 
 const costFaq = Object.freeze({
   question: 'What does it cost?',
-  answer: 'Apex is cash-pay. Peptide fees depend on what is prescribed and are explained before you decide. Your first visit and labs are part of the $49 opening offer while it lasts.'
+  answer: `Apex is cash-pay. Peptide prices depend on what is prescribed. ${callForPricing.sentence} Your first visit and labs are part of the $49 opening offer while it lasts.`
 });
 
 const finalSection = (heading) => ({
@@ -47,7 +49,7 @@ const morePeptides = (exclude) => ({
 
 export const peptideHubPage = {
   slug: '/peptide-therapy/',
-  modified: '2026-11-17',
+  modified: '2026-12-02',
   navLabel: 'Peptide Therapy',
   title: 'Peptide Therapy in Merrillville, IN | Apex Wellness',
   description: 'Peptide therapy in Merrillville, Indiana: BPC-157, TB-500, sermorelin and gonadorelin, prescribed after an in-person visit at Apex Wellness on Broadway.',
@@ -113,7 +115,7 @@ export const peptideHubPage = {
 
 export const bpc157Page = {
   slug: '/peptide-therapy/bpc-157/',
-  modified: '2026-11-17',
+  modified: '2026-12-02',
   navLabel: 'BPC-157',
   navParent: '/peptide-therapy/',
   title: 'BPC-157 in Merrillville, IN | Peptide Therapy | Apex Wellness',
@@ -166,7 +168,7 @@ export const bpc157Page = {
 
 export const tb500Page = {
   slug: '/peptide-therapy/tb-500/',
-  modified: '2026-11-17',
+  modified: '2026-12-02',
   navLabel: 'TB-500',
   navParent: '/peptide-therapy/',
   title: 'TB-500 in Merrillville, IN | Peptide Therapy | Apex Wellness',
@@ -218,7 +220,7 @@ export const tb500Page = {
 
 export const wolverineStackPage = {
   slug: '/peptide-therapy/wolverine-stack/',
-  modified: '2026-11-17',
+  modified: '2026-12-02',
   navLabel: 'Wolverine stack',
   navParent: '/peptide-therapy/',
   title: 'Wolverine Stack (BPC-157 + TB-500) in Merrillville, IN | Apex Wellness',
@@ -270,7 +272,7 @@ export const wolverineStackPage = {
 
 export const sermorelinPage = {
   slug: '/peptide-therapy/sermorelin/',
-  modified: '2026-11-17',
+  modified: '2026-12-02',
   navLabel: 'Sermorelin',
   navParent: '/peptide-therapy/',
   title: 'Sermorelin in Merrillville, IN | Peptide Therapy | Apex Wellness',
@@ -317,7 +319,7 @@ export const sermorelinPage = {
 
 export const gonadorelinPage = {
   slug: '/peptide-therapy/gonadorelin/',
-  modified: '2026-11-17',
+  modified: '2026-12-02',
   navLabel: 'Gonadorelin',
   navParent: '/peptide-therapy/',
   title: 'Gonadorelin in Merrillville, IN | Men’s Hormone Care | Apex Wellness',

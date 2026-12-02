@@ -1778,3 +1778,16 @@ div.pricing-table {
     flex-wrap: nowrap;
   }
 }
+
+/* Price list (December 2, 2026): a posted price, or a Call for pricing phone link. */
+.pricing-table .price,
+.pricing-card .price {
+  font-weight: 720;
+  white-space: nowrap;
+}
+
+.price-call {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

@@ -56,7 +56,8 @@ test("branded launch emails retain action, consent and plain-text fallbacks", ()
     }
     if (stage === "welcome") {
       assert.match(email.textContent, /The Apex name is on the door in Merrillville/);
-      assert.match(email.textContent, /share pricing when it's published/);
+      assert.match(email.textContent, /Call \(219\) 207-2456 for pricing\./);
+      assert.doesNotMatch(email.textContent, /when it's published/);
       assert.match(email.textContent, /does not book a visit or reserve the \$49 promotional labs offer/);
       assert.doesNotMatch(email.htmlContent + email.textContent, /first 100|\bfree\b/i);
       assert.doesNotMatch(email.htmlContent + email.textContent, /\bthanks\b/i);

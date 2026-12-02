@@ -69,7 +69,7 @@ export function renderLaunchEmail(stage, links = {}) {
     title = "You're on the list.";
     body = [
       "We're glad you're here. The Apex name is on the door in Merrillville, and we're excited to open it to our neighbors soon.",
-      BOOKING + " We'll share pricing when it's published.",
+      BOOKING + " Call " + clinicPhone.display + " for pricing.",
     ];
     action = BOOKING_PAGE;
     note = "Joining this list does not book a visit or reserve the $49 promotional labs offer.";
@@ -93,7 +93,7 @@ export function renderLaunchEmail(stage, links = {}) {
     title = "Where you'll find us.";
     body = [
       "Apex Wellness is preparing to open at " + ADDRESS + ". We're looking forward to welcoming our Northwest Indiana neighbors.",
-      BOOKING + " Pricing will be shared when it's published.",
+      BOOKING + " Call " + clinicPhone.display + " for pricing.",
     ];
     action = { url: SITE + "/", label: "Visit Apex Wellness" };
     paragraphs = [body[0], body[1], "For current updates, visit " + SITE + "/."];

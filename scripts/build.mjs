@@ -764,7 +764,7 @@ function renderBlogInline(paragraph, richText) {
   if (!richText) return escapeHtml(paragraph);
   return escapeHtml(paragraph)
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, (_, label, href) =>
+    .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+|\/(?!\/)[^\s)]*)\)/g, (_, label, href) =>
       `<a href="${href}">${label}</a>`);
 }
 

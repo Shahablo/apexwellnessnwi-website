@@ -3,15 +3,15 @@ import { clinicPhone } from './clinic-facts.mjs';
 // The open house sign-up page at /open-house/. Owner request December 5, 2026.
 // One place for the event facts: the page, the RSVP endpoint and the tests all read them from here.
 // To run another event, change `key`, the dates and the copy; RSVPs are stored per event key.
-// `rsvpCloses` is the first moment (UTC) the endpoint stops accepting sign-ups: the event's end, 1:00 p.m. Central.
+// `rsvpCloses` is the first moment (UTC) the endpoint stops accepting sign-ups: the event's end, 12:00 p.m. Central.
 export const openHouseEvent = Object.freeze({
   key: 'open-house-2026-12-19',
   date: '2026-12-19',
   dateLabel: 'Saturday, December 19',
-  timeLabel: '10 AM to 1 PM',
+  timeLabel: '10 AM to 12 PM',
   startsAt: '2026-12-19T10:00:00-06:00',
-  endsAt: '2026-12-19T13:00:00-06:00',
-  rsvpCloses: '2026-12-19T19:00:00Z',
+  endsAt: '2026-12-19T12:00:00-06:00',
+  rsvpCloses: '2026-12-19T18:00:00Z',
   consentVersion: 'open-house-rsvp-2026-12-05',
   endpoint: '/api/open-house-rsvp'
 });
@@ -60,7 +60,7 @@ export const openHousePage = Object.freeze({
   navParent: '/merrillville/',
   title: 'Open House, December 19: Free B12 Shots | Apex Wellness',
   description:
-    'Apex Wellness open house in Merrillville on Saturday, December 19, 10 AM to 1 PM. Free vitamin B12 shots, clinic tours and a fitness Q&A. Reserve your spot.',
+    'Apex Wellness open house in Merrillville on Saturday, December 19, 10 AM to 12 PM. Free vitamin B12 shots, clinic tours and a fitness Q&A. Reserve your spot.',
   eyebrow: 'Open house · Merrillville',
   h1: 'Free B12 shots at our open house.',
   h1Accent: 'open house.',
@@ -84,7 +84,7 @@ export const openHousePage = Object.freeze({
       'Optional: also email me Apex news, events and offers. I can unsubscribe anytime.',
     submitLabel: 'Reserve my spot',
     successMessage:
-      'You’re on the list. We’ll see you Saturday, December 19, between 10 AM and 1 PM at 8550 Broadway, Suite B. This is not a medical appointment.',
+      'You’re on the list. We’ll see you Saturday, December 19, between 10 AM and 12 PM at 8550 Broadway, Suite B. This is not a medical appointment.',
     closedMessage: `Sign-ups for this open house have closed. Call ${clinicPhone.display} with questions.`
   }
 });

@@ -133,7 +133,7 @@
     });
 
     form.querySelectorAll('input[type="checkbox"][name]').forEach((checkbox) => {
-      if (!checkbox.disabled) payload[checkbox.name] = checkbox.checked;
+      payload[checkbox.name] = checkbox.checked;
     });
 
     return payload;
@@ -142,38 +142,6 @@
   function initializeConsultationForm() {
     const form = document.querySelector("#consultation-form");
     if (!form) return;
-
-    const supportRequest = form.elements.namedItem("accessibility_request");
-    const phone = form.elements.namedItem("phone");
-    const phoneField = phone?.closest("[data-launch-phone-field]");
-    const phoneConsent = form.elements.namedItem("phone_followup_consent");
-    const phoneConsentField = phoneConsent?.closest("[data-phone-consent-field]");
-    const phoneConsentVersion = form.elements.namedItem("phone_followup_consent_version");
-    const listConsent = form.querySelector("[data-list-consent]");
-    const supportConsent = form.querySelector("[data-support-consent]");
-    const syncRequestPurpose = () => {
-      if (!(supportRequest instanceof HTMLInputElement) || !(phone instanceof HTMLInputElement) || !phoneField) return;
-      const supportMode = supportRequest.checked;
-      phone.required = !supportMode;
-      phone.disabled = supportMode;
-      phoneField.hidden = supportMode;
-      if (phoneConsent instanceof HTMLInputElement && phoneConsentField) {
-        phoneConsent.disabled = supportMode;
-        phoneConsentField.hidden = supportMode;
-        if (supportMode) phoneConsent.checked = false;
-      }
-      if (phoneConsentVersion instanceof HTMLInputElement) {
-        phoneConsentVersion.disabled = supportMode;
-      }
-      if (listConsent) listConsent.hidden = supportMode;
-      if (supportConsent) supportConsent.hidden = !supportMode;
-      if (supportMode) {
-        phone.removeAttribute("aria-invalid");
-        phone.removeAttribute("aria-errormessage");
-      }
-    };
-    supportRequest?.addEventListener("change", syncRequestPurpose);
-    syncRequestPurpose();
 
     let status = document.querySelector("#form-status");
     if (!status) {
@@ -288,14 +256,11 @@
         }
 
         form.reset();
-        syncRequestPurpose();
         clearFieldErrors();
         ensureStartedAt(form);
         const successMessage = payload.accessibility_request
           ? "Thank you. Apex received your website or accessibility-support request."
-          : result?.verification_pending === true
-            ? "Check your inbox and confirm your email to receive Apex opening updates. No appointment has been booked."
-            : form.dataset.successMessage;
+          : form.dataset.successMessage;
         showStatus(
           "success",
           successMessage || result?.message || "Thank you. Apex received your consultation request."
@@ -358,22 +323,11 @@
     }, { once: true });
   }
 
-  // Booking pages: hide the phone-width Book online bar while the embedded scheduler is on screen,
-  // so the bar never covers the bottom of the calendar it points to.
-  function initializeSchedulerBar() {
-    const scheduler = document.querySelector("#schedule .booking-frame");
-    if (!scheduler || !document.querySelector(".booking-bar") || !("IntersectionObserver" in window)) return;
-    new IntersectionObserver((entries) => {
-      document.body.classList.toggle("scheduler-in-view", entries.some((entry) => entry.isIntersecting));
-    }, { threshold: 0.15 }).observe(scheduler);
-  }
-
   function initialize() {
     if (redirectLegacyPriorityFragment()) return;
     initializeNavigation();
     initializeConsultationForm();
     initializeMobileConversionCta();
-    initializeSchedulerBar();
   }
 
   if (document.readyState === "loading") {

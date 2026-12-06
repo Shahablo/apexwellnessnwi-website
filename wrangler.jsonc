@@ -39,7 +39,9 @@
     "BREVO_REPLY_TO_EMAIL": "shahab@apexwellnessnwi.com",
     "FOUNDING_CONSENT_VERSION": "launch-list-split-2026-10-26",
     "LAUNCH_EMAIL_ENABLED": "true",
-    "LAUNCH_EMAIL_FOLLOWUPS_ENABLED": "true"
+    "LAUNCH_EMAIL_FOLLOWUPS_ENABLED": "true",
+    "OPEN_HOUSE_RSVP_ENABLED": "true",
+    "OPEN_HOUSE_NOTIFY_ENABLED": "true"
   },
   "triggers": {
     "crons": ["*/5 * * * *"]

@@ -166,6 +166,8 @@
 
   document.addEventListener("consultation:success", () => {
     const form = document.querySelector("#consultation-form");
+    // Open house RSVPs are counted from the stored sign-ups, not as Launch List form events.
+    if (form?.getAttribute("action") === "/api/open-house-rsvp") return;
     const group = form?.getAttribute("action") === "/api/appointment-contact" ? "plan_visit" : "launch_list";
     measurement.record("form_submit_success", { page_key: currentPageKey, form_group: group });
   });

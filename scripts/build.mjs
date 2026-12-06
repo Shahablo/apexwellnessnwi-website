@@ -8,6 +8,7 @@ import { visitDetails } from "../src/visit-details.mjs";
 import { bookingStatus, callForPricing, clinicHours, grandOpeningOffer, openingDay, clinicPhone } from "../src/clinic-facts.mjs";
 import { bookOnlineUrl, bookingFrameOrigin, bookingFrameUrl, schedulingUrl } from "../src/visit-planner.mjs";
 import { blogPosts } from "../src/blog-posts.mjs";
+import { openHouseEvent, openHouseQuestions } from "../src/open-house.mjs";
 
 const rootDirectory = fileURLToPath(new URL("../", import.meta.url));
 const publicDirectory = join(rootDirectory, "public");
@@ -819,7 +820,53 @@ function renderBookingLanding(page) {
     </div></section>`;
 }
 
+// The open house sign-up page at /open-house/. Event facts and copy live in src/open-house.mjs.
+// The form reuses #consultation-form so src/assets/site.js submits it; its action is the RSVP endpoint.
+function renderOpenHouse(page) {
+  const { form } = page;
+  const accentStart = page.h1Accent && page.h1.endsWith(page.h1Accent) ? page.h1.length - page.h1Accent.length : page.h1.length;
+  const { goals, duration, barrier } = openHouseQuestions;
+  const chip = (type, name, value, label) => `<label class="open-house-chip"><input type="${type}" name="${escapeHtml(name)}" value="${escapeHtml(value)}"><span>${escapeHtml(label)}</span></label>`;
+  const questions = `<fieldset class="open-house-question field-full"><legend>${escapeHtml(goals.prompt)}</legend><p class="field-help">${escapeHtml(goals.hint)}</p><div class="open-house-chips">${goals.options.map((option) => chip("checkbox", `goal_${option.key}`, "true", option.label)).join("")}</div></fieldset>
+          <fieldset class="open-house-question field-full"><legend>${escapeHtml(duration.prompt)}</legend><div class="open-house-chips">${duration.options.map((option) => chip("radio", "duration", option.key, option.label)).join("")}</div></fieldset>
+          <fieldset class="open-house-question field-full"><legend>${escapeHtml(barrier.prompt)}</legend><div class="open-house-chips">${barrier.options.map((option) => chip("radio", "barrier", option.key, option.label)).join("")}</div></fieldset>`;
+  return `<main id="main-content" class="page open-house-page" tabindex="-1">
+    <section class="booking-hero booking-hero-ad" aria-labelledby="page-title"><div class="container booking-hero-inner">
+      <p class="eyebrow">${escapeHtml(page.eyebrow)}</p>
+      <h1 id="page-title">${escapeHtml(page.h1.slice(0, accentStart))}<em>${escapeHtml(page.h1.slice(accentStart))}</em></h1>
+      <p class="booking-offer"><strong>${escapeHtml(openHouseEvent.dateLabel)}, ${escapeHtml(openHouseEvent.timeLabel)}.</strong> ${escapeHtml(page.intro)}</p>
+      <div class="booking-actions"><a class="button" href="#consultation-request">${escapeHtml(form.submitLabel)}</a><a class="booking-call" href="${escapeHtml(site.phoneHref)}">Call ${escapeHtml(clinicPhone.display)}</a></div>
+      <p class="booking-strip"><span>${escapeHtml(openHouseEvent.dateLabel)} · ${escapeHtml(openHouseEvent.timeLabel)}</span> <span>${escapeHtml(site.address.streetAddress)}, ${escapeHtml(site.address.addressLocality)}</span></p>
+    </div></section>
+    <section class="booking-details open-house-details" aria-labelledby="open-house-highlights"><div class="container open-house-inner">
+      <div class="booking-covers-block">
+        <h2 id="open-house-highlights">What’s happening</h2>
+        <ul class="booking-covers open-house-covers" aria-labelledby="open-house-highlights">${page.highlights.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+      </div>
+      <div class="form-card conversion-form-card" id="consultation-request" tabindex="-1">
+        <h2 id="consultation-form-heading">${escapeHtml(form.heading)}</h2>
+        <p id="form-guidance">${escapeHtml(form.guidance)}</p>
+        <form id="consultation-form" action="${escapeHtml(openHouseEvent.endpoint)}" method="post" aria-labelledby="consultation-form-heading" aria-describedby="form-guidance" data-success-message="${escapeHtml(form.successMessage)}">
+          <div class="field field-full"><label for="full-name">Name</label><input id="full-name" name="full_name" type="text" autocomplete="name" minlength="2" maxlength="100" required></div>
+          <div class="field field-full"><label for="phone">Cell phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" minlength="10" maxlength="25" required></div>
+          <div class="field field-full"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required></div>
+          ${questions}
+          <div class="field-honeypot" aria-hidden="true"><label for="website">Leave this field blank</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" maxlength="200" aria-hidden="true"></div>
+          <input name="consent_version" type="hidden" value="${escapeHtml(openHouseEvent.consentVersion)}"><input name="form_started_at" type="hidden">
+          <label class="consent field-full" for="contact-consent"><input id="contact-consent" name="contact_consent" type="checkbox" value="true" required><span>${escapeHtml(form.contactConsent)} I have read the <a href="/privacy/">Privacy Policy</a> and <a href="/communications-consent/">Communications Consent</a>.</span></label>
+          <label class="consent field-full consent-optional" for="updates-consent"><input id="updates-consent" name="updates_consent" type="checkbox" value="true"><span>${escapeHtml(form.updatesConsent)}</span></label>
+          <button class="button" type="submit" data-loading-label="Saving…">${escapeHtml(form.submitLabel)}</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+          <noscript><p class="form-status is-visible is-error">JavaScript is required to send this form. You can call <a href="${escapeHtml(site.phoneHref)}">${escapeHtml(clinicPhone.display)}</a> instead.</p></noscript>
+        </form>
+      </div>
+      <p class="booking-fine-print open-house-fine-print">${escapeHtml(page.finePrint)}</p>
+    </div></section>
+  </main>`;
+}
+
 function renderMain(pageKey, page) {
+  if (page.kind === 'openHouse') return renderOpenHouse(page);
   if (page.kind === 'visitPlanner') return renderVisitPlanner(page);
   if (pageKey === 'home') return renderHome(page);
   if (page.kind === "blogIndex") return renderBlogIndex(page);
@@ -1197,6 +1244,9 @@ function buildRedirects() {
 /priority-list /founding-patients/ 301
 /priority-list/ /founding-patients/ 301
 /founding-patients /founding-patients/ 301
+/open-house /open-house/ 301
+/openhouse /open-house/ 301
+/openhouse/ /open-house/ 301
 `;
 }
 

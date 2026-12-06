@@ -5,6 +5,7 @@ import { merrillvillePage, visitDetails } from './visit-details.mjs';
 import { visitPlannerPage } from './visit-planner.mjs';
 import { nearbyVisitPages } from './nearby-visit-pages.mjs';
 import { bookingAdPages } from './booking-pages.mjs';
+import { openHousePage } from './open-house.mjs';
 import { bookingStatus, callForPricing, clinicHours, grandOpeningOffer, clinicPhone } from './clinic-facts.mjs';
 
 // Sitewide call to action. Since November 16, 2026 it opens the booking page; the Launch List signup is no longer on the site.
@@ -124,6 +125,7 @@ export const pages = Object.freeze({
   'womens-hormone-replacement-therapy': womensHrtPage,
   ...peptidePages,
   'plan-your-visit': visitPlannerPage,
+  'open-house': openHousePage,
   merrillville: merrillvillePage,
   'visit-from-munster': nearbyVisitPages.munster,
   'visit-from-crown-point': nearbyVisitPages.crownPoint,
@@ -932,18 +934,18 @@ export const pages = Object.freeze({
     title: 'Privacy Policy | Apex Wellness',
     description:
       'Read how the Apex Wellness website handles contact requests and optional Pexy website-question follow-ups.',
-    eyebrow: 'Updated November 24, 2026',
+    eyebrow: 'Updated December 5, 2026',
     h1: 'Privacy Policy',
     intro:
       'This policy explains the limited information collected through the Apex Wellness website, its contact forms, and Pexy’s optional follow-up form. It may be updated as clinical services and secure patient systems are introduced.',
     cta: bookingPageCta,
-    effectiveDate: 'November 24, 2026',
+    effectiveDate: 'December 5, 2026',
     sections: [
       {
         type: 'policySection',
         heading: 'Information we collect',
         paragraphs: [
-          'The Launch List form asks for your name, email address and phone number. Its required email checkbox covers opening updates. A separate optional checkbox permits a manual call only to clarify your signup or share confirmed scheduling availability; leaving it unchecked does not prevent joining. It does not authorize text messages, automated calls or unrelated promotional calls. If you select website or accessibility support instead, the phone field is not required or submitted and Apex uses your name and email to respond. The separate Plan Your Visit form asks for your name, email and phone number so Apex can follow up about arranging a future visit. If Pexy cannot answer a general website question, its optional follow-up form asks for your name, email and a newly typed general question. Each request has its own purpose and consent; a Pexy follow-up does not subscribe you to marketing emails or text messages, reserve a visit, or start clinical intake. Please do not submit symptoms, diagnoses, medications, laboratory values, insurance information, or other sensitive medical details.',
+          'The Launch List form asks for your name, email address and phone number. Its required email checkbox covers opening updates. A separate optional checkbox permits a manual call only to clarify your signup or share confirmed scheduling availability; leaving it unchecked does not prevent joining. It does not authorize text messages, automated calls or unrelated promotional calls. If you select website or accessibility support instead, the phone field is not required or submitted and Apex uses your name and email to respond. The separate Plan Your Visit form asks for your name, email and phone number so Apex can follow up about arranging a future visit. The open house sign-up form asks for your name, cell phone number and email so Apex can hold your place and contact you about that event; an optional checkbox adds you to Apex news emails. It also has three optional tap-to-pick questions about what you would like to change, how long it has been on your mind and what has held you back, which Apex uses to make its follow-up about that event relevant to you. They are not a medical intake and you can skip them. Apex staff receive an internal email notice of each open house sign-up, including any answers you chose. If Pexy cannot answer a general website question, its optional follow-up form asks for your name, email and a newly typed general question. Each request has its own purpose and consent; a Pexy follow-up does not subscribe you to marketing emails or text messages, reserve a visit, or start clinical intake. Please do not submit symptoms, diagnoses, medications, laboratory values, insurance information, or other sensitive medical details.',
           'For security, reliability, and consent records, the site may also record the submission time, consent version, source domain, browser or device information, and whether the submission passed anti-spam checks. The raw IP address is not retained. Only a one-way salted hash derived from it is retained for abuse prevention and rate limiting.',
           'Earlier priority-list records remain associated with the consent provided when they were submitted. They are not silently converted into consultation requests.'
         ]
@@ -1082,18 +1084,18 @@ export const pages = Object.freeze({
     title: 'Communications Consent | Apex Wellness',
     description:
       'Understand Apex Wellness consent for opening updates, visit requests, and replies to general Pexy website questions.',
-    eyebrow: 'Updated October 26, 2026',
+    eyebrow: 'Updated December 5, 2026',
     h1: 'Communications Consent',
     intro:
-      `Separate permissions apply to Launch List emails, optional manual Launch List calls, appointment follow-up and Pexy’s general-question follow-up. The Launch List requires a phone number, but Apex will not call from that signup unless the separate optional call box is checked. For website or accessibility support, call ${clinicPhone.display} or email hello@apexwellnessnwi.com. Pexy’s form requests an email for a reply to one general question. None of these forms authorizes text messages, automated calls or unrelated promotional calls.`,
+      `Separate permissions apply to Launch List emails, optional manual Launch List calls, appointment follow-up and Pexy’s general-question follow-up. The Launch List requires a phone number, but Apex will not call from that signup unless the separate optional call box is checked. For website or accessibility support, call ${clinicPhone.display} or email hello@apexwellnessnwi.com. Pexy’s form requests an email for a reply to one general question. Except for the open house sign-up described below, none of these forms authorizes text messages. None authorizes automated calls or unrelated promotional calls.`,
     cta: bookingPageCta,
-    effectiveDate: 'October 26, 2026',
+    effectiveDate: 'December 5, 2026',
     sections: [
       {
         type: 'policySection',
         heading: 'What you agree to receive',
         paragraphs: [
-          'The required Launch List email checkbox asks permission for opening updates; you can unsubscribe from emails. A separate optional checkbox permits only a manual call to clarify your signup or share confirmed scheduling availability. Leaving that box unchecked does not prevent joining the list. Neither checkbox authorizes text messages, automated calls or unrelated promotional calls. The appointment follow-up checkbox separately asks permission for Apex to call or email you about arranging a future visit when availability is confirmed. Pexy’s follow-up checkbox asks permission for Apex to email you only about the general question you type into that form. Pexy does not send its earlier question or a transcript. These permissions are stored separately. A Pexy follow-up does not subscribe you to marketing messages, reserve a visit, or start clinical care.',
+          'The required Launch List email checkbox asks permission for opening updates; you can unsubscribe from emails. A separate optional checkbox permits only a manual call to clarify your signup or share confirmed scheduling availability. Leaving that box unchecked does not prevent joining the list. Neither checkbox authorizes text messages, automated calls or unrelated promotional calls. The appointment follow-up checkbox separately asks permission for Apex to call or email you about arranging a future visit when availability is confirmed. The open house sign-up checkbox asks permission for Apex to email, call or text you about that open house only, such as a confirmation and a reminder; texts are sent by Apex staff, not by an automated system, and you can reply STOP to end them. Its separate optional checkbox asks permission to email you Apex news, events and offers, and you can unsubscribe from those emails. Pexy’s follow-up checkbox asks permission for Apex to email you only about the general question you type into that form. Pexy does not send its earlier question or a transcript. These permissions are stored separately. A Pexy follow-up does not subscribe you to marketing messages, reserve a visit, or start clinical care.',
           'If you check the website or accessibility support option, Apex may email you to respond to that request; it will not treat that selection as a consultation-marketing request. Consultation-related messages may be informational and promotional. Messages are not medical advice, clinical messages, appointment confirmations, or emergency communications.'
         ]
       },

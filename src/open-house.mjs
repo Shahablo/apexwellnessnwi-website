@@ -67,8 +67,8 @@ export const openHousePage = Object.freeze({
   intro:
     'Stop in, get a vitamin B12 shot on us, and meet the team at the new wellness clinic in Merrillville. Walk-ins are welcome. Reserving below helps us have a shot ready for you.',
   highlights: [
-    'Free vitamin B12 shot, given by our nurse practitioner',
-    'Meet Shanon, our nurse practitioner',
+    'Free vitamin B12 shot, given by our clinical team',
+    'Meet Shanon, our nurse practitioner, and Alex, our medical assistant',
     'Fitness Q&A with a local trainer',
     'Tour the clinic and our in-house lab'
   ],

@@ -2,6 +2,7 @@ import { launchListClosedNote, nowOpenNote, clinicPhone } from './clinic-facts.m
 
 export const comingSoonStatusArticle = Object.freeze({
   slug: '/blog/what-coming-soon-means-at-apex/',
+  featureInRelated: false,
   status: 'published',
   editorialType: 'nonmedical',
   title: 'What “Coming Soon” Means at Apex Wellness, Merrillville | Apex Wellness',

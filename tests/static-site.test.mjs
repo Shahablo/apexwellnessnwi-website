@@ -1278,3 +1278,31 @@ test('pricing says Call for pricing, with no pending or coming-soon price wordin
   assert.ok(callLinks.length >= 6, 'each care area has a Call for pricing phone link');
   assert.match(pricing, /<strong class="price">\$49<\/strong>/, 'the grand-opening price stays posted');
 });
+
+test('articles and service pages link to each other', async () => {
+  const featured = publishedBlogPosts.filter((post) => post.featureInRelated !== false);
+  const readPage = async (slug) => readFile(join(publicRoot, ...slug.split('/').filter(Boolean), 'index.html'), 'utf8');
+  // Every featured article is linked from the service page it names, unless that page already lists three newer articles.
+  for (const post of featured) {
+    const target = post.relatedService.href;
+    const page = Object.values(pages).find((item) => item.slug === target);
+    if (!page || page.landing || page.kind || page.effectiveDate) continue;
+    const newer = featured.filter((other) => other.relatedService.href === target && other.published > post.published).length;
+    const html = await readPage(target);
+    if (newer < 3) assert.ok(html.includes(`href="${post.slug}"`), `${target} links to ${post.slug}`);
+  }
+  // Every published article ends with up to three related articles, never itself and never a launch-era post.
+  for (const post of publishedBlogPosts) {
+    const html = await readPage(post.slug);
+    const block = html.match(/<section class="article-sources article-related"[\s\S]*?<\/section>/)?.[0] ?? '';
+    const links = [...block.matchAll(/href="(\/blog\/[^"]+)"/g)].map((match) => match[1]);
+    assert.ok(links.length >= 1 && links.length <= 3, `${post.slug} has related reading`);
+    assert.ok(!links.includes(post.slug), `${post.slug} does not link to itself`);
+    for (const link of links) assert.ok(featured.some((item) => item.slug === link), `${post.slug} links only to featured articles`);
+  }
+  // Launch-era articles stay out of service pages.
+  for (const post of publishedBlogPosts.filter((item) => item.featureInRelated === false)) {
+    const html = await readPage(post.relatedService.href).catch(() => '');
+    assert.ok(!html.includes(`href="${post.slug}"`) || post.relatedService.href.startsWith('/blog/'), `${post.relatedService.href} does not feature ${post.slug}`);
+  }
+});

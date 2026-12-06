@@ -389,6 +389,51 @@ function faqMarkup(items) {
   </div>`;
 }
 
+// Internal links between articles and service pages, built from each post's relatedService and category.
+// New posts are linked automatically: from the service page they name, and from up to three related articles.
+// Launch-era posts set featureInRelated: false. They stay in the archive but are never featured, since they describe the clinic before opening.
+const featuredBlogPosts = publishedBlogPosts.filter((post) => post.featureInRelated !== false);
+
+function postsForServicePage(slug) {
+  return featuredBlogPosts.filter((post) => post.relatedService?.href === slug).slice(0, 3);
+}
+
+// Service pages grouped by topic, so a women's HRT article suggests women's midlife reading before men's health.
+function topicOf(href = '') {
+  if (href.startsWith('/womens-')) return 'women';
+  if (href.startsWith('/mens-')) return 'men';
+  if (href.startsWith('/weight-')) return 'weight';
+  if (href.startsWith('/peptide-')) return 'peptides';
+  if (href.startsWith('/hair-')) return 'hair';
+  return 'general';
+}
+
+function relatedPostsFor(page) {
+  const href = page.relatedService?.href;
+  const score = (post) => (post.relatedService?.href === href ? 3 : 0)
+    + (topicOf(post.relatedService?.href) === topicOf(href) && topicOf(href) !== 'general' ? 2 : 0)
+    + (post.category === page.category ? 1 : 0);
+  return featuredBlogPosts
+    .filter((post) => post.slug !== page.slug)
+    .map((post, recency) => ({ post, recency, score: score(post) }))
+    .sort((a, b) => b.score - a.score || a.recency - b.recency)
+    .slice(0, 3)
+    .map(({ post }) => post);
+}
+
+function servicePageArticlesMarkup(page, index) {
+  const posts = postsForServicePage(page.slug);
+  if (!posts.length) return '';
+  const items = posts.map((post) => ({ title: post.h1, body: post.excerpt, href: post.slug, label: 'Read the article' }));
+  return renderSection({ type: 'linkCards', eyebrow: 'From the Apex blog', heading: 'Read more before your visit.', items }, index);
+}
+
+function relatedReadingMarkup(page) {
+  const posts = relatedPostsFor(page);
+  if (!posts.length) return '';
+  return `<section class="article-sources article-related" aria-labelledby="related-reading"><h2 id="related-reading">Keep reading</h2><ul>${posts.map((post) => `<li><a href="${escapeHtml(post.slug)}">${escapeHtml(post.h1)}</a><br>${escapeHtml(post.excerpt)}</li>`).join("\n")}</ul></section>`;
+}
+
 function planningLinksMarkup(items) {
   return `<ul class="planning-links">${items.map((item) => `<li><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.body)}</p><a class="text-link" href="${escapeHtml(item.href)}">${escapeHtml(item.label)} <span aria-hidden="true">↗</span></a></li>`).join('')}</ul>`;
 }
@@ -719,7 +764,7 @@ function renderBlogInline(paragraph, richText) {
   if (!richText) return escapeHtml(paragraph);
   return escapeHtml(paragraph)
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, (_, label, href) =>
+    .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+|\/(?!\/)[^\s)]*)\)/g, (_, label, href) =>
       `<a href="${href}">${label}</a>`);
 }
 
@@ -772,6 +817,7 @@ function renderBlogPost(page) {
         ${articleSections}
         <aside class="medical-note" aria-labelledby="medical-disclaimer"><h2 id="medical-disclaimer">${escapeHtml(disclaimerHeading)}</h2><p>${escapeHtml(disclaimer)}</p></aside>
         <section class="article-sources" aria-labelledby="sources-reviewed"><h2 id="sources-reviewed">Sources reviewed</h2><ul>${sourceList}</ul><p class="editorial-note">${escapeHtml(page.editorialNote || "Published by Apex Wellness for general education. No individual physician medical review is claimed unless a reviewer is explicitly named. Sources and publication dates are provided so you can evaluate the information; your own care requires a clinical conversation.")}</p></section>
+        ${relatedReadingMarkup(page)}
         <section class="article-cta" aria-labelledby="keep-exploring"><p class="eyebrow">Keep exploring</p><h2 id="keep-exploring">Useful information is a start. Individual care is the next step.</h2><p>${escapeHtml(page.ctaBody || "Apex Wellness is open in Merrillville.")}</p>${bookOnlineUrl() ? `<p class="article-cta-booking">${escapeHtml(bookingStatus)} ${bookOnlineLinkMarkup()}</p>` : ""}<div class="button-row">${buttonMarkup(page.relatedService, true)}${buttonMarkup(site.cta)}</div></section>
       </div>
     </article>
@@ -888,7 +934,8 @@ function renderMain(pageKey, page) {
     ${page.landing ? renderBookingLanding(page) : renderHero(pageKey, page)}
     ${site.navigation.some((item) => item.section === 'care' && item.href === (page.navParent ?? page.slug)) ? renderCareDetails(page) : ''}
     ${page.sections.map(renderSection).join("\n")}
-    ${site.navigation.some((item) => item.section === 'care' && item.href === (page.navParent ?? page.slug)) ? renderSection({ type: 'linkCards', eyebrow: 'Plan your next step', heading: 'The details that help you decide.', items: visitDetails.planningLinks }, page.sections.length) : ''}
+    ${page.landing ? '' : servicePageArticlesMarkup(page, page.sections.length)}
+    ${site.navigation.some((item) => item.section === 'care' && item.href === (page.navParent ?? page.slug)) ? renderSection({ type: 'linkCards', eyebrow: 'Plan your next step', heading: 'The details that help you decide.', items: visitDetails.planningLinks }, page.sections.length + 1) : ''}
     ${page.landing ? '' : renderLaunchCta()}
   </main>`;
 }

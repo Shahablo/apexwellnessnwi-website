@@ -2,6 +2,7 @@ import { launchListClosedNote } from './clinic-facts.mjs';
 
 export const launchListArticle = {
   slug: '/blog/launch-list-what-to-share/',
+  featureInRelated: false,
   status: 'published',
   editorialType: 'nonmedical',
   title: 'What to Share on a Clinic Launch List | Apex Wellness',

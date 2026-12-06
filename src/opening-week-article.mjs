@@ -2,6 +2,7 @@ import { nowOpenNote, clinicPhone } from './clinic-facts.mjs';
 
 export const openingWeekArticle = Object.freeze({
   slug: '/blog/apex-wellness-opens-friday-first-visit/',
+  featureInRelated: false,
   status: 'published',
   editorialType: 'nonmedical',
   title: 'Apex Wellness Is Now Open in Merrillville: Your First Visit',

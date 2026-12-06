@@ -1,5 +1,13 @@
 # Editorial publication workflow
 
+## Current direction (December 6, 2026)
+
+The owner directed on December 6, 2026 that the blog resume at three articles a week and that posts be auto-approved. This standing approval covers every routine article, including articles with clinical content, so no per-version owner sign-off is needed before release. It does not relax the content rules: no doses, no named or invented reviewer, no prices beyond the published $49 first-visit offer and "Call for pricing", sources cited and rechecked, and every public-identity exclusion in `AGENTS.md`. A scheduled task publishes on Monday, Wednesday and Friday, one article per run, and replaces the daily 9 a.m. check described below, which was not running.
+
+Internal links are built automatically. Each service page lists up to three newer articles whose `relatedService` points at it, and every article ends with up to three related articles chosen by service page, topic and category. Launch-era articles set `featureInRelated: false` so they stay in the archive without being featured. Articles should also link in the body to the service page and one or two earlier articles where it reads naturally.
+
+The owner also directed on December 6 that Instagram and TikTok posts be scheduled for automatic publishing rather than left as Buffer drafts, which never publish. Facebook goes through Wajeeh by email while the Facebook Page is disconnected from Buffer. The rest of this document is the earlier workflow, kept for its history; where it conflicts with this section, this section applies.
+
 Effective September 15, 2026. Target: exactly three verified live website articles in each America/Chicago Monday-Sunday week, on three distinct varied dates rather than a fixed weekday pattern. The workflow checks daily at 9:00 a.m. and records the selected dates before release. The owner granted standing website-blog approval for this cadence. This supersedes the earlier weekly Wednesday and every-two-days plans; older calendars remain topic backlogs, not publication receipts. Medical authorization remains version-specific.
 
 ## Explicit draft gate

@@ -33,6 +33,7 @@ export const blogPosts = Object.freeze([
   personalGoalsArticle,
   {
     "slug": "/blog/apex-wellness-coming-soon-merrillville/",
+    "featureInRelated": false,
     "title": "Apex Wellness Is Now Open in Merrillville | Launch Update",
     "description": "Apex Wellness opened November 20, 2026 at 8550 Broadway, Suite B, Merrillville, IN 46410. Weight, metabolic, hormone, hair-loss and peptide care.",
     "eyebrow": "Apex Wellness updates",

@@ -515,3 +515,21 @@ async function dispatchRequest(context, appointmentContact = false) {
 
 export const onRequest = (context) => dispatchRequest(context, false);
 export const onAppointmentRequest = (context) => dispatchRequest(context, true);
+
+// Shared with other contact-only endpoints (functions/api/open-house.js) so validation,
+// rate limiting and response headers stay identical across forms.
+export const contactEndpointInternals = Object.freeze({
+  ALLOWED_ORIGINS,
+  MAX_BODY_BYTES,
+  MIN_FORM_TIME_MS,
+  responseHeaders,
+  json,
+  failure,
+  normalizeName,
+  normalizeEmail,
+  normalizePhone,
+  normalizeUserAgent,
+  sha256,
+  consumeRateLimits,
+  readJsonBody,
+});

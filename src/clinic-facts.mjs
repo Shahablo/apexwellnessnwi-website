@@ -2,16 +2,17 @@
 // facts that several pages repeat. Pexy (src/assets/site-help.mjs) cannot import
 // modules, so its copies are checked against this file in tests/site-help.test.mjs.
 // Public phone number: every page, call button, schema entry and email reads it from here.
-// Owner direction (December 2, 2026): the public number is the Google Voice line (219) 207-2456.
-// It replaces the practice line (219) 525-5100, which was public from November 27 to December 2, 2026.
+// Owner direction (December 9, 2026): the public number is the practice line (219) 525-5100, switched at
+// 11 AM when call forwarding was set up so calls reach someone when the front desk is away. It replaces the
+// Google Voice line (219) 207-2456 (public December 2 to 9, 2026), which stays active for printed materials.
 // The copy says "Call", not "Call or text", until the owner confirms texts to this line are answered.
 // Pexy keeps its own copy in src/assets/site-help.mjs (it cannot import modules);
 // tests/site-help.test.mjs checks that the two match.
 export const clinicPhone = Object.freeze({
-  display: '(219) 207-2456',
-  dashed: '219-207-2456',
-  href: 'tel:+12192072456',
-  e164: '+12192072456',
+  display: '(219) 525-5100',
+  dashed: '219-525-5100',
+  href: 'tel:+12195255100',
+  e164: '+12195255100',
   callOrText: 'Call'
 });
 

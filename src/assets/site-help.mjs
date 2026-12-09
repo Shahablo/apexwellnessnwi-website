@@ -9,7 +9,7 @@ export function shouldOfferPexy({ elapsedMs, desktop, topExit = false, engaged =
 }
 
 // Mirrors clinicPhone in src/clinic-facts.mjs (display and callOrText, lowercased here).
-const phone = '(219) 207-2456';
+const phone = '(219) 525-5100';
 
 export function pexyNudgeCopy(pathname = '/') {
   if (/^\/pricing\/?$/.test(pathname)) return `Pricing questions? Call ${phone} for pricing, or ask me about the grand-opening offer.`;

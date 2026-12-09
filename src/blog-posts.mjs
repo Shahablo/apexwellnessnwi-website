@@ -15,8 +15,10 @@ import { midwestObesityMapArticle } from './midwest-obesity-map-article.mjs';
 import { openingWeekArticle } from './opening-week-article.mjs';
 import { menopauseSymptomsArticle } from './menopause-symptoms-article.mjs';
 import { perimenopauseSignsArticle } from './perimenopause-signs-article.mjs';
+import { hormoneTherapyBasicsArticle } from './hormone-therapy-basics-article.mjs';
 
 export const blogPosts = Object.freeze([
+  hormoneTherapyBasicsArticle,
   perimenopauseSignsArticle,
   menopauseSymptomsArticle,
   openingWeekArticle,

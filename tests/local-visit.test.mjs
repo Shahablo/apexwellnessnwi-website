@@ -36,7 +36,7 @@ test('each care page links to practical next steps and its own working FAQ ancho
     assert.ok(html.includes(`id="${anchor[1]}"`), `${item.href}: resolved FAQ target`);
     assert.doesNotMatch(html, /<iframe|<form[^>]*action="https?:/i);
   }
-  assert.match(pages['weight-management'].sections.find(section => section.type === 'faq').items[1].answer, /Call \(219\) 207-2456 for pricing\..*included or billed separately/);
+  assert.match(pages['weight-management'].sections.find(section => section.type === 'faq').items[1].answer, /Call \(219\) 525-5100 for pricing\..*included or billed separately/);
 });
 
 test('nearby-town visitor pages have distinct route help and one truthful clinic location', async () => {

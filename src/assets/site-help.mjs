@@ -84,7 +84,7 @@ export function answerWebsiteQuestion(input, launchLabel = 'November 20, 2026') 
     return result(`To change or cancel a visit you booked, call ${phone}. You can read the current website policies; final cancellation and payment terms will be shared before you pay.`, 'Cancellation and refunds', '/cancellation-refunds/');
   }
   if (asks(/\b(who|physician|doctor|clinician|provider|team|founder|shahab)\b/)) {
-    return result('Apex was founded by Shahab Siddique. The confirmed care team, roles and credentials will be shared on the About page. Pexy cannot identify a clinician for a visit.', 'Meet the founder', '/about/');
+    return result('Apex was co-founded by Shahab Siddique. The confirmed care team, roles and credentials will be shared on the About page. Pexy cannot identify a clinician for a visit.', 'Meet the team', '/about/');
   }
 
   // Care-area answers describe the existing public pages, not individual eligibility or treatment.

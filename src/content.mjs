@@ -611,7 +611,7 @@ export const pages = Object.freeze({
         heading: 'Four connected areas of care.',
         items: [{
           title: 'Why these four areas?',
-          body: 'Read the founder’s introduction to the areas Apex offers in Merrillville.',
+          body: 'Read co-founder Shahab Siddique’s introduction to the areas Apex offers in Merrillville.',
           label: 'Read the Apex story',
           href: '/blog/why-four-areas-of-care/'
         }]
@@ -715,11 +715,11 @@ export const pages = Object.freeze({
     navLabel: 'About',
     title: 'Meet the Team | Apex Wellness Northwest Indiana',
     description:
-      'Meet founder Shahab Siddique, family nurse practitioner Shanon Mekola, and medical assistant Alexandria Auriemma of Apex Wellness in Merrillville.',
+      'Meet co-founder Shahab Siddique, family nurse practitioner Shanon Mekola, and medical assistant Alexandria Auriemma of Apex Wellness in Merrillville.',
     eyebrow: 'The people behind Apex',
     h1: 'Meet the people behind Apex.',
     intro:
-      'Get to know the founder, family nurse practitioner and medical assistant behind Apex Wellness in Merrillville.',
+      'Get to know co-founder Shahab Siddique, our family nurse practitioner and our medical assistant at Apex Wellness in Merrillville.',
     cta: bookingPageCta,
     sections: [
       {
@@ -729,7 +729,7 @@ export const pages = Object.freeze({
           {
             id: 'shahab-siddique',
             name: 'Shahab Siddique',
-            context: 'Founder',
+            context: 'Co-founder',
             headline: 'More years doing the things you love.',
             image: { file: 'shahab-siddique-warm-v1.webp', width: 1254, height: 1254 },
             paragraphs: [

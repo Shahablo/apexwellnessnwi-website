@@ -1306,3 +1306,29 @@ test('articles and service pages link to each other', async () => {
     assert.ok(!html.includes(`href="${post.slug}"`) || post.relatedService.href.startsWith('/blog/'), `${post.relatedService.href} does not feature ${post.slug}`);
   }
 });
+
+test("home shows the clinic's own short videos from this site, with captions and no third-party embeds", async () => {
+  const social = pages.home.editorial.social;
+  assert.equal(social.videos.length, 2);
+  const home = await readFile(join(projectRoot, 'public', 'index.html'), 'utf8');
+  assert.match(home, /<section class="section home-social" aria-labelledby="social-heading">/);
+  for (const video of social.videos) {
+    for (const file of [video.file, video.captionFile]) assert.ok(existsSync(join(projectRoot, 'assets', 'video', file)), file);
+    assert.ok(existsSync(join(projectRoot, 'assets', 'images', video.poster)), video.poster);
+    assert.ok(home.includes(`/assets/video/${video.file}`), video.file);
+    assert.match(await readFile(join(projectRoot, 'assets', 'video', video.captionFile), 'utf8'), /^WEBVTT/);
+    assert.ok(video.transcript.length > 0);
+  }
+  const section = home.slice(home.indexOf('class="section home-social"'), home.indexOf('home-quick-answers'));
+  assert.equal((section.match(/<video /g) || []).length, 2);
+  assert.equal((section.match(/preload="none"/g) || []).length, 2);
+  assert.equal((section.match(/<track kind="captions"/g) || []).length, 2);
+  // Served from this site only: the page-wide CSP allows no social-network hosts and keeps media-src 'self'.
+  assert.doesNotMatch(section, /<iframe|<script|embed\.js|instagram\.com\/embed|tiktok\.com\/embed/i);
+  assert.doesNotMatch(JSON.stringify(social), /Atif|Wajeeh|physician|doctor|guarantee|—|first 50|while supplies last/i);
+  for (const label of social.followLabels) assert.ok(site.social.some((profile) => profile.label === label && profile.handle), label);
+  const headers = await readFile(join(projectRoot, 'public', '_headers'), 'utf8');
+  const csp = headers.split(String.fromCharCode(10)).find((line) => line.includes('Content-Security-Policy:'));
+  assert.match(csp, /media-src 'self'(;|$)/);
+  assert.doesNotMatch(csp, /instagram|tiktok|facebook|fbcdn|ttwstatic/i);
+});

@@ -720,11 +720,10 @@ body:not(.page-home) .planning-links{margin-top:1rem}
 
 /* Odd last care card (five care areas since Nov 17, 2026): center it in the two-column grid. */
 @media(min-width:48.01rem){.care-cards>.care-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - .75rem)}}
-/* Home hero call button (November 24, 2026): light outline so it reads on the dark hero image, sized like Book online. */
-.signature-bottom .hero-call{background:transparent;border:1px solid #ffffffb3;color:#fff;min-height:3.5rem;padding:.9rem 1.4rem;border-radius:0}
-.signature-bottom .hero-call:hover{background:#ffffff1f;border-color:#fff;color:#fff}
-@media(forced-colors:active){.signature-bottom .hero-call{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}}
-.signature-bottom .hero-call{align-self:stretch;justify-content:flex-start}
+/* Call buttons (December 11, 2026, owner request): a Call button sits with every Book online button in the same design.
+   The home hero button was a light outline since November 24; it now matches Book online. */
+.announcement .announcement-call{white-space:nowrap}
+@media(max-width:30rem){.announcement .announcement-call{order:1}.announcement .announcement-cta:not(.announcement-call){order:2}}
 /* Open house sign-up page (/open-house/) */
 .open-house-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:1.6rem clamp(2rem,4vw,4rem);align-items:start;padding-block:clamp(1.6rem,3vw,2.6rem)}
 .open-house-covers{grid-template-columns:1fr}

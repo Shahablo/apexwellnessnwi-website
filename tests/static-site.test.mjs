@@ -721,7 +721,7 @@ test('homepage replaces the generic introduction with one staff-neutral approach
 test('homepage names the care and location, shows it is open and offers online booking', async () => {
   const home = htmlBySlug.get('/');
   assert.match(home, /<meta name="description" content="[^"]*peptide care in Merrillville, Indiana\. Now open at 8550 Broadway, Suite B\. Book online or call \(219\) 525-5100\.">/);
-  assert.match(home, /<div class="hero-actions"><a class="button" href="https:\/\/d2oe0ra32qx05a\.cloudfront\.net\/\?practiceKey=k_1_117405"[^>]*data-book-online>Book online<span class="visually-hidden"> \(opens a new tab\)<\/span><\/a><a class="button-secondary hero-call" href="tel:\+12195255100">Call \(219\) 525-5100<\/a><a class="hero-explore" href="#care-areas">Explore care areas /);
+  assert.match(home, /<div class="hero-actions"><a class="button" href="https:\/\/d2oe0ra32qx05a\.cloudfront\.net\/\?practiceKey=k_1_117405"[^>]*data-book-online>Book online<span class="visually-hidden"> \(opens a new tab\)<\/span><\/a><a class="button hero-call" href="tel:\+12195255100">Call \(219\) 525-5100<\/a><a class="hero-explore" href="#care-areas">Explore care areas /);
   assert.match(home, /<h3>Book when you are ready\.<\/h3><p>Online booking is open\. Book online or call \(219\) 525-5100\.<\/p>/);
   assert.equal(site.launch.date, '2026-11-20');
   assert.match(home, /Now open in Merrillville · Northwest Indiana/);
@@ -1138,7 +1138,8 @@ test('the public phone number lives only in src/clinic-facts.mjs (and Pexy\'s ch
 
 test('homepage hero has a call button that dials the public clinic number', () => {
   const home = htmlBySlug.get('/');
-  const call = `<a class="button-secondary hero-call" href="${clinicPhone.href}">Call ${clinicPhone.display}</a>`;
+  // December 11, 2026 (owner): the hero call button uses the same design as Book online.
+  const call = `<a class="button hero-call" href="${clinicPhone.href}">Call ${clinicPhone.display}</a>`;
   assert.equal(home.split(call).length - 1, 1, 'one call button in the hero');
   assert.ok(home.indexOf('data-book-online>Book online') < home.indexOf(call), 'Book online stays first');
 });
@@ -1331,4 +1332,25 @@ test("home shows the clinic's own short videos from this site, with captions and
   const csp = headers.split(String.fromCharCode(10)).find((line) => line.includes('Content-Security-Policy:'));
   assert.match(csp, /media-src 'self'(;|$)/);
   assert.doesNotMatch(csp, /instagram|tiktok|facebook|fbcdn|ttwstatic/i);
+});
+
+test('a Call button sits with every Book online button, in the same design and as the same tracked tel: link', async () => {
+  const call = (className) => `<a class="${className}" href="${clinicPhone.href}">Call ${clinicPhone.display}</a>`;
+  const home = await readFile(join(projectRoot, 'public', 'index.html'), 'utf8');
+  // Top bar: Call comes before Book online on every page that has the bar button.
+  const bar = home.slice(home.indexOf('<div class="announcement"'), home.indexOf('</div>', home.indexOf('<div class="announcement"')));
+  assert.ok(bar.includes(call('announcement-cta announcement-call')));
+  assert.ok(bar.indexOf('announcement-call') < bar.indexOf('>Book online'), 'Call sits above Book online in the top bar');
+  const about = await readFile(join(projectRoot, 'public', 'about', 'index.html'), 'utf8');
+  assert.ok(about.includes(call('announcement-cta announcement-call')), 'inner pages get the top bar Call button too');
+  // Lower down: each Book online button in a button row is followed by a Call button of the same class.
+  const pair = /data-book-online>Book online<span class="visually-hidden"> \(opens a new tab\)<\/span><\/a><a class="button" href="tel:/g;
+  assert.ok((home.match(pair) || []).length >= 2, 'home process row and closing call to action');
+  assert.ok((about.match(pair) || []).length >= 1, 'closing call to action on inner pages');
+  // Same tags: Tag Manager listens for every a[href^="tel:"], so the buttons need no extra attributes.
+  const tagManager = await readFile(join(projectRoot, 'src', 'assets', 'tag-manager.js'), 'utf8');
+  assert.ok(tagManager.includes(`a[data-book-online], a[href^="tel:"]`));
+  // Ad booking pages keep their own layout.
+  const booking = await readFile(join(projectRoot, 'public', 'founding-patients', 'index.html'), 'utf8');
+  assert.ok(!booking.includes('announcement-call'));
 });

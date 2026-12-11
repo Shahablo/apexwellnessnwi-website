@@ -688,7 +688,7 @@ function renderHero(pageKey, page) {
     <div class="signature-image">${imageMarkup(imageCatalog.shoreline, { hero: true })}</div>
     <div class="container signature-content"><p class="eyebrow">Wellness · Northwest Indiana</p>
       <h1 id="page-title">${escapeHtml(page.headlineLead)} <em>${escapeHtml(page.headlineEmphasis)}</em></h1>
-      <div class="signature-bottom"><div><p>${escapeHtml(page.intro)}</p><div class="hero-actions">${bookOnlineUrl() ? bookOnlineLinkMarkup("button") : buttonMarkup(site.cta)}${callLinkMarkup("button hero-call")}<a class="hero-explore" href="#care-areas">Explore care areas <span aria-hidden="true">↗</span></a></div></div><p class="signature-launch"><span class="launch-dot" aria-hidden="true"></span>Now open<br><strong>Wednesday to Saturday</strong><span class="signature-launch-note">8550 Broadway, Suite B</span></p></div>
+      <div class="signature-bottom"><div><p>${escapeHtml(page.intro)}</p><div class="hero-actions">${bookOnlineUrl() ? bookOnlineLinkMarkup("button") : buttonMarkup(site.cta)}${callLinkMarkup("button hero-call")}<a class="hero-explore" href="#care-areas">Explore care areas <span aria-hidden="true">↗</span></a></div></div><p class="signature-launch"><span class="launch-dot" aria-hidden="true"></span><strong>Now open</strong><span class="signature-launch-note">8550 Broadway, Suite B</span></p></div>
     </div>
   </section>`;
   const image = imageForPage(pageKey, page);
@@ -748,7 +748,7 @@ function renderHomeSocial(social) {
   return `<section class="section home-social" aria-labelledby="social-heading"><div class="container">
       <div class="section-heading heading-with-aside"><div><p class="eyebrow">${escapeHtml(social.eyebrow)}</p><h2 id="social-heading">${multiline(social.heading)}</h2></div><p class="care-aside">${multiline(social.aside)}</p></div>
       <div class="social-grid">
-      ${videos}
+      <div class="social-videos">${videos}</div>
       <div class="social-follow"><h3>${escapeHtml(social.followHeading)}</h3><p>${escapeHtml(social.followBody)}</p><ul>${follow}</ul><a class="button-secondary" href="${escapeHtml(social.offerLink.href)}">${escapeHtml(social.offerLink.label)}</a></div>
       </div>
     </div></section>`;
@@ -770,12 +770,12 @@ function renderHome(page) {
       <div class="section-heading heading-with-aside"><div><p class="eyebrow">${escapeHtml(care.eyebrow)}</p><h2 id="care-heading">${multiline(editorial.careHeading)}</h2></div><p class="care-aside">${multiline(editorial.careAside)}</p></div>
       ${careCardsMarkup(care.cards)}
     </div></section>
+    ${renderHomeSocial(editorial.social)}
     <section class="section home-process" aria-labelledby="process-heading"><div class="container">
       <div class="section-heading heading-with-aside"><div><p class="eyebrow">Your next step</p><h2 id="process-heading">${multiline(editorial.processHeading)}</h2></div><a class="text-link" href="/how-it-works/">How it works <span aria-hidden="true">↗</span></a></div>
       <ol class="steps">${editorial.process.map((step, index) => `<li class="step"><span class="step-number" aria-hidden="true">0${index + 1}</span><h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.body)}</p></li>`).join('')}</ol>
       ${bookOnlineUrl() ? `<div class="button-row process-actions">${bookOnlineLinkMarkup("button")}${callLinkMarkup("button")}<a class="button-secondary" href="/plan-your-visit/">Plan your first visit</a></div>` : ""}
     </div></section>
-    ${renderHomeSocial(editorial.social)}
     <section class="section faq-section home-quick-answers" aria-labelledby="quick-answers-heading"><div class="container editorial-row"><div class="section-heading"><p class="eyebrow">Before you decide</p><h2 id="quick-answers-heading">The practical questions, answered.</h2><a class="text-link" href="/faq/">Read all FAQs <span aria-hidden="true">↗</span></a></div>${faqMarkup(visitDetails.quickAnswers)}</div></section>
     ${latest ? `<section class="section home-journal" aria-labelledby="journal-heading"><div class="container">
       <div class="section-heading heading-with-aside"><div><p class="eyebrow">The Apex journal</p><h2 id="journal-heading">A little more understanding.</h2></div><a class="text-link" href="/blog/">Explore the blog <span aria-hidden="true">↗</span></a></div>

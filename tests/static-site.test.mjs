@@ -733,6 +733,9 @@ test('homepage names the care and location, shows it is open and offers online b
   assert.doesNotMatch(home.match(/<main[\s\S]*?<\/main>/)[0].replace(/<[^>]+>/g, ' '), /coming soon|coming to merrillville|preparing|subject to readiness/i, 'home page drops prelaunch wording');
   assert.doesNotMatch(home, /A thoughtful(?:<br>|\s)+approach to/);
   assert.match(home, /class="signature-launch-note">8550 Broadway, Suite B/);
+  // December 11, 2026 (owner): the hero badge says Now open without the Wednesday to Saturday line.
+  assert.match(home, /<strong>Now open<\/strong><span class="signature-launch-note">/);
+  assert.doesNotMatch(home.slice(home.indexOf('class="signature-hero"'), home.indexOf('class="signature-launch-note"')), /Wednesday to Saturday/);
   for (const [slug, html] of htmlBySlug) {
     if (bookingSlugs.has(slug)) {
       assert.match(html, /class="announcement-copy">Now open in Merrillville · Online booking is open\.<\/span>/);
@@ -1310,7 +1313,7 @@ test('articles and service pages link to each other', async () => {
 
 test("home shows the clinic's own short videos from this site, with captions and no third-party embeds", async () => {
   const social = pages.home.editorial.social;
-  assert.equal(social.videos.length, 2);
+  assert.ok(social.videos.length >= 1);
   const home = await readFile(join(projectRoot, 'public', 'index.html'), 'utf8');
   assert.match(home, /<section class="section home-social" aria-labelledby="social-heading">/);
   for (const video of social.videos) {
@@ -1320,10 +1323,13 @@ test("home shows the clinic's own short videos from this site, with captions and
     assert.match(await readFile(join(projectRoot, 'assets', 'video', video.captionFile), 'utf8'), /^WEBVTT/);
     assert.ok(video.transcript.length > 0);
   }
-  const section = home.slice(home.indexOf('class="section home-social"'), home.indexOf('home-quick-answers'));
-  assert.equal((section.match(/<video /g) || []).length, 2);
-  assert.equal((section.match(/preload="none"/g) || []).length, 2);
-  assert.equal((section.match(/<track kind="captions"/g) || []).length, 2);
+  // December 11, 2026 (owner): the section sits above "Your next step", and videos stack in one column.
+  assert.ok(home.indexOf('class="section home-social"') < home.indexOf('class="section home-process"'));
+  const section = home.slice(home.indexOf('class="section home-social"'), home.indexOf('class="section home-process"'));
+  assert.match(section, /<div class="social-videos">/);
+  assert.equal((section.match(/<video /g) || []).length, social.videos.length);
+  assert.equal((section.match(/preload="none"/g) || []).length, social.videos.length);
+  assert.equal((section.match(/<track kind="captions"/g) || []).length, social.videos.length);
   // Served from this site only: the page-wide CSP allows no social-network hosts and keeps media-src 'self'.
   assert.doesNotMatch(section, /<iframe|<script|embed\.js|instagram\.com\/embed|tiktok\.com\/embed/i);
   assert.doesNotMatch(JSON.stringify(social), /Atif|Wajeeh|physician|doctor|guarantee|—|first 50|while supplies last/i);

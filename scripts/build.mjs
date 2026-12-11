@@ -725,6 +725,29 @@ function renderBlogIndex(page) {
   </main>`;
 }
 
+function renderHomeSocial(social) {
+  if (!social) return '';
+  const multiline = (text) => escapeHtml(text).replaceAll('\n', '<br>');
+  const videos = social.videos.map((video) => `<figure class="social-video">
+        <video controls playsinline preload="none" width="720" height="1280" poster="${escapeHtml(assetUrl(`images/${video.poster}`))}" aria-label="${escapeHtml(video.label)}">
+          <source src="${escapeHtml(assetUrl(`video/${video.file}`))}" type="video/mp4">
+          <track kind="captions" src="${escapeHtml(assetUrl(`video/${video.captionFile}`))}" srclang="en" label="English">
+          Your browser does not support video. <a href="${escapeHtml(assetUrl(`video/${video.file}`))}">Download the video</a>.
+        </video>
+        <figcaption><h3>${escapeHtml(video.title)}</h3><p>${escapeHtml(video.blurb)}</p></figcaption>
+        <details class="article-transcript"><summary>Read what is said</summary>${video.transcript.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}</details>
+      </figure>`).join('\n      ');
+  const profiles = social.followLabels.map((label) => site.social.find((profile) => profile.label === label)).filter(Boolean);
+  const follow = profiles.map((profile) => `<li><a class="text-link" href="${escapeHtml(profile.href)}" rel="me noreferrer" target="_blank">${escapeHtml(profile.label)}<span class="social-handle">${escapeHtml(profile.handle || '')}</span> <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens a new tab)</span></a></li>`).join('');
+  return `<section class="section home-social" aria-labelledby="social-heading"><div class="container">
+      <div class="section-heading heading-with-aside"><div><p class="eyebrow">${escapeHtml(social.eyebrow)}</p><h2 id="social-heading">${multiline(social.heading)}</h2></div><p class="care-aside">${multiline(social.aside)}</p></div>
+      <div class="social-grid">
+      ${videos}
+      <div class="social-follow"><h3>${escapeHtml(social.followHeading)}</h3><p>${escapeHtml(social.followBody)}</p><ul>${follow}</ul><a class="button-secondary" href="${escapeHtml(social.offerLink.href)}">${escapeHtml(social.offerLink.label)}</a></div>
+      </div>
+    </div></section>`;
+}
+
 function renderHome(page) {
   const editorial = page.editorial;
   const care = page.sections.find((section) => section.type === 'cards');
@@ -746,6 +769,7 @@ function renderHome(page) {
       <ol class="steps">${editorial.process.map((step, index) => `<li class="step"><span class="step-number" aria-hidden="true">0${index + 1}</span><h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.body)}</p></li>`).join('')}</ol>
       ${bookOnlineUrl() ? `<div class="button-row process-actions">${bookOnlineLinkMarkup("button")}<a class="button-secondary" href="/plan-your-visit/">Plan your first visit</a></div>` : ""}
     </div></section>
+    ${renderHomeSocial(editorial.social)}
     <section class="section faq-section home-quick-answers" aria-labelledby="quick-answers-heading"><div class="container editorial-row"><div class="section-heading"><p class="eyebrow">Before you decide</p><h2 id="quick-answers-heading">The practical questions, answered.</h2><a class="text-link" href="/faq/">Read all FAQs <span aria-hidden="true">↗</span></a></div>${faqMarkup(visitDetails.quickAnswers)}</div></section>
     ${latest ? `<section class="section home-journal" aria-labelledby="journal-heading"><div class="container">
       <div class="section-heading heading-with-aside"><div><p class="eyebrow">The Apex journal</p><h2 id="journal-heading">A little more understanding.</h2></div><a class="text-link" href="/blog/">Explore the blog <span aria-hidden="true">↗</span></a></div>

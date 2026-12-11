@@ -39,8 +39,9 @@ export const site = Object.freeze({
   contentUpdated: '2026-11-16',
   launch: { date: '2026-11-20', label: 'November 20, 2026', status: 'Opened' },
   social: [
-    { label: 'Instagram', href: 'https://www.instagram.com/apexwellnessnwi/' },
-    { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61593954582564' },
+    { label: 'Instagram', href: 'https://www.instagram.com/apexwellnessnwi/', handle: '@apexwellnessnwi' },
+    { label: 'TikTok', href: 'https://www.tiktok.com/@apex.wellness', handle: '@apex.wellness' },
+    { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61593954582564', handle: 'Apex Wellness NWI' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/company/apex-wellness-nwi/' },
     { label: 'NWI wellness community', href: 'https://www.facebook.com/groups/1778107663214102/' }
   ],
@@ -155,6 +156,47 @@ export const pages = Object.freeze({
       approachHeading: 'Thoughtful care.\nBuilt around you.',
       approachBody: `We built this practice around careful evaluation, clear conversations, and individual goals. ${bookingStatus}`,
       processHeading: 'A simple first step.\nSpace to decide.',
+      // Home "See us before you visit" section. The videos are the clinic's own social posts,
+      // served from this site (assets/video) so the page needs no third-party embed scripts.
+      social: {
+        eyebrow: 'See us before you visit',
+        heading: 'A first look,\nin under a minute.',
+        aside: 'Short videos from our own front desk.\nNew ones most weeks.',
+        videos: [
+          {
+            id: 'first-visit',
+            title: 'Your first visit, start to finish',
+            blurb: 'Alex walks you from the front door to your sit-down with our nurse practitioner.',
+            file: 'apex-first-visit-2026-12.mp4',
+            captionFile: 'apex-first-visit-2026-12.en.vtt',
+            poster: 'apex-first-visit-poster-2026-12.jpg',
+            label: 'Video: your first visit to Apex Wellness, 21 seconds',
+            transcript: [
+              'Alex, at the front door: "Here\'s what happens at your first visit to Apex Wellness in Merrillville."',
+              'The video walks in through the lobby, past the front desk and down the hall. In the lab: "Your labs, done right here in the office." In the exam room: "And a sit-down with our nurse practitioner."',
+              'The closing screen shows the $49 first visit with labs, the website, the phone number and the address.'
+            ]
+          },
+          {
+            id: 'what-49-gets-you',
+            title: 'What $49 gets you',
+            blurb: 'Your first visit, labs done here in the office, and time with our nurse practitioner.',
+            file: 'apex-what-49-gets-you-2026-12.mp4',
+            captionFile: 'apex-what-49-gets-you-2026-12.en.vtt',
+            poster: 'apex-what-49-gets-you-poster-2026-12.jpg',
+            label: 'Video: what 49 dollars gets you at Apex Wellness, 16 seconds',
+            transcript: [
+              'Alex, in the lobby: "Here\'s what 49 dollars gets you at Apex Wellness."',
+              'Over the lab and an exam room: "Your labs, done right here in the office. And a sit-down with our nurse practitioner." Back in the lobby: "Book online or give us a call."',
+              'The closing screen shows the $49 first visit with labs, the website, the phone number and the address.'
+            ]
+          }
+        ],
+        offerLink: { label: 'See what the $49 first visit covers', href: '/pricing/' },
+        followHeading: 'Follow along.',
+        followBody: 'Clinic updates, team introductions and the occasional local lunch pick.',
+        followLabels: ['Instagram', 'TikTok', 'Facebook']
+      },
       process: [
         { title: 'See the details.', body: 'Review the care areas, clinic hours and our Merrillville location. Ask questions before you decide.' },
         { title: 'Book when you are ready.', body: `${bookingStatus} Book online or call ${clinicPhone.display}.` }

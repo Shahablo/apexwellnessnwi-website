@@ -740,3 +740,22 @@ body:not(.page-home) .planning-links{margin-top:1rem}
 .open-house-chip span{display:inline-flex;align-items:center;min-height:2.75rem;padding:.45rem .95rem;border:1px solid var(--color-border);background:#fff;color:var(--color-copy);font-size:.92rem;font-weight:600;line-height:1.3}
 .open-house-chip input:checked+span{border-color:var(--color-brand-strong);background:var(--color-brand-strong);color:#f6f4ed}
 .open-house-chip input:focus-visible+span{outline:3px solid var(--color-accent);outline-offset:2px}
+
+/* Home: "See us before you visit" (the clinic's own short videos, served from this site) */
+.home-social{background:var(--color-surface)}
+.social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,17rem)) minmax(15rem,1fr);gap:clamp(1.5rem,4vw,4.5rem);align-items:start;margin-top:clamp(2rem,4vw,3.5rem)}
+.social-video{margin:0}
+.social-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#18382f;border-radius:var(--radius-md);box-shadow:var(--shadow-sm)}
+.social-video figcaption{margin-top:1.1rem}
+.social-video h3{font-family:var(--font-body);font-size:1.08rem;font-weight:700;letter-spacing:0;line-height:1.35;margin:0 0 .4rem}
+.social-video figcaption p{font-size:.95rem;line-height:1.7;margin:0;color:var(--color-copy)}
+.social-video .article-transcript{margin-top:.6rem;font-size:.85rem}
+.social-follow{align-self:center;border-left:1px solid var(--color-border);padding-left:clamp(1.5rem,3.5vw,3.5rem)}
+.social-follow h3{font-size:clamp(2rem,2.6vw,2.9rem);line-height:1.08;margin:0 0 1rem}
+.social-follow p{font-size:1.02rem;line-height:1.8;max-width:32ch;margin:0}
+.social-follow ul{list-style:none;padding:0;margin:1.6rem 0 2.2rem;display:grid;gap:.9rem;justify-items:start}
+.social-follow .text-link{display:flex;align-items:baseline;gap:.75rem;width:100%;max-width:22rem}
+.social-follow .social-handle{font-size:.95rem;font-weight:400;letter-spacing:0;color:var(--color-muted);margin-left:auto;overflow-wrap:anywhere}
+.social-follow li{width:100%}
+@media(max-width:62rem){.social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.social-follow{grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--color-border);padding-top:2rem}}
+@media(max-width:30rem){.social-grid{gap:1rem 1rem}.social-video h3{font-size:.98rem}.social-follow .text-link{max-width:none}.social-video figcaption p{font-size:.88rem;line-height:1.6}}

@@ -398,13 +398,13 @@ export const pages = Object.freeze({
     modified: '2026-11-16',
     offerBand: true,
     navLabel: "Men's Hormone Health",
-    title: 'Testosterone & Hormone Evaluation in Merrillville | Apex Wellness',
+    title: 'Low Testosterone Evaluation & TRT in Merrillville | Apex Wellness',
     description:
-      'Explore men’s hormone and testosterone evaluation at Apex Wellness in Merrillville. Treatment depends on an individual clinical evaluation.',
+      'Low testosterone evaluation and testosterone replacement therapy (TRT) at Apex Wellness in Merrillville. Treatment depends on an individual clinical evaluation.',
     eyebrow: 'Merrillville, Indiana · Men’s hormone health',
     h1: 'Men’s Hormone Health in Merrillville, IN',
     intro:
-      'Symptoms, repeat testing when it matters, health risks, fertility goals and the alternatives all go into the plan. One lab number does not decide it.',
+      'Evaluation for low testosterone and, when your labs and symptoms support it, testosterone replacement therapy (TRT). Symptoms, repeat testing when it matters, health risks, fertility goals and the alternatives all go into the plan. One lab number does not decide it.',
     cta: bookingPageCta,
     sections: [
       {
@@ -441,7 +441,7 @@ export const pages = Object.freeze({
             body: 'These may be part of the plan and, in some cases, the primary focus.'
           },
           {
-            title: 'Testosterone therapy, when indicated',
+            title: 'Testosterone replacement therapy (TRT), when indicated',
             body: 'Potential benefits, limits, risks, routes, monitoring, and fertility considerations require discussion first.'
           },
           {
@@ -458,6 +458,12 @@ export const pages = Object.freeze({
         type: 'faq',
         heading: "Men's hormone care questions",
         items: [
+          {
+            // Added December 11, 2026 (owner): the page never used the term people search for.
+            question: 'Do you offer TRT?',
+            answer:
+              'Yes, when it is clinically appropriate. Testosterone replacement therapy (TRT) starts with an in-person visit and labs done here in the office. Our nurse practitioner goes over your results with you and talks through whether treatment makes sense, what the alternatives are, and what follow-up would involve.'
+          },
           {
             question: 'Will I receive testosterone at the first visit?',
             answer:

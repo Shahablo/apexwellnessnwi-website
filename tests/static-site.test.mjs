@@ -1360,3 +1360,30 @@ test('a Call button sits with every Book online button, in the same design and a
   const booking = await readFile(join(projectRoot, 'public', 'founding-patients', 'index.html'), 'utf8');
   assert.ok(!booking.includes('announcement-call'));
 });
+
+test("men's page names TRT, location sections show drive times, and the clinic schema lists towns and services", async () => {
+  const men = await readFile(join(projectRoot, 'public', 'mens-hormone-health', 'index.html'), 'utf8');
+  assert.match(men, /<title>Low Testosterone Evaluation &(amp;)? TRT in Merrillville \| Apex Wellness<\/title>/);
+  assert.match(men, /testosterone replacement therapy \(TRT\)/);
+  assert.match(men, /Do you offer TRT\?/);
+  // The answer keeps the visit in person and promises nothing: no doses, no outcomes, no online prescribing.
+  const answer = men.slice(men.indexOf('Do you offer TRT?'), men.indexOf('Do you offer TRT?') + 700);
+  assert.match(answer, /in-person visit/);
+  assert.doesNotMatch(answer, /\d+ ?mg|guarantee|online prescription|shipped|delivered to your door/i);
+
+  const home = await readFile(join(projectRoot, 'public', 'index.html'), 'utf8');
+  const location = await readFile(join(projectRoot, 'public', 'merrillville', 'index.html'), 'utf8');
+  for (const html of [home, location]) {
+    const block = html.slice(html.indexOf('class="nearby-drives"'), html.indexOf('Check the live route before you leave.'));
+    assert.equal((block.match(/<li>/g) || []).length, 7);
+    for (const town of ['Crown Point', 'Schererville', 'Hobart', 'St. John', 'Griffith', 'Highland', 'Munster']) assert.ok(block.includes(town), town);
+    assert.match(block, /about \d+ minutes/);
+  }
+
+  const ld = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const clinic = ld.flatMap((doc) => doc['@graph'] || [doc]).find((node) => node['@type'] === 'MedicalClinic');
+  assert.ok(Array.isArray(clinic.areaServed) && clinic.areaServed.length === 9);
+  assert.ok(clinic.areaServed.some((area) => area['@type'] === 'City' && area.name === 'Hobart, IN'));
+  assert.equal(clinic.availableService.length, 6);
+  for (const service of clinic.availableService) assert.match(service.url, /^https:\/\/apexwellnessnwi\.com\/[a-z-]+\/$/);
+});

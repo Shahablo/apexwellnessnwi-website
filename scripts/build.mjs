@@ -311,6 +311,12 @@ function buttonMarkup(cta, secondary = false) {
 
 // The same booking address as a plain link or a button, for places outside the two offer blocks.
 // It opens in a new tab and sends no referrer; data-book-online is what first-party measurement counts.
+// Call button (owner, December 11, 2026): wherever a Book online button shows, a Call button sits with it in the
+// same design. Every one is the same tel: link, so Tag Manager counts each click as the one call conversion.
+function callLinkMarkup(className = "button") {
+  return `<a class="${className}" href="${escapeHtml(clinicPhone.href)}">Call ${escapeHtml(clinicPhone.display)}</a>`;
+}
+
 function bookOnlineLinkMarkup(className = "") {
   const url = bookOnlineUrl();
   if (!url) return "";
@@ -611,7 +617,7 @@ function renderSection(section, index) {
 
     case "prelaunch":
       return `<section class="section${alternatingClass}" aria-labelledby="${id}"><div class="container section-narrow">
-        ${headingMarkup(section, id)}<p>${escapeHtml(section.body)}</p><div class="button-row">${section.bookOnline && bookOnlineUrl() ? `${bookOnlineLinkMarkup("button")}${section.cta.href.startsWith("/founding-patients/") ? "" : buttonMarkup(section.cta, true)}` : buttonMarkup(section.cta)}</div>
+        ${headingMarkup(section, id)}<p>${escapeHtml(section.body)}</p><div class="button-row">${section.bookOnline && bookOnlineUrl() ? `${bookOnlineLinkMarkup("button")}${section.cta.href.startsWith("tel:") ? "" : callLinkMarkup("button")}${section.cta.href.startsWith("/founding-patients/") ? "" : buttonMarkup(section.cta, true)}` : buttonMarkup(section.cta)}</div>
       </div></section>`;
 
     case "serviceArea":
@@ -682,7 +688,7 @@ function renderHero(pageKey, page) {
     <div class="signature-image">${imageMarkup(imageCatalog.shoreline, { hero: true })}</div>
     <div class="container signature-content"><p class="eyebrow">Wellness · Northwest Indiana</p>
       <h1 id="page-title">${escapeHtml(page.headlineLead)} <em>${escapeHtml(page.headlineEmphasis)}</em></h1>
-      <div class="signature-bottom"><div><p>${escapeHtml(page.intro)}</p><div class="hero-actions">${bookOnlineUrl() ? bookOnlineLinkMarkup("button") : buttonMarkup(site.cta)}<a class="button-secondary hero-call" href="${escapeHtml(clinicPhone.href)}">Call ${escapeHtml(clinicPhone.display)}</a><a class="hero-explore" href="#care-areas">Explore care areas <span aria-hidden="true">↗</span></a></div></div><p class="signature-launch"><span class="launch-dot" aria-hidden="true"></span>Now open<br><strong>Wednesday to Saturday</strong><span class="signature-launch-note">8550 Broadway, Suite B</span></p></div>
+      <div class="signature-bottom"><div><p>${escapeHtml(page.intro)}</p><div class="hero-actions">${bookOnlineUrl() ? bookOnlineLinkMarkup("button") : buttonMarkup(site.cta)}${callLinkMarkup("button hero-call")}<a class="hero-explore" href="#care-areas">Explore care areas <span aria-hidden="true">↗</span></a></div></div><p class="signature-launch"><span class="launch-dot" aria-hidden="true"></span>Now open<br><strong>Wednesday to Saturday</strong><span class="signature-launch-note">8550 Broadway, Suite B</span></p></div>
     </div>
   </section>`;
   const image = imageForPage(pageKey, page);
@@ -767,7 +773,7 @@ function renderHome(page) {
     <section class="section home-process" aria-labelledby="process-heading"><div class="container">
       <div class="section-heading heading-with-aside"><div><p class="eyebrow">Your next step</p><h2 id="process-heading">${multiline(editorial.processHeading)}</h2></div><a class="text-link" href="/how-it-works/">How it works <span aria-hidden="true">↗</span></a></div>
       <ol class="steps">${editorial.process.map((step, index) => `<li class="step"><span class="step-number" aria-hidden="true">0${index + 1}</span><h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.body)}</p></li>`).join('')}</ol>
-      ${bookOnlineUrl() ? `<div class="button-row process-actions">${bookOnlineLinkMarkup("button")}<a class="button-secondary" href="/plan-your-visit/">Plan your first visit</a></div>` : ""}
+      ${bookOnlineUrl() ? `<div class="button-row process-actions">${bookOnlineLinkMarkup("button")}${callLinkMarkup("button")}<a class="button-secondary" href="/plan-your-visit/">Plan your first visit</a></div>` : ""}
     </div></section>
     ${renderHomeSocial(editorial.social)}
     <section class="section faq-section home-quick-answers" aria-labelledby="quick-answers-heading"><div class="container editorial-row"><div class="section-heading"><p class="eyebrow">Before you decide</p><h2 id="quick-answers-heading">The practical questions, answered.</h2><a class="text-link" href="/faq/">Read all FAQs <span aria-hidden="true">↗</span></a></div>${faqMarkup(visitDetails.quickAnswers)}</div></section>
@@ -781,7 +787,7 @@ function renderHome(page) {
 }
 
 function renderLaunchCta() {
-  return `<section class="section launch-section" aria-labelledby="launch-heading"><div class="container launch-section-inner"><div><p class="eyebrow">${escapeHtml(site.launch.status)} · ${escapeHtml(site.launch.label)}</p><h2 id="launch-heading">Be part of<br><em>what comes next.</em></h2></div><div class="launch-section-copy"><p>${escapeHtml(bookingStatus)}</p><div class="button-row">${bookOnlineUrl() ? `${bookOnlineLinkMarkup("button")}<a class="button-secondary" href="/plan-your-visit/">Plan your first visit</a>` : buttonMarkup(site.cta)}</div></div></div></section>`;
+  return `<section class="section launch-section" aria-labelledby="launch-heading"><div class="container launch-section-inner"><div><p class="eyebrow">${escapeHtml(site.launch.status)} · ${escapeHtml(site.launch.label)}</p><h2 id="launch-heading">Be part of<br><em>what comes next.</em></h2></div><div class="launch-section-copy"><p>${escapeHtml(bookingStatus)}</p><div class="button-row">${bookOnlineUrl() ? `${bookOnlineLinkMarkup("button")}${callLinkMarkup("button")}<a class="button-secondary" href="/plan-your-visit/">Plan your first visit</a>` : buttonMarkup(site.cta)}</div></div></div></section>`;
 }
 
 function renderBlogInline(paragraph, richText) {
@@ -1151,7 +1157,7 @@ function renderDocument(pageKey, page, jsonLd, { noIndex = false, mainOverride =
 </head>
 <body class="page-${escapeHtml(pageKey)}${page.landing ? ' landing-page' : ''}">
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div class="announcement" role="status"><span class="announcement-copy">${escapeHtml(page.announcement || site.announcement)}</span>${page.landing ? '' : ` <a class="announcement-cta" href="${escapeHtml(site.cta.href)}">${escapeHtml(site.cta.label)} <span aria-hidden="true">↗</span></a>`}</div>
+  <div class="announcement" role="status"><span class="announcement-copy">${escapeHtml(page.announcement || site.announcement)}</span>${page.landing ? '' : ` ${callLinkMarkup("announcement-cta announcement-call")} <a class="announcement-cta" href="${escapeHtml(site.cta.href)}">${escapeHtml(site.cta.label)} <span aria-hidden="true">↗</span></a>`}</div>
   ${page.landing ? renderLandingNavigation(page) : renderNavigation(page)}
   ${mainOverride || renderMain(pageKey, page)}
   ${renderFooter(page)}

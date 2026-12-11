@@ -16,8 +16,10 @@ import { openingWeekArticle } from './opening-week-article.mjs';
 import { menopauseSymptomsArticle } from './menopause-symptoms-article.mjs';
 import { perimenopauseSignsArticle } from './perimenopause-signs-article.mjs';
 import { hormoneTherapyBasicsArticle } from './hormone-therapy-basics-article.mjs';
+import { hormoneTherapyMythsArticle } from './hormone-therapy-myths-article.mjs';
 
 export const blogPosts = Object.freeze([
+  hormoneTherapyMythsArticle,
   hormoneTherapyBasicsArticle,
   perimenopauseSignsArticle,
   menopauseSymptomsArticle,

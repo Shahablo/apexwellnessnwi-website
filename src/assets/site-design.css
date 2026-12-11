@@ -742,11 +742,13 @@ body:not(.page-home) .planning-links{margin-top:1rem}
 
 /* Home: "See us before you visit" (the clinic's own short videos, served from this site) */
 .home-social{background:var(--color-surface)}
-.social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,17rem)) minmax(15rem,1fr);gap:clamp(1.5rem,4vw,4.5rem);align-items:start;margin-top:clamp(2rem,4vw,3.5rem)}
+.social-grid{display:grid;grid-template-columns:minmax(0,24rem) minmax(16rem,1fr);gap:clamp(2rem,5vw,5.5rem);align-items:center;margin-top:clamp(2rem,4vw,3.5rem)}
+/* December 11, 2026 (owner): one large video, and any later ones stack under it instead of sitting side by side. */
+.social-videos{display:grid;gap:2.5rem}
 .social-video{margin:0}
 .social-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#18382f;border-radius:var(--radius-md);box-shadow:var(--shadow-sm)}
 .social-video figcaption{margin-top:1.1rem}
-.social-video h3{font-family:var(--font-body);font-size:1.08rem;font-weight:700;letter-spacing:0;line-height:1.35;margin:0 0 .4rem}
+.social-video h3{font-family:var(--font-body);font-size:1.15rem;font-weight:700;letter-spacing:0;line-height:1.35;margin:0 0 .4rem}
 .social-video figcaption p{font-size:.95rem;line-height:1.7;margin:0;color:var(--color-copy)}
 .social-video .article-transcript{margin-top:.6rem;font-size:.85rem}
 .social-follow{align-self:center;border-left:1px solid var(--color-border);padding-left:clamp(1.5rem,3.5vw,3.5rem)}
@@ -756,5 +758,5 @@ body:not(.page-home) .planning-links{margin-top:1rem}
 .social-follow .text-link{display:flex;align-items:baseline;gap:.75rem;width:100%;max-width:22rem}
 .social-follow .social-handle{font-size:.95rem;font-weight:400;letter-spacing:0;color:var(--color-muted);margin-left:auto;overflow-wrap:anywhere}
 .social-follow li{width:100%}
-@media(max-width:62rem){.social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.social-follow{grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--color-border);padding-top:2rem}}
-@media(max-width:30rem){.social-grid{gap:1rem 1rem}.social-video h3{font-size:.98rem}.social-follow .text-link{max-width:none}.social-video figcaption p{font-size:.88rem;line-height:1.6}}
+@media(max-width:62rem){.social-grid{grid-template-columns:minmax(0,1fr);align-items:start}.social-videos{width:100%;max-width:26rem;margin-inline:auto}.social-follow{border-left:0;padding-left:0;border-top:1px solid var(--color-border);padding-top:2rem}}
+@media(max-width:30rem){.social-follow .text-link{max-width:none}}

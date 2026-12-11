@@ -161,22 +161,8 @@ export const pages = Object.freeze({
       social: {
         eyebrow: 'See us before you visit',
         heading: 'A first look,\nin under a minute.',
-        aside: 'Short videos from our own front desk.\nNew ones most weeks.',
+        aside: 'A short video from our own front desk.\nNew ones most weeks on Instagram and TikTok.',
         videos: [
-          {
-            id: 'first-visit',
-            title: 'Your first visit, start to finish',
-            blurb: 'Alex walks you from the front door to your sit-down with our nurse practitioner.',
-            file: 'apex-first-visit-2026-12.mp4',
-            captionFile: 'apex-first-visit-2026-12.en.vtt',
-            poster: 'apex-first-visit-poster-2026-12.jpg',
-            label: 'Video: your first visit to Apex Wellness, 21 seconds',
-            transcript: [
-              'Alex, at the front door: "Here\'s what happens at your first visit to Apex Wellness in Merrillville."',
-              'The video walks in through the lobby, past the front desk and down the hall. In the lab: "Your labs, done right here in the office." In the exam room: "And a sit-down with our nurse practitioner."',
-              'The closing screen shows the $49 first visit with labs, the website, the phone number and the address.'
-            ]
-          },
           {
             id: 'what-49-gets-you',
             title: 'What $49 gets you',

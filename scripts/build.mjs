@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { pages, site } from "../src/content.mjs";
-import { visitDetails } from "../src/visit-details.mjs";
+import { nearbyDriveTimes, visitDetails } from "../src/visit-details.mjs";
 import { bookingStatus, callForPricing, clinicHours, grandOpeningOffer, openingDay, clinicPhone } from "../src/clinic-facts.mjs";
 import { bookOnlineUrl, bookingFrameOrigin, bookingFrameUrl, schedulingUrl } from "../src/visit-planner.mjs";
 import { blogPosts } from "../src/blog-posts.mjs";
@@ -195,10 +195,15 @@ function pageJsonLd(page) {
       email: site.email,
       telephone: clinicPhone.e164,
       logo: `${site.canonicalUrl}/assets/images/apex-brand-mark.png`,
-      areaServed: {
-        "@type": "AdministrativeArea",
-        name: site.region,
-      },
+      // December 11, 2026: the region plus the towns shown in "Coming from nearby", and the care areas offered.
+      areaServed: [
+        { "@type": "AdministrativeArea", name: site.region },
+        { "@type": "City", name: `${site.address.addressLocality}, ${site.address.addressRegion}` },
+        ...nearbyDriveTimes.rows.map((row) => ({ "@type": "City", name: `${row.town}, ${site.address.addressRegion}` })),
+      ],
+      availableService: ['weight-management', 'mens-hormone-health', 'womens-midlife-care', 'womens-hormone-replacement-therapy', 'hair-loss-care', 'peptide-therapy']
+        .filter((key) => pages[key])
+        .map((key) => ({ "@type": "MedicalTherapy", name: pages[key].navLabel || pages[key].h1, url: canonicalUrl(pages[key].slug) })),
       // Owner-confirmed hours. They apply from opening day, so each row carries validFrom.
       openingHoursSpecification: clinicHours.rows.map((row) => ({
         "@type": "OpeningHoursSpecification",
@@ -568,6 +573,7 @@ function renderSection(section, index) {
       return `<section class="section location-details" aria-labelledby="${id}"><div class="container editorial-row">
         ${headingMarkup(section, id)}<div class="editorial-copy"><address>${escapeHtml(site.address.streetAddress)}<br>${escapeHtml(site.address.addressLocality)}, ${escapeHtml(site.address.addressRegion)} ${escapeHtml(site.address.postalCode)}</address><p>${escapeHtml(section.body)}</p>
         <dl class="location-facts"><div><dt>Visits</dt><dd>${escapeHtml(visitDetails.format)}</dd></div><div><dt>${escapeHtml(clinicHours.heading)}</dt><dd>${[...clinicHours.rows.map((row) => `${row.label}: ${row.hours}`), clinicHours.closed, clinicHours.holiday.note].map(escapeHtml).join("<br>")}</dd></div><div><dt>Availability</dt><dd>Now open. ${escapeHtml(bookingStatus)} ${bookOnlineLinkMarkup()}</dd></div><div><dt>General questions</dt><dd><a href="${escapeHtml(site.phoneHref)}">${escapeHtml(site.phone)}</a><br><a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a></dd></div></dl>
+        ${renderNearbyDrives()}
         <a class="text-link" href="${escapeHtml(visitDetails.directionsUrl)}">Open directions in Google Maps <span aria-hidden="true">↗</span></a></div>
       </div></section>`;
 
@@ -731,6 +737,13 @@ function renderBlogIndex(page) {
   </main>`;
 }
 
+// "Coming from nearby" (owner, December 11, 2026): one honest service-area block with drive times,
+// shown on the home location section and the Merrillville page. Not separate town pages.
+function renderNearbyDrives() {
+  const rows = nearbyDriveTimes.rows.map((row) => `<li>${row.href ? `<a href="${escapeHtml(row.href)}">${escapeHtml(row.town)}</a>` : `<span>${escapeHtml(row.town)}</span>`}<span class="nearby-minutes">about ${row.minutes} minutes</span></li>`).join('');
+  return `<div class="nearby-drives"><h3>Coming from nearby</h3><ul>${rows}</ul><p class="quiet-note">Typical midday drive times to ${escapeHtml(site.address.streetAddress)} from Google Maps, checked ${escapeHtml(nearbyDriveTimes.checked)}. Check the live route before you leave.</p></div>`;
+}
+
 function renderHomeSocial(social) {
   if (!social) return '';
   const multiline = (text) => escapeHtml(text).replaceAll('\n', '<br>');
@@ -781,7 +794,7 @@ function renderHome(page) {
       <div class="section-heading heading-with-aside"><div><p class="eyebrow">The Apex journal</p><h2 id="journal-heading">A little more understanding.</h2></div><a class="text-link" href="/blog/">Explore the blog <span aria-hidden="true">↗</span></a></div>
       <article class="journal-feature${latest.heroImage === null ? ' journal-feature--text' : ''}">${latest.heroImage === null ? '' : `<a class="journal-feature-image" href="${escapeHtml(latest.slug)}" aria-label="Read ${escapeHtml(latest.h1)}">${imageMarkup(imageForPage('blog-post', latest))}</a>`}<div><p class="eyebrow">${escapeHtml(latest.category)} · ${escapeHtml(latest.readTime || '8 minute read')}</p><h3><a href="${escapeHtml(latest.slug)}">${escapeHtml(latest.h1)}</a></h3><p>${escapeHtml(latest.excerpt)}</p><a class="text-link" href="${escapeHtml(latest.slug)}">Read the article <span aria-hidden="true">↗</span></a><p class="quiet-note">General education. Your own care starts with a clinical conversation.</p></div></article>
     </div></section>` : ''}
-    <section class="section local-section local-preview" aria-labelledby="local-heading"><div class="container local-preview-grid"><div><p class="eyebrow">Our Merrillville location</p><h2 id="local-heading">Find us<br>on Broadway.</h2><p>${escapeHtml(local.body)}</p><p>${escapeHtml(visitDetails.formatNote)}</p><a class="text-link" href="/merrillville/">See our location & visit details <span aria-hidden="true">↗</span></a></div><div>${imageMarkup(imageCatalog.behindWindow)}<p class="quiet-note">Setting up our space, October 2026. Read the <a href="/blog/the-door-and-the-to-do-list/">build-out journal</a>.</p></div></div></section>
+    <section class="section local-section local-preview" aria-labelledby="local-heading"><div class="container local-preview-grid"><div><p class="eyebrow">Our Merrillville location</p><h2 id="local-heading">Find us<br>on Broadway.</h2><p>${escapeHtml(local.body)}</p><p>${escapeHtml(visitDetails.formatNote)}</p>${renderNearbyDrives()}<a class="text-link" href="/merrillville/">See our location & visit details <span aria-hidden="true">↗</span></a></div><div>${imageMarkup(imageCatalog.behindWindow)}<p class="quiet-note">Setting up our space, October 2026. Read the <a href="/blog/the-door-and-the-to-do-list/">build-out journal</a>.</p></div></div></section>
     ${renderLaunchCta()}
   </main>`;
 }

@@ -54,3 +54,18 @@ export const merrillvillePage = Object.freeze({
     ] }
   ]
 });
+
+// Typical midday drive times to 8550 Broadway, read from Google Maps directions on Friday December 11, 2026
+// (town center to the clinic, fastest route). Shown as "about N minutes" with a prompt to check the live route.
+export const nearbyDriveTimes = Object.freeze({
+  checked: 'December 2026',
+  rows: Object.freeze([
+    { town: 'Crown Point', minutes: 11, href: '/visit-from-crown-point/' },
+    { town: 'Schererville', minutes: 15, href: '/visit-from-schererville/' },
+    { town: 'Hobart', minutes: 18 },
+    { town: 'St. John', minutes: 19 },
+    { town: 'Griffith', minutes: 22 },
+    { town: 'Highland', minutes: 23 },
+    { town: 'Munster', minutes: 25, href: '/visit-from-munster/' },
+  ]),
+});

@@ -1,7 +1,8 @@
 // Google Tag Manager container GTM-KXG4NF6G (owner decision November 24, 2026).
 // Advertising tags (Google Ads, conversions) are managed in Tag Manager, not here.
 // This file only:
-//   1. turns off ad personalization and Google signals before any tag runs,
+//   1. turns off ad personalization and Google signals before any tag runs, and sets up Google Ads
+//      website call tracking (Google forwarding number for visitors from an ad),
 //   2. tells Tag Manager when a Book online button or a phone link is clicked, or when a
 //      visitor starts using the embedded scheduler on a booking page
 //      (dataLayer events apex_book_online_click and apex_call_click, which carries
@@ -16,6 +17,15 @@ function gtag() { window.dataLayer.push(arguments); }
 gtag('js', new Date());
 gtag('set', 'allow_ad_personalization_signals', false);
 gtag('set', 'allow_google_signals', false);
+// Google Ads website call tracking (requested by Khalid at Atlas Digital, owner approval December 12, 2026).
+// A visitor who arrived from a Google ad may see a temporary Google forwarding number in place of
+// (219) 525-5100, and its tel: link changes with it, so a call from the site can be credited to the ad.
+// Everyone else keeps the clinic number, and calls still ring the clinic. Google loads its helper script from
+// www.gstatic.com (allowed in buildHeaders() in scripts/build.mjs). The number below must match the number
+// as it appears on the site (clinicPhone.display); a test keeps them in step.
+gtag('config', 'AW-18529444653/RyaJCMDT8b4dEK3Gw4NF', {
+  'phone_conversion_number': '(219) 525-5100'
+});
 
 document.addEventListener('click', function (event) {
   var link = event.target && event.target.closest ? event.target.closest('a[data-book-online], a[href^="tel:"]') : null;

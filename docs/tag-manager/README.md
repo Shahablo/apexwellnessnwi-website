@@ -14,7 +14,16 @@ The website (`src/assets/tag-manager.js`, loaded on every page) does three thing
    Since November 28, 2026 the booking pages (`/founding-patients/` and `/book/*`) show Tebra's scheduler embedded on the page, and their Book online buttons jump to it. A frame from another site cannot report clicks, so the first time a visitor clicks into the scheduler on a page (focus moves into the frame) the site pushes the same `apex_book_online_click` once. The Google Ads conversion therefore keeps counting booking starts with no Tag Manager change. Nothing typed in the scheduler is visible to the page or its tags.
 
    The events carry no other data: no page text, form values or the number dialed.
-3. Loads the container.
+3. Queues Google Ads website call tracking (December 12, 2026, requested by Khalid at Atlas Digital, approved by the owner):
+
+   ```js
+   gtag('config', 'AW-18529444653/RyaJCMDT8b4dEK3Gw4NF', {
+     'phone_conversion_number': '(219) 525-5100'
+   });
+   ```
+
+   For a visitor who arrived from a Google ad, Google may swap the displayed number and its `tel:` link for a temporary Google forwarding number so the call is credited to the ad. Everyone else keeps (219) 525-5100, and calls still ring the clinic. Google loads its helpers from `www.gstatic.com` (`wcm/loader.js`, `call-tracking/*.js`), which the site policy allows for `script-src` only. The number in the config must match `clinicPhone.display`; a test enforces it. Test with `https://apexwellnessnwi.com/#google-wcc-debug`.
+4. Loads the container.
 
 Tag Manager decides what those events do. As set up on November 24:
 

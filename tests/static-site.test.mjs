@@ -575,11 +575,14 @@ test('measurement is first-party, aggregate, and excludes advertising vendors an
   assert.match(tagManager, /'https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-KXG4NF6G'/);
   assert.ok(tagManager.indexOf("allow_ad_personalization_signals") < tagManager.indexOf('gtm.js?id='), 'privacy settings are queued before the container loads');
   assert.doesNotMatch(tagManager, /user_data|email|FormData|\.value|textContent|href\)/);
-  // Google Ads website call tracking: Khalid's call conversion, queued before the container loads, with the number
-  // exactly as the site shows it.
-  const callConfig = "gtag('config', 'AW-18529444653/RyaJCMDT8b4dEK3Gw4NF', {\n  'phone_conversion_number': '" + clinicPhone.display + "'\n});";
-  assert.ok(tagManager.includes(callConfig), 'call tracking config uses the clinic number as displayed');
-  assert.ok(tagManager.indexOf(callConfig) < tagManager.indexOf('gtm.js?id='), 'call tracking config is queued before the container loads');
+  // Google Ads website call tracking: Khalid's call conversion, set up through Google's loader before the container
+  // loads, with the number exactly as the site shows it and ad personalization off.
+  const callTracking = "var callTracking = { ak: '18529444653', cl: 'RyaJCMDT8b4dEK3Gw4NF', autoreplace: '" + clinicPhone.display + "', npa: '1' };";
+  assert.ok(tagManager.includes(callTracking), 'call tracking uses the account, the call label and the clinic number as displayed');
+  assert.ok(tagManager.includes("loader.src = 'https://www.gstatic.com/wcm/loader.js';"));
+  assert.ok(tagManager.indexOf(callTracking) < tagManager.indexOf('gtm.js?id='), 'call tracking is set up before the container loads');
+  // No gtag config from the site: through Tag Manager it sent remarketing hits with ad personalization on (Dec 12, 2026).
+  assert.doesNotMatch(tagManager, /gtag\('config'/, 'the site sends no gtag config; Tag Manager owns the Google tag');
   assert.equal((tagManager.match(/function gtag\(/g) || []).length, 1, 'gtag is defined once');
   assert.doesNotMatch(html, /google-analytics|connect\.facebook\.net|clarity\.ms|hotjar|segment|mixpanel/i);
 });
@@ -1175,9 +1178,18 @@ test('every Book online button and every call link tells Tag Manager, which maps
   };
   sandbox.window.dataLayer = [];
   new Function('window', 'document', source)(sandbox.window, sandbox.document);
-  assert.equal(injected.length, 1);
-  assert.equal(injected[0].src, 'https://www.googletagmanager.com/gtm.js?id=GTM-KXG4NF6G');
-  assert.equal(injected[0].async, true);
+  // Google's call tracking loader first, then the Tag Manager container.
+  assert.equal(injected.length, 2);
+  assert.equal(injected[0].src, 'https://www.gstatic.com/wcm/loader.js');
+  assert.equal(injected[1].src, 'https://www.googletagmanager.com/gtm.js?id=GTM-KXG4NF6G');
+  assert.ok(injected.every((element) => element.async === true));
+  // The call tracking request is queued for the loader: account, call label, the displayed number, personalization off.
+  const queued = sandbox.window._googWcmImpl.q;
+  assert.equal(queued.length, 1);
+  assert.equal(queued[0][0], 2);
+  assert.deepEqual(queued[0][2], { ak: '18529444653', cl: 'RyaJCMDT8b4dEK3Gw4NF', autoreplace: clinicPhone.display, npa: '1' });
+  assert.equal(queued[0][3], clinicPhone.display);
+  assert.equal(sandbox.window._googWcmAk, '18529444653');
   const events = () => sandbox.window.dataLayer.filter((entry) => entry && entry.event).map((entry) => entry.event);
   const link = (attrs) => ({ hasAttribute: (name) => name in attrs, getAttribute: (name) => (name in attrs ? attrs[name] : null) });
   const target = (found) => ({ closest: (selector) => {

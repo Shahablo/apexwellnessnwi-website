@@ -20,12 +20,29 @@ gtag('set', 'allow_google_signals', false);
 // Google Ads website call tracking (requested by Khalid at Atlas Digital, owner approval December 12, 2026).
 // A visitor who arrived from a Google ad may see a temporary Google forwarding number in place of
 // (219) 525-5100, and its tel: link changes with it, so a call from the site can be credited to the ad.
-// Everyone else keeps the clinic number, and calls still ring the clinic. Google loads its helper script from
-// www.gstatic.com (allowed in buildHeaders() in scripts/build.mjs). The number below must match the number
-// as it appears on the site (clinicPhone.display); a test keeps them in step.
-gtag('config', 'AW-18529444653/RyaJCMDT8b4dEK3Gw4NF', {
-  'phone_conversion_number': '(219) 525-5100'
-});
+// Everyone else keeps the clinic number, and calls still ring the clinic.
+// This calls Google's call tracking loader (www.gstatic.com/wcm/loader.js, allowed for script-src in
+// buildHeaders() in scripts/build.mjs) directly with the Google Ads account, the call conversion label and the
+// number as the site shows it (clinicPhone.display; a test keeps them in step). It is the same call Google's tag
+// makes for a gtag config call with phone_conversion_number. That gtag config form was live briefly on
+// December 12: through this Tag Manager setup it never started call tracking, and it made Google send remarketing
+// hits with ad personalization on (npa=0), so it was replaced. npa '1' keeps ad personalization off.
+// Google's #google-wcc-debug panel works with this; the site's style policy leaves the panel unstyled.
+(function () {
+  var callTracking = { ak: '18529444653', cl: 'RyaJCMDT8b4dEK3Gw4NF', autoreplace: '(219) 525-5100', npa: '1' };
+  window._googWcmImpl = window._googWcmImpl || function () {
+    (window._googWcmImpl.q = window._googWcmImpl.q || []).push(arguments);
+  };
+  window._googWcmAk = window._googWcmAk || callTracking.ak;
+  var loader = document.createElement('script');
+  loader.async = true;
+  loader.src = 'https://www.gstatic.com/wcm/loader.js';
+  document.head.appendChild(loader);
+  window._googWcmGet = function (callback, number, options) {
+    window._googWcmImpl(2, callback, callTracking, number || callTracking.autoreplace, 0, Date.now(), options);
+  };
+  window._googWcmGet();
+})();
 
 document.addEventListener('click', function (event) {
   var link = event.target && event.target.closest ? event.target.closest('a[data-book-online], a[href^="tel:"]') : null;

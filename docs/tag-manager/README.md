@@ -14,15 +14,11 @@ The website (`src/assets/tag-manager.js`, loaded on every page) does three thing
    Since November 28, 2026 the booking pages (`/founding-patients/` and `/book/*`) show Tebra's scheduler embedded on the page, and their Book online buttons jump to it. A frame from another site cannot report clicks, so the first time a visitor clicks into the scheduler on a page (focus moves into the frame) the site pushes the same `apex_book_online_click` once. The Google Ads conversion therefore keeps counting booking starts with no Tag Manager change. Nothing typed in the scheduler is visible to the page or its tags.
 
    The events carry no other data: no page text, form values or the number dialed.
-3. Queues Google Ads website call tracking (December 12, 2026, requested by Khalid at Atlas Digital, approved by the owner):
+3. Sets up Google Ads website call tracking (December 12, 2026, requested by Khalid at Atlas Digital, approved by the owner). It calls Google's call tracking loader directly with account `18529444653`, call conversion label `RyaJCMDT8b4dEK3Gw4NF`, the number as displayed, `(219) 525-5100`, and `npa: '1'` (ad personalization off).
 
-   ```js
-   gtag('config', 'AW-18529444653/RyaJCMDT8b4dEK3Gw4NF', {
-     'phone_conversion_number': '(219) 525-5100'
-   });
-   ```
+   For a visitor who arrived from a Google ad, Google may swap the displayed number and its `tel:` link for a temporary Google forwarding number so the call is credited to the ad. Everyone else keeps (219) 525-5100, and calls still ring the clinic. Google loads `www.gstatic.com/wcm/loader.js` and `call-tracking/*.js`, which the site policy allows for `script-src` only, and asks `www.googleadservices.com/pagead/conversion/18529444653/wcm` for a number. The number in the file must match `clinicPhone.display`; a test enforces it. Test with `https://apexwellnessnwi.com/#google-wcc-debug`. The panel appears unstyled at the bottom of the page, because the site blocks inline styles.
 
-   For a visitor who arrived from a Google ad, Google may swap the displayed number and its `tel:` link for a temporary Google forwarding number so the call is credited to the ad. Everyone else keeps (219) 525-5100, and calls still ring the clinic. Google loads its helpers from `www.gstatic.com` (`wcm/loader.js`, `call-tracking/*.js`), which the site policy allows for `script-src` only. The number in the config must match `clinicPhone.display`; a test enforces it. Test with `https://apexwellnessnwi.com/#google-wcc-debug`.
+   Do not switch this back to `gtag('config', 'AW-18529444653/RyaJCMDT8b4dEK3Gw4NF', { phone_conversion_number })` on the site. That form was live for about 15 minutes on December 12, 2026. Through Tag Manager it never started call tracking, and it made Google send remarketing hits (`viewthroughconversion`, `rmkt/collect`, `1p-user-list`) with `npa=0`. If the agency wants call tracking managed in Tag Manager, use Tag Manager's own "Google Ads Calls from Website Conversion" tag instead, and remove this block so the number isn't handled twice.
 4. Loads the container.
 
 Tag Manager decides what those events do. As set up on November 24:

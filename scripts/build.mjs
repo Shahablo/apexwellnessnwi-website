@@ -1252,6 +1252,10 @@ function buildHeaders() {
   // connect-src (requests only, not scripts or images). Tag Manager diagnostics
   // reported it blocked on November 25, 2026, so it is allowed for connect-src alone.
   const googleAdsConnectHosts = "https://ad.doubleclick.net";
+  // Google Ads website call tracking (December 12, 2026) loads Google's helper scripts
+  // www.gstatic.com/wcm/loader.js and www.gstatic.com/call-tracking/*. They run as scripts only,
+  // so www.gstatic.com is allowed for script-src alone.
+  const googleCallTrackingScriptHosts = "https://www.gstatic.com";
   const csp = [
     "default-src 'self'",
     "base-uri 'self'",
@@ -1266,7 +1270,7 @@ function buildHeaders() {
     "manifest-src 'self'",
     "media-src 'self'",
     "object-src 'none'",
-    `script-src 'self' ${googleTagHosts}`,
+    `script-src 'self' ${googleTagHosts} ${googleCallTrackingScriptHosts}`,
     "style-src 'self'",
     "upgrade-insecure-requests",
   ].join("; ");

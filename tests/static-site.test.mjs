@@ -423,7 +423,7 @@ test("deployment artifacts protect dotfiles and define site-wide security header
   }
   const cspLines = headers.split(/\r?\n/).filter((line) => /^\s+Content-Security-Policy:/i.test(line));
   assert.equal(cspLines.length, 1, "_headers must define one site-wide CSP");
-  assert.match(cspLines[0], /(?:^|;) script-src 'self' https:\/\/www\.googletagmanager\.com https:\/\/www\.googleadservices\.com https:\/\/googleads\.g\.doubleclick\.net https:\/\/www\.google\.com https:\/\/google\.com https:\/\/pagead2\.googlesyndication\.com(?:;|$)/, "only same-origin scripts and the Google tag hosts are allowed");
+  assert.match(cspLines[0], /(?:^|;) script-src 'self' https:\/\/www\.googletagmanager\.com https:\/\/www\.googleadservices\.com https:\/\/googleads\.g\.doubleclick\.net https:\/\/www\.google\.com https:\/\/google\.com https:\/\/pagead2\.googlesyndication\.com https:\/\/www\.gstatic\.com(?:;|$)/, "only same-origin scripts, the Google tag hosts and Google's call tracking scripts are allowed");
   assert.match(cspLines[0], /(?:^|;) connect-src 'self' https:\/\/www\.googletagmanager\.com https:\/\/www\.googleadservices\.com https:\/\/googleads\.g\.doubleclick\.net https:\/\/www\.google\.com https:\/\/google\.com https:\/\/pagead2\.googlesyndication\.com https:\/\/ad\.doubleclick\.net(?:;|$)/, "requests may go only to same-origin, the Google tag hosts and Google Ads' ad.doubleclick.net");
   assert.match(cspLines[0], /(?:^|;) frame-src https:\/\/www\.googletagmanager\.com https:\/\/td\.doubleclick\.net https:\/\/d2oe0ra32qx05a\.cloudfront\.net(?:;|$)/, "frames: Google's tag hosts and Tebra's hosted booking page only");
   for (const directive of ["script-src", "img-src", "connect-src"]) {
@@ -433,6 +433,10 @@ test("deployment artifacts protect dotfiles and define site-wide security header
   for (const directive of ["script-src", "img-src", "frame-src"]) {
     const value = cspLines[0].split(";").map((part) => part.trim()).find((part) => part.startsWith(`${directive} `));
     assert.ok(value && !value.includes("ad.doubleclick.net"), `${directive} must not allow ad.doubleclick.net; Google Ads needs it for connect-src only`);
+  }
+  for (const directive of ["connect-src", "img-src", "frame-src", "style-src"]) {
+    const value = cspLines[0].split(";").map((part) => part.trim()).find((part) => part.startsWith(`${directive} `));
+    assert.ok(value && !value.includes("gstatic.com"), `${directive} must not allow gstatic.com; call tracking needs it for script-src only`);
   }
   assert.doesNotMatch(cspLines[0], /'unsafe-inline'|'unsafe-eval'|'sha(?:256|384|512)-/i, "CSP must not allow inline execution or collect per-page JSON-LD hashes");
   assert.match(siteCss, /@media\s*\(scripting:\s*none\)[\s\S]*?\.nav-toggle\s*\{[\s\S]*?display:\s*none/i, "the no-JavaScript fallback must hide the inert menu toggle");
@@ -571,6 +575,12 @@ test('measurement is first-party, aggregate, and excludes advertising vendors an
   assert.match(tagManager, /'https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-KXG4NF6G'/);
   assert.ok(tagManager.indexOf("allow_ad_personalization_signals") < tagManager.indexOf('gtm.js?id='), 'privacy settings are queued before the container loads');
   assert.doesNotMatch(tagManager, /user_data|email|FormData|\.value|textContent|href\)/);
+  // Google Ads website call tracking: Khalid's call conversion, queued before the container loads, with the number
+  // exactly as the site shows it.
+  const callConfig = "gtag('config', 'AW-18529444653/RyaJCMDT8b4dEK3Gw4NF', {\n  'phone_conversion_number': '" + clinicPhone.display + "'\n});";
+  assert.ok(tagManager.includes(callConfig), 'call tracking config uses the clinic number as displayed');
+  assert.ok(tagManager.indexOf(callConfig) < tagManager.indexOf('gtm.js?id='), 'call tracking config is queued before the container loads');
+  assert.equal((tagManager.match(/function gtag\(/g) || []).length, 1, 'gtag is defined once');
   assert.doesNotMatch(html, /google-analytics|connect\.facebook\.net|clarity\.ms|hotjar|segment|mixpanel/i);
 });
 
@@ -1113,11 +1123,13 @@ test('peptide therapy pages are built, linked and keep their copy rules', async 
   assert.ok(home.includes('href="/peptide-therapy/"'), 'home links to peptide therapy');
 });
 
-test('the public phone number lives only in src/clinic-facts.mjs (and Pexy\'s checked copy)', async () => {
+test('the public phone number lives only in src/clinic-facts.mjs (and the checked copies in Pexy and the call tracking config)', async () => {
   // The owner switches the public number on November 27, 2026; one source keeps every page, button,
   // schema entry and email in step. Any 219 number written directly into page source fails here.
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-  const allowed = new Set(['src/clinic-facts.mjs', 'src/assets/site-help.mjs']);
+  // tag-manager.js is a static file, so Google's call tracking config carries its own copy of the number; the
+  // tag-manager test checks it equals clinicPhone.display.
+  const allowed = new Set(['src/clinic-facts.mjs', 'src/assets/site-help.mjs', 'src/assets/tag-manager.js']);
   const phonePattern = /\(219\) \d{3}-\d{4}|219-\d{3}-\d{4}|\+1219\d{7}/;
   const files = ['scripts/build.mjs'];
   const walk = async (dir) => {

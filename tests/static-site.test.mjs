@@ -575,12 +575,13 @@ test('measurement is first-party, aggregate, and excludes advertising vendors an
   assert.match(tagManager, /'https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-KXG4NF6G'/);
   assert.ok(tagManager.indexOf("allow_ad_personalization_signals") < tagManager.indexOf('gtm.js?id='), 'privacy settings are queued before the container loads');
   assert.doesNotMatch(tagManager, /user_data|email|FormData|\.value|textContent|href\)/);
-  // Google Ads website call tracking: Khalid's call conversion, set up through Google's loader before the container
-  // loads, with the number exactly as the site shows it and ad personalization off.
-  const callTracking = "var callTracking = { ak: '18529444653', cl: 'RyaJCMDT8b4dEK3Gw4NF', autoreplace: '" + clinicPhone.display + "', npa: '1' };";
-  assert.ok(tagManager.includes(callTracking), 'call tracking uses the account, the call label and the clinic number as displayed');
-  assert.ok(tagManager.includes("loader.src = 'https://www.gstatic.com/wcm/loader.js';"));
-  assert.ok(tagManager.indexOf(callTracking) < tagManager.indexOf('gtm.js?id='), 'call tracking is set up before the container loads');
+  // Consent mode default (December 13, 2026): ad personalization denied, queued before anything else so Google's
+  // config-time remarketing hits never go out with personalization on.
+  assert.match(tagManager, /gtag\('consent', 'default', \{ ad_personalization: 'denied' \}\);/);
+  assert.ok(tagManager.indexOf("gtag('consent', 'default'") < tagManager.indexOf("gtag('js'"), 'the consent default is the first command queued');
+  assert.doesNotMatch(tagManager, /ad_storage|analytics_storage|ad_user_data/, 'only ad personalization is set; conversion measurement is unchanged');
+  // Website call tracking lives in Tag Manager (Google Ads Calls from Website Conversion tag) since December 13, 2026.
+  assert.doesNotMatch(tagManager, /_googWcm|wcm\/loader\.js|createElement\('script'\)[\s\S]*createElement\('script'\)/, 'the site no longer calls Google\'s call tracking loader itself');
   // No gtag config from the site: through Tag Manager it sent remarketing hits with ad personalization on (Dec 12, 2026).
   assert.doesNotMatch(tagManager, /gtag\('config'/, 'the site sends no gtag config; Tag Manager owns the Google tag');
   assert.equal((tagManager.match(/function gtag\(/g) || []).length, 1, 'gtag is defined once');
@@ -1126,13 +1127,12 @@ test('peptide therapy pages are built, linked and keep their copy rules', async 
   assert.ok(home.includes('href="/peptide-therapy/"'), 'home links to peptide therapy');
 });
 
-test('the public phone number lives only in src/clinic-facts.mjs (and the checked copies in Pexy and the call tracking config)', async () => {
+test('the public phone number lives only in src/clinic-facts.mjs (and the checked copy in Pexy)', async () => {
   // The owner switches the public number on November 27, 2026; one source keeps every page, button,
   // schema entry and email in step. Any 219 number written directly into page source fails here.
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-  // tag-manager.js is a static file, so Google's call tracking config carries its own copy of the number; the
-  // tag-manager test checks it equals clinicPhone.display.
-  const allowed = new Set(['src/clinic-facts.mjs', 'src/assets/site-help.mjs', 'src/assets/tag-manager.js']);
+  // Website call tracking moved to Tag Manager on December 13, 2026, so tag-manager.js no longer carries the number.
+  const allowed = new Set(['src/clinic-facts.mjs', 'src/assets/site-help.mjs']);
   const phonePattern = /\(219\) \d{3}-\d{4}|219-\d{3}-\d{4}|\+1219\d{7}/;
   const files = ['scripts/build.mjs'];
   const walk = async (dir) => {
@@ -1178,18 +1178,13 @@ test('every Book online button and every call link tells Tag Manager, which maps
   };
   sandbox.window.dataLayer = [];
   new Function('window', 'document', source)(sandbox.window, sandbox.document);
-  // Google's call tracking loader first, then the Tag Manager container.
-  assert.equal(injected.length, 2);
-  assert.equal(injected[0].src, 'https://www.gstatic.com/wcm/loader.js');
-  assert.equal(injected[1].src, 'https://www.googletagmanager.com/gtm.js?id=GTM-KXG4NF6G');
-  assert.ok(injected.every((element) => element.async === true));
-  // The call tracking request is queued for the loader: account, call label, the displayed number, personalization off.
-  const queued = sandbox.window._googWcmImpl.q;
-  assert.equal(queued.length, 1);
-  assert.equal(queued[0][0], 2);
-  assert.deepEqual(queued[0][2], { ak: '18529444653', cl: 'RyaJCMDT8b4dEK3Gw4NF', autoreplace: clinicPhone.display, npa: '1' });
-  assert.equal(queued[0][3], clinicPhone.display);
-  assert.equal(sandbox.window._googWcmAk, '18529444653');
+  // Only the Tag Manager container is injected; website call tracking runs from Tag Manager.
+  assert.equal(injected.length, 1);
+  assert.equal(injected[0].src, 'https://www.googletagmanager.com/gtm.js?id=GTM-KXG4NF6G');
+  assert.equal(injected[0].async, true);
+  assert.equal(sandbox.window._googWcmImpl, undefined);
+  // The first command queued is the consent default with ad personalization denied.
+  assert.deepEqual(Array.from(sandbox.window.dataLayer[0]), ['consent', 'default', { ad_personalization: 'denied' }]);
   const events = () => sandbox.window.dataLayer.filter((entry) => entry && entry.event).map((entry) => entry.event);
   const link = (attrs) => ({ hasAttribute: (name) => name in attrs, getAttribute: (name) => (name in attrs ? attrs[name] : null) });
   const target = (found) => ({ closest: (selector) => {

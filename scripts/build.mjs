@@ -446,7 +446,7 @@ function relatedReadingMarkup(page) {
 }
 
 function planningLinksMarkup(items) {
-  return `<ul class="planning-links">${items.map((item) => `<li><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.body)}</p><a class="text-link" href="${escapeHtml(item.href)}">${escapeHtml(item.label)} <span aria-hidden="true">↗</span></a></li>`).join('')}</ul>`;
+  return `<ul class="planning-links">${items.map((item) => `<li><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.body)}</p><a class="text-link" href="${escapeHtml(item.href)}">${escapeHtml(item.label)} <span class="arrow" aria-hidden="true"></span></a></li>`).join('')}</ul>`;
 }
 
 function renderCareDetails(page) {
@@ -480,7 +480,7 @@ function careCardsMarkup(items) {
       const image = careCardImages[item.href];
       return `<a class="care-card" href="${escapeHtml(item.href)}" aria-label="${escapeHtml(item.title)}">
         ${image ? imageMarkup(image) : ""}
-        <div class="care-card-label"><h3 class="care-card-title">${escapeHtml(item.title)}</h3><span class="care-card-go" aria-hidden="true">↗</span></div>
+        <div class="care-card-label"><h3 class="care-card-title">${escapeHtml(item.title)}</h3><span class="care-card-go" aria-hidden="true"><span class="arrow"></span></span></div>
       </a>`;
     }).join("\n")}
   </div>`;
@@ -574,7 +574,7 @@ function renderSection(section, index) {
         ${headingMarkup(section, id)}<div class="editorial-copy"><address>${escapeHtml(site.address.streetAddress)}<br>${escapeHtml(site.address.addressLocality)}, ${escapeHtml(site.address.addressRegion)} ${escapeHtml(site.address.postalCode)}</address><p>${escapeHtml(section.body)}</p>
         <dl class="location-facts"><div><dt>Visits</dt><dd>${escapeHtml(visitDetails.format)}</dd></div><div><dt>${escapeHtml(clinicHours.heading)}</dt><dd>${[...clinicHours.rows.map((row) => `${row.label}: ${row.hours}`), clinicHours.closed, clinicHours.holiday.note].map(escapeHtml).join("<br>")}</dd></div><div><dt>Availability</dt><dd>Now open. ${escapeHtml(bookingStatus)} ${bookOnlineLinkMarkup()}</dd></div><div><dt>General questions</dt><dd><a href="${escapeHtml(site.phoneHref)}">${escapeHtml(site.phone)}</a><br><a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a></dd></div></dl>
         ${renderNearbyDrives()}
-        <a class="text-link" href="${escapeHtml(visitDetails.directionsUrl)}">Open directions in Google Maps <span aria-hidden="true">↗</span></a></div>
+        <a class="text-link" href="${escapeHtml(visitDetails.directionsUrl)}">Open directions in Google Maps <span class="arrow" aria-hidden="true"></span></a></div>
       </div></section>`;
 
     case "trustPoints":
@@ -599,7 +599,7 @@ function renderSection(section, index) {
         <div class="team-profiles">${section.profiles.map((person) => `<article class="team-profile${person.image ? '' : ' team-profile-text'}" id="${escapeHtml(person.id)}" aria-labelledby="${escapeHtml(person.id)}-name">
           <div class="team-card-head">${person.image ? `<figure class="team-portrait"><img data-photo-kind="portrait" src="${escapeHtml(assetUrl(`images/${person.image.file}`))}" width="${person.image.width}" height="${person.image.height}" alt="${escapeHtml(person.name)}" loading="lazy" decoding="async"><figcaption>${escapeHtml(person.name)}</figcaption></figure>` : `<div class="portrait-pending" aria-label="Portrait is coming soon"><span aria-hidden="true">A</span><p>Portrait coming soon</p></div>`}
           <div class="team-identity"><p class="eyebrow">${escapeHtml(person.context)}</p><h3 id="${escapeHtml(person.id)}-name">${escapeHtml(person.name)}</h3><p class="team-headline">${escapeHtml(person.headline)}</p></div></div>
-          <div class="team-biography">${person.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}<p class="team-aside">${escapeHtml(person.aside)}</p>${person.profileUrl ? `<a class="text-link" href="${escapeHtml(person.profileUrl)}" target="_blank" rel="noreferrer">Professional profile<span aria-hidden="true">↗</span><span class="visually-hidden"> (opens a new tab)</span></a>` : ''}</div>
+          <div class="team-biography">${person.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}<p class="team-aside">${escapeHtml(person.aside)}</p>${person.profileUrl ? `<a class="text-link" href="${escapeHtml(person.profileUrl)}" target="_blank" rel="noreferrer">Professional profile<span class="arrow" aria-hidden="true"></span><span class="visually-hidden"> (opens a new tab)</span></a>` : ''}</div>
         </article>`).join('')}</div>
         <p class="team-care-note">${escapeHtml(section.note)}</p>
       </div></section>`;
@@ -694,7 +694,7 @@ function renderHero(pageKey, page) {
     <div class="signature-image">${imageMarkup(imageCatalog.shoreline, { hero: true })}</div>
     <div class="container signature-content"><p class="eyebrow">Wellness · Northwest Indiana</p>
       <h1 id="page-title">${escapeHtml(page.headlineLead)} <em>${escapeHtml(page.headlineEmphasis)}</em></h1>
-      <div class="signature-bottom"><div><p>${escapeHtml(page.intro)}</p><div class="hero-actions">${bookOnlineUrl() ? bookOnlineLinkMarkup("button") : buttonMarkup(site.cta)}${callLinkMarkup("button hero-call")}<a class="hero-explore" href="#care-areas">Explore care areas <span aria-hidden="true">↗</span></a></div></div><p class="signature-launch"><span class="launch-dot" aria-hidden="true"></span><strong>Now open</strong><span class="signature-launch-note">8550 Broadway, Suite B</span></p></div>
+      <div class="signature-bottom"><div><p>${escapeHtml(page.intro)}</p><div class="hero-actions">${bookOnlineUrl() ? bookOnlineLinkMarkup("button") : buttonMarkup(site.cta)}${callLinkMarkup("button hero-call")}<a class="hero-explore" href="#care-areas">Explore care areas <span class="arrow" aria-hidden="true"></span></a></div></div><p class="signature-launch"><span class="launch-dot" aria-hidden="true"></span><strong>Now open</strong><span class="signature-launch-note">8550 Broadway, Suite B</span></p></div>
     </div>
   </section>`;
   const image = imageForPage(pageKey, page);
@@ -757,7 +757,7 @@ function renderHomeSocial(social) {
         <details class="article-transcript"><summary>Read what is said</summary>${video.transcript.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}</details>
       </figure>`).join('\n      ');
   const profiles = social.followLabels.map((label) => site.social.find((profile) => profile.label === label)).filter(Boolean);
-  const follow = profiles.map((profile) => `<li><a class="text-link" href="${escapeHtml(profile.href)}" rel="me noreferrer" target="_blank">${escapeHtml(profile.label)}<span class="social-handle">${escapeHtml(profile.handle || '')}</span> <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens a new tab)</span></a></li>`).join('');
+  const follow = profiles.map((profile) => `<li><a class="text-link" href="${escapeHtml(profile.href)}" rel="me noreferrer" target="_blank">${escapeHtml(profile.label)}<span class="social-handle">${escapeHtml(profile.handle || '')}</span><span class="visually-hidden"> (opens a new tab)</span></a></li>`).join('');
   return `<section class="section home-social" aria-labelledby="social-heading"><div class="container">
       <div class="section-heading heading-with-aside"><div><p class="eyebrow">${escapeHtml(social.eyebrow)}</p><h2 id="social-heading">${multiline(social.heading)}</h2></div><p class="care-aside">${multiline(social.aside)}</p></div>
       <div class="social-grid">
@@ -777,7 +777,7 @@ function renderHome(page) {
     ${renderHero('home', page)}
     <section class="section approach-section" id="apex-approach" aria-labelledby="approach-heading"><div class="container approach-grid">
       <div><p class="eyebrow">The approach behind the practice</p><h2 id="approach-heading">${multiline(editorial.approachHeading)}</h2></div>
-      <div><p>${escapeHtml(editorial.approachBody)}</p><a class="text-link" href="/about/">Our approach to care <span aria-hidden="true">↗</span></a></div>
+      <div><p>${escapeHtml(editorial.approachBody)}</p><a class="text-link" href="/about/">Our approach to care <span class="arrow" aria-hidden="true"></span></a></div>
     </div></section>
     <section class="section home-care-section" aria-labelledby="care-heading"><div class="container">
       <div class="section-heading heading-with-aside"><div><p class="eyebrow">${escapeHtml(care.eyebrow)}</p><h2 id="care-heading">${multiline(editorial.careHeading)}</h2></div><p class="care-aside">${multiline(editorial.careAside)}</p></div>
@@ -785,16 +785,16 @@ function renderHome(page) {
     </div></section>
     ${renderHomeSocial(editorial.social)}
     <section class="section home-process" aria-labelledby="process-heading"><div class="container">
-      <div class="section-heading heading-with-aside"><div><p class="eyebrow">Your next step</p><h2 id="process-heading">${multiline(editorial.processHeading)}</h2></div><a class="text-link" href="/how-it-works/">How it works <span aria-hidden="true">↗</span></a></div>
+      <div class="section-heading heading-with-aside"><div><p class="eyebrow">Your next step</p><h2 id="process-heading">${multiline(editorial.processHeading)}</h2></div><a class="text-link" href="/how-it-works/">How it works <span class="arrow" aria-hidden="true"></span></a></div>
       <ol class="steps">${editorial.process.map((step, index) => `<li class="step"><span class="step-number" aria-hidden="true">0${index + 1}</span><h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.body)}</p></li>`).join('')}</ol>
       ${bookOnlineUrl() ? `<div class="button-row process-actions">${bookOnlineLinkMarkup("button")}${callLinkMarkup("button")}<a class="button-secondary" href="/plan-your-visit/">Plan your first visit</a></div>` : ""}
     </div></section>
-    <section class="section faq-section home-quick-answers" aria-labelledby="quick-answers-heading"><div class="container editorial-row"><div class="section-heading"><p class="eyebrow">Before you decide</p><h2 id="quick-answers-heading">The practical questions, answered.</h2><a class="text-link" href="/faq/">Read all FAQs <span aria-hidden="true">↗</span></a></div>${faqMarkup(visitDetails.quickAnswers)}</div></section>
+    <section class="section faq-section home-quick-answers" aria-labelledby="quick-answers-heading"><div class="container editorial-row"><div class="section-heading"><p class="eyebrow">Before you decide</p><h2 id="quick-answers-heading">The practical questions, answered.</h2><a class="text-link" href="/faq/">Read all FAQs <span class="arrow" aria-hidden="true"></span></a></div>${faqMarkup(visitDetails.quickAnswers)}</div></section>
     ${latest ? `<section class="section home-journal" aria-labelledby="journal-heading"><div class="container">
-      <div class="section-heading heading-with-aside"><div><p class="eyebrow">The Apex journal</p><h2 id="journal-heading">A little more understanding.</h2></div><a class="text-link" href="/blog/">Explore the blog <span aria-hidden="true">↗</span></a></div>
-      <article class="journal-feature${latest.heroImage === null ? ' journal-feature--text' : ''}">${latest.heroImage === null ? '' : `<a class="journal-feature-image" href="${escapeHtml(latest.slug)}" aria-label="Read ${escapeHtml(latest.h1)}">${imageMarkup(imageForPage('blog-post', latest))}</a>`}<div><p class="eyebrow">${escapeHtml(latest.category)} · ${escapeHtml(latest.readTime || '8 minute read')}</p><h3><a href="${escapeHtml(latest.slug)}">${escapeHtml(latest.h1)}</a></h3><p>${escapeHtml(latest.excerpt)}</p><a class="text-link" href="${escapeHtml(latest.slug)}">Read the article <span aria-hidden="true">↗</span></a><p class="quiet-note">General education. Your own care starts with a clinical conversation.</p></div></article>
+      <div class="section-heading heading-with-aside"><div><p class="eyebrow">The Apex journal</p><h2 id="journal-heading">A little more understanding.</h2></div><a class="text-link" href="/blog/">Explore the blog <span class="arrow" aria-hidden="true"></span></a></div>
+      <article class="journal-feature${latest.heroImage === null ? ' journal-feature--text' : ''}">${latest.heroImage === null ? '' : `<a class="journal-feature-image" href="${escapeHtml(latest.slug)}" aria-label="Read ${escapeHtml(latest.h1)}">${imageMarkup(imageForPage('blog-post', latest))}</a>`}<div><p class="eyebrow">${escapeHtml(latest.category)} · ${escapeHtml(latest.readTime || '8 minute read')}</p><h3><a href="${escapeHtml(latest.slug)}">${escapeHtml(latest.h1)}</a></h3><p>${escapeHtml(latest.excerpt)}</p><a class="text-link" href="${escapeHtml(latest.slug)}">Read the article <span class="arrow" aria-hidden="true"></span></a><p class="quiet-note">General education. Your own care starts with a clinical conversation.</p></div></article>
     </div></section>` : ''}
-    <section class="section local-section local-preview" aria-labelledby="local-heading"><div class="container local-preview-grid"><div><p class="eyebrow">Our Merrillville location</p><h2 id="local-heading">Find us<br>on Broadway.</h2><p>${escapeHtml(local.body)}</p><p>${escapeHtml(visitDetails.formatNote)}</p>${renderNearbyDrives()}<a class="text-link" href="/merrillville/">See our location & visit details <span aria-hidden="true">↗</span></a></div><div>${imageMarkup(imageCatalog.behindWindow)}<p class="quiet-note">Setting up our space, October 2026. Read the <a href="/blog/the-door-and-the-to-do-list/">build-out journal</a>.</p></div></div></section>
+    <section class="section local-section local-preview" aria-labelledby="local-heading"><div class="container local-preview-grid"><div><p class="eyebrow">Our Merrillville location</p><h2 id="local-heading">Find us<br>on Broadway.</h2><p>${escapeHtml(local.body)}</p><p>${escapeHtml(visitDetails.formatNote)}</p>${renderNearbyDrives()}<a class="text-link" href="/merrillville/">See our location & visit details <span class="arrow" aria-hidden="true"></span></a></div><div>${imageMarkup(imageCatalog.behindWindow)}<p class="quiet-note">Setting up our space, October 2026. Read the <a href="/blog/the-door-and-the-to-do-list/">build-out journal</a>.</p></div></div></section>
     ${renderLaunchCta()}
   </main>`;
 }
@@ -1043,7 +1043,7 @@ function renderNavigation(page) {
         <span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"></span>
       </button>
       <nav id="primary-navigation" class="site-nav" aria-label="Primary navigation">
-        <ul><li class="care-navigation"><details><summary>Our care</summary><div class="care-dropdown">${site.navigation.filter((item) => item.section === 'care').map((item) => `<a href="${item.href}"${item.href === (page.navParent ?? page.slug) ? ' aria-current="page"' : ''}>${escapeHtml(item.label)}<span aria-hidden="true">↗</span></a>`).join('')}</div></details></li>${links}</ul>
+        <ul><li class="care-navigation"><details><summary>Our care</summary><div class="care-dropdown">${site.navigation.filter((item) => item.section === 'care').map((item) => `<a href="${item.href}"${item.href === (page.navParent ?? page.slug) ? ' aria-current="page"' : ''}>${escapeHtml(item.label)}<span class="arrow" aria-hidden="true"></span></a>`).join('')}</div></details></li>${links}</ul>
         <div class="nav-actions">${navCallMarkup()}<a class="nav-cta" href="${escapeHtml(site.cta.href)}"${site.cta.href === page.slug ? ' aria-current="page"' : ""}>${escapeHtml(site.cta.label)}</a></div>
       </nav>
     </div>
@@ -1077,7 +1077,7 @@ function renderFooter(page) {
   const policyLinks = site.policyNavigation.map(footerLink).join("");
 
   return `<footer class="site-footer"><div class="container">
-    <div class="footer-signature"><a href="/" aria-label="Apex Wellness home"><img src="/assets/images/apex-icon-as-a-reversed-lockup-20261026.svg" width="860" height="490" alt="Apex Wellness"><span aria-hidden="true">↗</span></a><p>${escapeHtml(site.tagline)}</p></div>
+    <div class="footer-signature"><a href="/" aria-label="Apex Wellness home"><img src="/assets/images/apex-icon-as-a-reversed-lockup-20261026.svg" width="860" height="490" alt="Apex Wellness"></a><p>${escapeHtml(site.tagline)}</p></div>
     <div class="footer-grid">
       <div><p class="eyebrow">Northwest Indiana</p><p>${escapeHtml(site.footer.summary)}</p><p>${escapeHtml(site.footer.location)}</p>${hoursMarkup("footer-hours")}<p><a href="${escapeHtml(site.phoneHref)}">${escapeHtml(site.phone)}</a> · <a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a></p><nav class="social-links" aria-label="Apex social profiles">${site.social.map((profile) => `<a href="${escapeHtml(profile.href)}" rel="me noreferrer" target="_blank">${escapeHtml(profile.label)}<span class="visually-hidden"> (opens a new tab)</span></a>`).join('')}</nav></div>
       ${page.landing ? "" : `<nav aria-label="Care areas"><h2>Care areas</h2><ul>${careLinks}</ul></nav>`}
@@ -1094,7 +1094,7 @@ function renderSiteHelp(page) {
       <button id="pexy-nudge-close" class="widget-close" type="button" aria-label="Dismiss Pexy invitation">×</button>
       <p class="eyebrow">A quick question?</p>
       <p id="pexy-nudge-copy">Need a quick answer? I can help with opening plans, care areas, booking, clinic hours, and pricing updates.</p>
-      <button id="pexy-nudge-open" class="pexy-nudge-action" type="button">Ask Pexy <span aria-hidden="true">↗</span></button>
+      <button id="pexy-nudge-open" class="pexy-nudge-action" type="button">Ask Pexy <span class="arrow" aria-hidden="true"></span></button>
     </aside>
     <button id="help-toggle" class="help-toggle" type="button" aria-expanded="false" aria-controls="site-help-panel" aria-label="Ask Pexy, automated website guide" hidden><span aria-hidden="true">✦</span> Ask Pexy</button>
     <section id="site-help-panel" class="help-panel" aria-labelledby="help-heading" hidden>
@@ -1170,7 +1170,7 @@ function renderDocument(pageKey, page, jsonLd, { noIndex = false, mainOverride =
 </head>
 <body class="page-${escapeHtml(pageKey)}${page.landing ? ' landing-page' : ''}">
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div class="announcement" role="status"><span class="announcement-copy">${escapeHtml(page.announcement || site.announcement)}</span>${page.landing ? '' : ` ${callLinkMarkup("announcement-cta announcement-call")} <a class="announcement-cta" href="${escapeHtml(site.cta.href)}">${escapeHtml(site.cta.label)} <span aria-hidden="true">↗</span></a>`}</div>
+  <div class="announcement" role="status"><span class="announcement-copy">${escapeHtml(page.announcement || site.announcement)}</span>${page.landing ? '' : ` ${callLinkMarkup("announcement-cta announcement-call")} <a class="announcement-cta" href="${escapeHtml(site.cta.href)}">${escapeHtml(site.cta.label)} <span class="arrow" aria-hidden="true"></span></a>`}</div>
   ${page.landing ? renderLandingNavigation(page) : renderNavigation(page)}
   ${mainOverride || renderMain(pageKey, page)}
   ${renderFooter(page)}

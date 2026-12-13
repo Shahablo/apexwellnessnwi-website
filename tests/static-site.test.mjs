@@ -1411,3 +1411,23 @@ test("men's page names TRT, location sections show drive times, and the clinic s
   assert.equal(clinic.availableService.length, 6);
   for (const service of clinic.availableService) assert.match(service.url, /^https:\/\/apexwellnessnwi\.com\/[a-z-]+\/$/);
 });
+
+test('link and button arrows are drawn, never the U+2197 character that iPhones show as a blue emoji box', async () => {
+  // Owner, December 12, 2026: on iPhones the typed arrow showed as a blue emoji box on the hero buttons and links.
+  // Arrows are now a CSS shape in the text color; the Follow along list and the footer logo carry none.
+  const files = (await allFiles(publicRoot)).filter((file) => ['.html', '.css', '.js', '.xml'].includes(extname(file)));
+  for (const file of files) {
+    assert.ok(!(await readFile(file, 'utf8')).includes('↗'), relative(publicRoot, file));
+  }
+  const home = await readFile(join(publicRoot, 'index.html'), 'utf8');
+  assert.match(home, /<a class="hero-explore" href="#care-areas">Explore care areas <span class="arrow" aria-hidden="true"><\/span><\/a>/);
+  assert.match(home, /<span class="care-card-go" aria-hidden="true"><span class="arrow"><\/span><\/span>/);
+  const followStart = home.indexOf('class="social-follow"');
+  const follow = home.slice(followStart, home.indexOf('class="button-secondary"', followStart));
+  assert.ok(follow.includes('@apexwellnessnwi') && follow.includes('(opens a new tab)'));
+  assert.ok(!follow.includes('class="arrow"'));
+  assert.match(home, /<div class="footer-signature"><a href="\/" aria-label="Apex Wellness home"><img [^>]+><\/a>/);
+  const css = await readFile(join(publicRoot, 'assets', 'site-design.css'), 'utf8');
+  assert.match(css, /\.arrow,\.signature-bottom \.button::after\{[^}]*background:currentColor;-webkit-mask:url\("data:image\/svg\+xml/);
+  assert.match(css, /forced-colors:active\)\{\.arrow,\.signature-bottom \.button::after\{forced-color-adjust:none;background:CanvasText\}/);
+});

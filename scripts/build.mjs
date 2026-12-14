@@ -406,7 +406,9 @@ function faqMarkup(items) {
 const featuredBlogPosts = publishedBlogPosts.filter((post) => post.featureInRelated !== false);
 
 function postsForServicePage(slug) {
-  return featuredBlogPosts.filter((post) => post.relatedService?.href === slug).slice(0, 3);
+  // Up to three newer articles by date. Articles published the same day are a set (a guide series), so ties are all kept.
+  const posts = featuredBlogPosts.filter((post) => post.relatedService?.href === slug);
+  return posts.filter((post) => posts.filter((other) => other.published > post.published).length < 3);
 }
 
 // Service pages grouped by topic, so a women's HRT article suggests women's midlife reading before men's health.

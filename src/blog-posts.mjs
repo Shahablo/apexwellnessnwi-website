@@ -18,8 +18,10 @@ import { perimenopauseSignsArticle } from './perimenopause-signs-article.mjs';
 import { hormoneTherapyBasicsArticle } from './hormone-therapy-basics-article.mjs';
 import { hormoneTherapyMythsArticle } from './hormone-therapy-myths-article.mjs';
 import { menopauseGsmBoneArticle } from './menopause-gsm-bone-article.mjs';
+import { peptideGuideArticles } from './peptide-guide-articles.mjs';
 
 export const blogPosts = Object.freeze([
+  ...peptideGuideArticles,
   menopauseGsmBoneArticle,
   hormoneTherapyMythsArticle,
   hormoneTherapyBasicsArticle,

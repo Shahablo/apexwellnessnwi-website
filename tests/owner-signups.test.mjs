@@ -263,3 +263,14 @@ test("the Worker routes owner paths and the phone formatter is stable", async ()
   assert.equal(formatPhone("+12195255100"), "(219) 525-5100");
   assert.equal(formatPhone("bad"), "bad");
 });
+
+test("the /book short link sends people to the Tebra booking page only from /book", async () => {
+  for (const path of ["/book", "/book/"]) {
+    const response = await handleWorkerRequest(get(path), env());
+    assert.equal(response.status, 302);
+    assert.equal(response.headers.get("Location"), "https://d2oe0ra32qx05a.cloudfront.net/?practiceKey=k_1_117405");
+    assert.equal(response.headers.get("Cache-Control"), "no-store");
+  }
+  const subpage = await handleWorkerRequest(get("/book/weight-loss/"), env());
+  assert.notEqual(subpage.status, 302);
+});

@@ -22,6 +22,8 @@
     "html_handling": "auto-trailing-slash",
     "run_worker_first": [
       "/api/*",
+      "/book",
+      "/book/",
       "/google07a86ae9e08bbe79.html"
     ]
   },

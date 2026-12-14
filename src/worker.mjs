@@ -9,6 +9,7 @@ import {
   runLaunchEmailQueue,
 } from "./launch-email.mjs";
 import { handleSiteEvent } from "./site-events.mjs";
+import { bookOnlineUrl } from "./visit-planner.mjs";
 
 function notFound() {
   return new Response(JSON.stringify({
@@ -42,6 +43,19 @@ export async function handleWorkerRequest(request, env, ctx = {}) {
       env,
       waitUntil: typeof ctx.waitUntil === "function" ? ctx.waitUntil.bind(ctx) : undefined,
     });
+  }
+
+  // Short link for texts and calls (owner request December 14, 2026): apexwellnessnwi.com/book
+  // goes to the same Tebra booking page as every "Book online" button. 302 so it can change later.
+  if (url.pathname === "/book" || url.pathname === "/book/") {
+    const target = bookOnlineUrl();
+    if (target) {
+      return new Response(null, {
+        status: 302,
+        headers: { Location: target, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" },
+      });
+    }
+    return notFound();
   }
 
   if (isOwnerPath(url.pathname)) {

@@ -22,6 +22,8 @@
     "html_handling": "auto-trailing-slash",
     "run_worker_first": [
       "/api/*",
+      "/book",
+      "/book/",
       "/google07a86ae9e08bbe79.html"
     ]
   },
@@ -41,7 +43,8 @@
     "LAUNCH_EMAIL_ENABLED": "true",
     "LAUNCH_EMAIL_FOLLOWUPS_ENABLED": "true",
     "OPEN_HOUSE_RSVP_ENABLED": "true",
-    "OPEN_HOUSE_NOTIFY_ENABLED": "true"
+    "OPEN_HOUSE_NOTIFY_ENABLED": "true",
+    "OWNER_EMAIL": "shahab@apexwellnessnwi.com"
   },
   "triggers": {
     "crons": ["*/5 * * * *"]

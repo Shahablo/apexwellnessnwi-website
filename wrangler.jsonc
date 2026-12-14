@@ -41,7 +41,8 @@
     "LAUNCH_EMAIL_ENABLED": "true",
     "LAUNCH_EMAIL_FOLLOWUPS_ENABLED": "true",
     "OPEN_HOUSE_RSVP_ENABLED": "true",
-    "OPEN_HOUSE_NOTIFY_ENABLED": "true"
+    "OPEN_HOUSE_NOTIFY_ENABLED": "true",
+    "OWNER_EMAIL": "shahab@apexwellnessnwi.com"
   },
   "triggers": {
     "crons": ["*/5 * * * *"]

@@ -1,5 +1,6 @@
 import { onRequest as handleFoundingConsultationRequest, onAppointmentRequest } from "../functions/api/founding-consultation.js";
 import { onRequest as handleOpenHouseRsvpRequest } from "../functions/api/open-house.js";
+import { handleOwnerRequest, isOwnerPath } from "../functions/api/owner-signups.js";
 import { onRequest as handlePexyFollowupRequest } from "../functions/api/pexy-followup.js";
 import { onRequest as handleRetiredPriorityRequest } from "../functions/api/priority.js";
 import {
@@ -41,6 +42,10 @@ export async function handleWorkerRequest(request, env, ctx = {}) {
       env,
       waitUntil: typeof ctx.waitUntil === "function" ? ctx.waitUntil.bind(ctx) : undefined,
     });
+  }
+
+  if (isOwnerPath(url.pathname)) {
+    return handleOwnerRequest({ request, env });
   }
 
   if (url.pathname === '/api/appointment-contact') {

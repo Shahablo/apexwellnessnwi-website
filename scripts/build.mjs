@@ -1341,6 +1341,8 @@ function buildRedirects() {
 /open-house /open-house/ 301
 /openhouse /open-house/ 301
 /openhouse/ /open-house/ 301
+/signups /api/owner/signups 302
+/signups/ /api/owner/signups 302
 `;
 }
 

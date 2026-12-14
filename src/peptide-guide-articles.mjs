@@ -11,7 +11,7 @@ export const peptideGuideArticles = Object.freeze([
     "eyebrow": "Peptide guide",
     "readTime": "3 minute read",
     "h1": "BPC-157: what the evidence shows, and what it doesn’t",
-    "intro": "BPC-157 is one of the most asked-about recovery peptides. In animal studies it has been linked to faster healing of tendon, ligament, muscle and gut tissue, and a few early human reports point the same way. Larger human trials have not been run yet.\n\nHere is what it is, what researchers have found so far and how it is prescribed.",
+    "intro": "BPC-157 has become one of the most popular recovery peptides, and the interest has a real basis. In dozens of animal studies it was linked to faster healing of tendon, ligament, muscle and gut tissue, and the early human reports are encouraging. Larger human trials are the next step.\n\nHere is what it is, what researchers have found and how it is prescribed.",
     "excerpt": "BPC-157 is one of the most asked-about recovery peptides. Here is what it is, what the research shows so far and how it is prescribed.",
     "published": "2026-12-14",
     "modified": "2026-12-14",
@@ -33,8 +33,8 @@ export const peptideGuideArticles = Object.freeze([
           "file": "peptide-evidence-bpc-157.webp",
           "width": 1200,
           "height": 750,
-          "alt": "Research snapshot chart for BPC-157. Extensive animal research. Early human reports are small. Larger trials are the next step.",
-          "caption": "Research snapshot as of December 2026. Extensive animal research. Early human reports are small. Larger trials are the next step."
+          "alt": "At a glance card for BPC-157. What it is: A 15-amino-acid peptide based on a protein found in stomach juice. People ask about it for: Tendon, ligament, muscle and gut recovery. Research so far: Extensive animal studies, early human reports. Status: By prescription. Compounded, not FDA-approved.",
+          "caption": "BPC-157 at a glance, as of December 2026."
         }
       },
       {
@@ -67,20 +67,10 @@ export const peptideGuideArticles = Object.freeze([
         ]
       },
       {
-        "heading": "Side effects and safety",
+        "heading": "Good to know before you start",
         "paragraphs": [
-          "No serious side effects were reported in the published human studies. Long-term studies in people have not been done yet. FDA has noted that injected peptides can sometimes trigger an immune reaction and that quality depends on how a product is made, which is why the pharmacy it comes from matters. FDA has received a small number of side effect reports, including swelling at the injection site."
-        ]
-      },
-      {
-        "heading": "Is BPC-157 FDA-approved?",
-        "paragraphs": [
-          "No. BPC-157 is not FDA-approved. In 2026 it has been under active federal review for pharmacy compounding. An FDA advisory committee took it up in July, and on October 30 the Department of Health and Human Services published a draft policy that would let pharmacies compound it under set conditions. Rules for compounded peptides have been changing, and we follow the current ones."
-        ]
-      },
-      {
-        "heading": "A note for tested athletes",
-        "paragraphs": [
+          "No. BPC-157 is not FDA-approved. In 2026 it has been under active federal review for pharmacy compounding. An FDA advisory committee took it up in July, and on October 30 the Department of Health and Human Services published a draft policy that would let pharmacies compound it under set conditions. Rules for compounded peptides have been changing, and we follow the current ones.",
+          "No serious side effects were reported in the published human studies. Long-term studies in people have not been done yet. FDA has noted that injected peptides can sometimes trigger an immune reaction and that quality depends on how a product is made, which is why the pharmacy it comes from matters. FDA has received a small number of side effect reports, including swelling at the injection site.",
           "The World Anti-Doping Agency prohibits BPC-157 at all times, so it is not an option for anyone in a drug-tested sport."
         ]
       },
@@ -144,7 +134,7 @@ export const peptideGuideArticles = Object.freeze([
     "eyebrow": "Peptide guide",
     "readTime": "3 minute read",
     "h1": "TB-500 vs. thymosin beta-4: what’s actually been studied",
-    "intro": "TB-500 is a recovery peptide modeled on thymosin beta-4, a protein your body makes naturally. Thymosin beta-4 has been studied in people and was well tolerated. TB-500 is a shorter piece of it, and human studies of TB-500 itself have not been done yet.\n\nHere is how the two relate and what the research covers so far.",
+    "intro": "TB-500 is a recovery peptide modeled on thymosin beta-4, a protein your body uses in tissue repair. Thymosin beta-4 has been studied in people and was well tolerated, which is a big part of why TB-500 gets so much attention. Studies of TB-500 itself in people are the next step.\n\nHere is how the two relate and what the research covers.",
     "excerpt": "TB-500 is modeled on a natural protein called thymosin beta-4. Here is how the two relate, what has been studied and how it is prescribed.",
     "published": "2026-12-14",
     "modified": "2026-12-14",
@@ -166,8 +156,8 @@ export const peptideGuideArticles = Object.freeze([
           "file": "peptide-evidence-tb-500.webp",
           "width": 1200,
           "height": 750,
-          "alt": "Research snapshot chart for TB-500 vs. thymosin beta-4. Human studies so far used full-length thymosin beta-4. TB-500 itself is at the lab stage.",
-          "caption": "Research snapshot as of December 2026. Human studies so far used full-length thymosin beta-4. TB-500 itself is at the lab stage."
+          "alt": "At a glance card for TB-500. What it is: A short peptide modeled on thymosin beta-4, a natural repair protein. People ask about it for: Soft-tissue and training recovery. Research so far: Parent protein studied in people, TB-500 in the lab. Status: By prescription. Compounded, not FDA-approved.",
+          "caption": "TB-500 at a glance, as of December 2026."
         }
       },
       {
@@ -194,20 +184,10 @@ export const peptideGuideArticles = Object.freeze([
         ]
       },
       {
-        "heading": "Side effects and safety",
+        "heading": "Good to know before you start",
         "paragraphs": [
-          "Thymosin beta-4 was well tolerated in the studies above. Because TB-500 has not been through human trials, its side effect profile is less defined. FDA notes that injected peptides can sometimes trigger an immune reaction and that quality depends on how a product is made."
-        ]
-      },
-      {
-        "heading": "Is TB-500 FDA-approved?",
-        "paragraphs": [
-          "No. TB-500 is not FDA-approved. An FDA advisory committee reviewed it in July 2026, and on October 30, 2026, HHS published a draft policy that would let pharmacies compound it for injection under set conditions. Rules for compounded peptides have been changing, and we follow the current ones."
-        ]
-      },
-      {
-        "heading": "A note for tested athletes",
-        "paragraphs": [
+          "No. TB-500 is not FDA-approved. An FDA advisory committee reviewed it in July 2026, and on October 30, 2026, HHS published a draft policy that would let pharmacies compound it for injection under set conditions. Rules for compounded peptides have been changing, and we follow the current ones.",
+          "Thymosin beta-4 was well tolerated in the studies above. Because TB-500 has not been through human trials, its side effect profile is less defined. FDA notes that injected peptides can sometimes trigger an immune reaction and that quality depends on how a product is made.",
           "The World Anti-Doping Agency’s list names thymosin beta-4 and its derivatives, including TB-500, as prohibited at all times."
         ]
       },
@@ -275,7 +255,7 @@ export const peptideGuideArticles = Object.freeze([
     "eyebrow": "Peptide guide",
     "readTime": "3 minute read",
     "h1": "The Wolverine stack: BPC-157 plus TB-500, explained",
-    "intro": "The Wolverine stack is the nickname for using two recovery peptides together: BPC-157 and TB-500. The name comes from the comic book character known for healing fast. Each peptide has its own body of research, and the pairing itself has not yet been tested in a controlled human trial.\n\nHere is what the stack is and how we approach it.",
+    "intro": "The Wolverine stack pairs two of the most popular recovery peptides, BPC-157 and TB-500, on the idea that they support healing in complementary ways. The nickname comes from the comic book hero who heals fast. Each peptide has its own research, and trials of the pairing are still to come.\n\nHere is what the stack is and how we approach it.",
     "excerpt": "The Wolverine stack pairs BPC-157 with TB-500. Here is what each one is, what the research covers and how the pairing is prescribed.",
     "published": "2026-12-14",
     "modified": "2026-12-14",
@@ -297,8 +277,8 @@ export const peptideGuideArticles = Object.freeze([
           "file": "peptide-evidence-wolverine-stack.webp",
           "width": 1200,
           "height": 750,
-          "alt": "Research snapshot chart for The Wolverine stack. Each peptide has its own research. The combination has not yet been studied in a controlled trial.",
-          "caption": "Research snapshot as of December 2026. Each peptide has its own research. The combination has not yet been studied in a controlled trial."
+          "alt": "At a glance card for The Wolverine stack. What it is: BPC-157 and TB-500 used during the same period. People ask about it for: Recovery from injuries and hard training. Research so far: Each peptide studied on its own. Status: By prescription. Compounded, not FDA-approved.",
+          "caption": "The Wolverine stack at a glance, as of December 2026."
         }
       },
       {
@@ -320,20 +300,10 @@ export const peptideGuideArticles = Object.freeze([
         ]
       },
       {
-        "heading": "Side effects and safety",
+        "heading": "Good to know before you start",
         "paragraphs": [
-          "There is no safety study of the combination yet, so the picture comes from each peptide on its own. Starting them one at a time can make it easier to tell how you respond to each."
-        ]
-      },
-      {
-        "heading": "Are these peptides FDA-approved?",
-        "paragraphs": [
-          "No. Neither BPC-157 nor TB-500 is FDA-approved. Rules for compounded peptides have been changing, and we follow the current ones."
-        ]
-      },
-      {
-        "heading": "A note for tested athletes",
-        "paragraphs": [
+          "No. Neither BPC-157 nor TB-500 is FDA-approved. Rules for compounded peptides have been changing, and we follow the current ones.",
+          "There is no safety study of the combination yet, so the picture comes from each peptide on its own. Starting them one at a time can make it easier to tell how you respond to each.",
           "Both peptides are on the World Anti-Doping Agency’s prohibited list at all times."
         ]
       },
@@ -389,7 +359,7 @@ export const peptideGuideArticles = Object.freeze([
     "eyebrow": "Peptide guide",
     "readTime": "3 minute read",
     "h1": "Sermorelin: what it is and what the research says",
-    "intro": "Sermorelin signals your pituitary gland to release more of your own growth hormone. In studies of older adults it raised growth hormone levels, and it has a long track record: it was an FDA-approved medicine for years.\n\nHere is how it works, what the research covers and how it is prescribed today.",
+    "intro": "Sermorelin works with your body instead of replacing anything. It signals your pituitary gland to release more of your own growth hormone. It was an FDA-approved medicine for years, and in studies of older adults it raised growth hormone levels.\n\nHere is how it works, what the research covers and how it is prescribed today.",
     "excerpt": "Sermorelin prompts your body to release its own growth hormone. Here is how it works, what studies show and how it is prescribed.",
     "published": "2026-12-14",
     "modified": "2026-12-14",
@@ -411,8 +381,8 @@ export const peptideGuideArticles = Object.freeze([
           "file": "peptide-evidence-sermorelin.webp",
           "width": 1200,
           "height": 750,
-          "alt": "Research snapshot chart for Sermorelin. FDA-approved for children with growth hormone deficiency until 2009. Adult studies are small.",
-          "caption": "Research snapshot as of December 2026. FDA-approved for children with growth hormone deficiency until 2009. Adult studies are small."
+          "alt": "At a glance card for Sermorelin. What it is: A peptide that prompts your own growth hormone release. People ask about it for: Sleep, energy, recovery and body composition. Research so far: Formerly FDA-approved, small adult studies. Status: By prescription. Compounded, not FDA-approved.",
+          "caption": "Sermorelin at a glance, as of December 2026."
         }
       },
       {
@@ -445,14 +415,9 @@ export const peptideGuideArticles = Object.freeze([
         ]
       },
       {
-        "heading": "Side effects and safety",
+        "heading": "Good to know before you start",
         "paragraphs": [
-          "From the original Geref label: reactions at the injection site were the most common, in about one in six patients. Flushing, headache and dizziness were rare. Therapies that raise growth hormone can also raise blood sugar, which is one reason we check labs before and during treatment."
-        ]
-      },
-      {
-        "heading": "A note for tested athletes",
-        "paragraphs": [
+          "From the original Geref label: reactions at the injection site were the most common, in about one in six patients. Flushing, headache and dizziness were rare. Therapies that raise growth hormone can also raise blood sugar, which is one reason we check labs before and during treatment.",
           "Sermorelin is prohibited at all times under World Anti-Doping Agency rules."
         ]
       },
@@ -508,7 +473,7 @@ export const peptideGuideArticles = Object.freeze([
     "eyebrow": "Peptide guide",
     "readTime": "3 minute read",
     "h1": "Ipamorelin and CJC-1295: what they are and what research shows",
-    "intro": "Ipamorelin and CJC-1295 are two of the most searched peptides. Both prompt the pituitary gland to release growth hormone, and in studies CJC-1295 raised growth hormone and IGF-1 for days at a time.\n\nHere is how they work, how they differ from sermorelin and where the research stands.",
+    "intro": "Ipamorelin and CJC-1295 are two of the most searched peptides, and they are popular for the same reason: both work with the body’s own growth hormone release. In studies, CJC-1295 raised growth hormone and IGF-1 for days at a time.\n\nHere is how they work, how they differ from sermorelin and where the research stands.",
     "excerpt": "Ipamorelin and CJC-1295 prompt the body to release growth hormone. Here is how they work, what studies measured and how they are prescribed.",
     "published": "2026-12-14",
     "modified": "2026-12-14",
@@ -530,8 +495,8 @@ export const peptideGuideArticles = Object.freeze([
           "file": "peptide-evidence-ipamorelin-cjc-1295.webp",
           "width": 1200,
           "height": 750,
-          "alt": "Research snapshot chart for Ipamorelin and CJC-1295. Studies show higher growth hormone and IGF-1. Trials of sleep, recovery and body composition have not been done yet.",
-          "caption": "Research snapshot as of December 2026. Studies show higher growth hormone and IGF-1. Trials of sleep, recovery and body composition have not been done yet."
+          "alt": "At a glance card for Ipamorelin + CJC-1295. What it is: Two peptides that prompt growth hormone release in different ways. People ask about it for: Sleep, recovery and body composition. Research so far: Human studies of hormone levels. Status: By prescription. Compounded, not FDA-approved.",
+          "caption": "Ipamorelin + CJC-1295 at a glance, as of December 2026."
         }
       },
       {
@@ -557,20 +522,10 @@ export const peptideGuideArticles = Object.freeze([
         ]
       },
       {
-        "heading": "Side effects and safety",
+        "heading": "Good to know before you start",
         "paragraphs": [
-          "Side effects reported in CJC-1295 studies include a faster heart rate and flushing. FDA also notes that injected peptides can sometimes trigger an immune reaction. Therapies that raise growth hormone can raise blood sugar, which is why labs are part of the plan. Long-term studies have not been done."
-        ]
-      },
-      {
-        "heading": "Are they FDA-approved?",
-        "paragraphs": [
-          "No. Neither is FDA-approved. FDA’s advisory committee reviewed both in late 2024 and did not recommend adding them to the list of substances pharmacies may compound, and their status remains under review. What a pharmacy can prepare may change, and we follow the current rules."
-        ]
-      },
-      {
-        "heading": "A note for tested athletes",
-        "paragraphs": [
+          "No. Neither is FDA-approved. FDA’s advisory committee reviewed both in late 2024 and did not recommend adding them to the list of substances pharmacies may compound, and their status remains under review. What a pharmacy can prepare may change, and we follow the current rules.",
+          "Side effects reported in CJC-1295 studies include a faster heart rate and flushing. FDA also notes that injected peptides can sometimes trigger an immune reaction. Therapies that raise growth hormone can raise blood sugar, which is why labs are part of the plan. Long-term studies have not been done.",
           "Both are named on the World Anti-Doping Agency’s prohibited list and are banned at all times."
         ]
       },
@@ -656,8 +611,8 @@ export const peptideGuideArticles = Object.freeze([
           "file": "peptide-evidence-gonadorelin.webp",
           "width": 1200,
           "height": 750,
-          "alt": "Research snapshot chart for Gonadorelin vs. hCG on TRT. FDA-approved in the past for other uses. Studies alongside testosterone therapy have not been done yet.",
-          "caption": "Research snapshot as of December 2026. FDA-approved in the past for other uses. Studies alongside testosterone therapy have not been done yet."
+          "alt": "At a glance card for Gonadorelin. What it is: A copy of GnRH, the brain’s signal to the testicles. People ask about it for: Keeping natural function going during TRT. Research so far: Formerly FDA-approved for other uses. Status: By prescription. Compounded, not FDA-approved.",
+          "caption": "Gonadorelin at a glance, as of December 2026."
         }
       },
       {
@@ -774,8 +729,8 @@ export const peptideGuideArticles = Object.freeze([
           "file": "peptide-evidence-nad-plus.webp",
           "width": 1200,
           "height": 750,
-          "alt": "Research snapshot chart for NAD+ injections and IVs. Early human studies of IV NAD+ measured blood levels and tolerability. Outcome trials are still to come.",
-          "caption": "Research snapshot as of December 2026. Early human studies of IV NAD+ measured blood levels and tolerability. Outcome trials are still to come."
+          "alt": "At a glance card for NAD+. What it is: A molecule every cell uses for energy and repair. People ask about it for: Energy, recovery and healthy aging. Research so far: Early human studies of IV NAD+. Status: By prescription. Compounded, not FDA-approved.",
+          "caption": "NAD+ at a glance, as of December 2026."
         }
       },
       {
@@ -807,14 +762,9 @@ export const peptideGuideArticles = Object.freeze([
         ]
       },
       {
-        "heading": "Is NAD+ FDA-approved?",
+        "heading": "Good to know before you start",
         "paragraphs": [
-          "No. There is no FDA-approved NAD+ drug. Injectable NAD+ is prepared by compounding pharmacies, and FDA lists it as under evaluation for that use. Compounded NAD+ is not FDA-approved."
-        ]
-      },
-      {
-        "heading": "A note for tested athletes",
-        "paragraphs": [
+          "No. There is no FDA-approved NAD+ drug. Injectable NAD+ is prepared by compounding pharmacies, and FDA lists it as under evaluation for that use. Compounded NAD+ is not FDA-approved.",
           "NAD+ is not a banned substance. IV drips have their own rule: anti-doping rules prohibit infusions of more than 100 mL in 12 hours outside of hospital care, and USADA says that includes IV clinics."
         ]
       },
@@ -896,8 +846,8 @@ export const peptideGuideArticles = Object.freeze([
           "file": "peptide-evidence-ghk-cu.webp",
           "width": 1200,
           "height": 750,
-          "alt": "Research snapshot chart for GHK-Cu copper peptide. Small skin-cream studies in people. Studies of the injectable form in people have not been done yet.",
-          "caption": "Research snapshot as of December 2026. Small skin-cream studies in people. Studies of the injectable form in people have not been done yet."
+          "alt": "At a glance card for GHK-Cu. What it is: A natural copper peptide that declines with age. People ask about it for: Skin firmness, fine lines and hair. Research so far: Small human studies of skin creams. Status: Cosmetic ingredient. As a compounded medicine, not FDA-approved.",
+          "caption": "GHK-Cu at a glance, as of December 2026."
         }
       },
       {
@@ -930,14 +880,9 @@ export const peptideGuideArticles = Object.freeze([
         ]
       },
       {
-        "heading": "Is GHK-Cu FDA-approved?",
+        "heading": "Good to know before you start",
         "paragraphs": [
-          "No. As a cosmetic ingredient, an expert safety panel concluded in 2018 that copper tripeptide-1 is safe as used in cosmetics. As a compounded medicine, FDA currently allows GHK-Cu for use on the skin while it is under evaluation. The injectable form is not included for now, and an FDA advisory committee is scheduled to review GHK-Cu by the end of February 2027. We follow the current rules."
-        ]
-      },
-      {
-        "heading": "A note for tested athletes",
-        "paragraphs": [
+          "No. As a cosmetic ingredient, an expert safety panel concluded in 2018 that copper tripeptide-1 is safe as used in cosmetics. As a compounded medicine, FDA currently allows GHK-Cu for use on the skin while it is under evaluation. The injectable form is not included for now, and an FDA advisory committee is scheduled to review GHK-Cu by the end of February 2027. We follow the current rules.",
           "GHK-Cu is not named on the World Anti-Doping Agency’s list, though the list includes a general category for substances without regulatory approval. Check with your anti-doping organization before using an injectable form."
         ]
       },
@@ -1015,8 +960,8 @@ export const peptideGuideArticles = Object.freeze([
           "file": "peptide-evidence-pt-141.webp",
           "width": 1200,
           "height": 750,
-          "alt": "Research snapshot chart for PT-141 (bremelanotide). FDA-approved as Vyleesi for premenopausal women with low sexual desire. Not approved for men.",
-          "caption": "Research snapshot as of December 2026. FDA-approved as Vyleesi for premenopausal women with low sexual desire. Not approved for men."
+          "alt": "At a glance card for PT-141. What it is: Bremelanotide, a peptide that acts on desire in the brain. People ask about it for: Low sexual desire. Research so far: Large trials, FDA-approved as Vyleesi for premenopausal women. Status: Vyleesi is FDA-approved. Compounded PT-141 is not.",
+          "caption": "PT-141 at a glance, as of December 2026."
         }
       },
       {
@@ -1129,8 +1074,8 @@ export const peptideGuideArticles = Object.freeze([
           "file": "peptide-evidence-retatrutide.webp",
           "width": 1200,
           "height": 750,
-          "alt": "Research snapshot chart for Retatrutide. Large late-stage trials are done. Not FDA-approved. The maker plans to apply by early 2027.",
-          "caption": "Research snapshot as of December 2026. Large late-stage trials are done. Not FDA-approved. The maker plans to apply by early 2027."
+          "alt": "At a glance card for Retatrutide. What it is: An investigational once-weekly triple-hormone injection. People ask about it for: Weight loss. Research so far: Large late-stage trials completed. Status: Not FDA-approved. Available only in clinical trials.",
+          "caption": "Retatrutide at a glance, as of December 2026."
         }
       },
       {

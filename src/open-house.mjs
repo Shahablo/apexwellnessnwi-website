@@ -88,3 +88,39 @@ export const openHousePage = Object.freeze({
     closedMessage: `Sign-ups for this open house have closed. Call ${clinicPhone.display} with questions.`
   }
 });
+
+// Where a sign-up came from, when the page says so. The form sends it as a hidden `source` field.
+// It is named in the clinic's internal notice only; the RSVP table has no column for it, so it is not stored.
+export const openHouseSources = Object.freeze({
+  facebook: 'the Facebook ad page'
+});
+
+// Copy of the sign-up page for Facebook ad traffic only (Khalid's request, owner approval December 15, 2026).
+// Its own URL lets Facebook sign-ups be counted apart from QR code, flyer and organic ones, and its copy matches
+// the ad video (come see us Saturday, meet Alex). Same form, endpoint, consent and questions as /open-house/.
+// noindex and kept out of navigation and the sitemap, so it never competes with /open-house/ in search.
+// Guests and extras match the owner-sent December 15 carousel caption.
+export const openHouseFacebookPage = Object.freeze({
+  ...openHousePage,
+  slug: '/open-house/fb/',
+  modified: '2026-12-15',
+  noindex: true,
+  source: 'facebook',
+  title: 'Come See Us Saturday: Free B12 Shots and InBody Scans | Apex Wellness',
+  description:
+    'Free vitamin B12 shots and InBody scans at Apex Wellness in Merrillville, Saturday, December 19, 10 AM to 12 PM. Meet the team. Reserve your spot in under a minute.',
+  eyebrow: 'Open house · This Saturday in Merrillville',
+  h1: 'Come see us Saturday. Free B12 shots and InBody scans.',
+  h1Accent: 'Free B12 shots and InBody scans.',
+  intro:
+    'Meet Alex, Shanon and the team at our new clinic, get a free vitamin B12 shot and a free InBody scan, and ask us anything. Walk-ins are welcome, and reserving helps us have a shot ready for you.',
+  highlights: [
+    'Free vitamin B12 shot from our clinical team',
+    'Free InBody body composition scan and a live fitness Q&A with Steph Maderas of Revolution Fitness',
+    'Pain and injury questions with Dr. Nicole Gray, PT, DPT, of Pursuit PT',
+    'Meet Shanon, our nurse practitioner, and Alex, our medical assistant',
+    'Light snacks and refreshments, free parking'
+  ],
+  finePrint:
+    'B12 shots are for adults 18 and older after a quick screening by our nurse practitioner. Reserving holds your place in line; it is not a medical appointment.'
+});

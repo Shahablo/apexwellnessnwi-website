@@ -5,7 +5,7 @@ import { merrillvillePage, visitDetails } from './visit-details.mjs';
 import { visitPlannerPage } from './visit-planner.mjs';
 import { nearbyVisitPages } from './nearby-visit-pages.mjs';
 import { bookingAdPages } from './booking-pages.mjs';
-import { openHousePage } from './open-house.mjs';
+import { openHouseFacebookPage, openHousePage } from './open-house.mjs';
 import { bookingStatus, callForPricing, clinicHours, grandOpeningOffer, clinicPhone } from './clinic-facts.mjs';
 
 // Sitewide call to action. Since November 16, 2026 it opens the booking page; the Launch List signup is no longer on the site.
@@ -127,6 +127,7 @@ export const pages = Object.freeze({
   ...peptidePages,
   'plan-your-visit': visitPlannerPage,
   'open-house': openHousePage,
+  'open-house-fb': openHouseFacebookPage,
   merrillville: merrillvillePage,
   'visit-from-munster': nearbyVisitPages.munster,
   'visit-from-crown-point': nearbyVisitPages.crownPoint,

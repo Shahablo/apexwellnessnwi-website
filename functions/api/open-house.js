@@ -1,5 +1,5 @@
 import { contactEndpointInternals } from "./founding-consultation.js";
-import { openHouseEvent, openHousePage, openHouseQuestions } from "../../src/open-house.mjs";
+import { openHouseEvent, openHousePage, openHouseQuestions, openHouseSources } from "../../src/open-house.mjs";
 
 // RSVP endpoint for the open house page (/open-house/). Contact details plus three
 // optional tap-to-pick answers. No free text is accepted.
@@ -41,6 +41,7 @@ const ALLOWED_FIELDS = new Set([
   "consent_version",
   "website",
   "form_started_at",
+  "source",
 ]);
 
 // Kept identical to migrations/0009_open_house_rsvps.sql. Running it here means the
@@ -125,6 +126,8 @@ function validate(payload) {
   };
   const duration = pick("duration", DURATION_KEYS);
   const barrier = pick("barrier", BARRIER_KEYS);
+  // Which sign-up page sent the form (e.g. the Facebook ad copy). Named in the internal notice only; not stored.
+  const source = pick("source", new Set(Object.keys(openHouseSources)));
 
   return {
     fields: [...new Set(fields)],
@@ -136,6 +139,7 @@ function validate(payload) {
       goals,
       duration,
       barrier,
+      source,
       website: (payload.website || "").trim(),
       formStartedAt: payload.form_started_at,
     },
@@ -162,6 +166,7 @@ async function notifyClinic(env, rsvp, sendFetch) {
     `Would like to change: ${rsvp.goals.map((key) => labelFor(openHouseQuestions.goals, key)).join(", ") || "not answered"}`,
     `On their mind for: ${labelFor(openHouseQuestions.duration, rsvp.duration) || "not answered"}`,
     `Held back by: ${labelFor(openHouseQuestions.barrier, rsvp.barrier) || "not answered"}`,
+    `Signed up on: ${rsvp.source ? openHouseSources[rsvp.source] : "the open house page"}`,
     "",
     "They agreed to be emailed, called or texted about this open house.",
   ];

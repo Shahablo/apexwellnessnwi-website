@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 import { ENSURE_TABLE_SQL, onRequest } from "../functions/api/open-house.js";
-import { openHouseEvent, openHousePage, openHouseQuestions } from "../src/open-house.mjs";
+import { openHouseEvent, openHouseFacebookPage, openHousePage, openHouseQuestions } from "../src/open-house.mjs";
 import { handleWorkerRequest } from "../src/worker.mjs";
 
 const ORIGIN = "https://apexwellnessnwi.com";
@@ -162,6 +162,49 @@ test("open house RSVP sends the clinic an internal notice only when configured",
   sent.length = 0;
   await withClock(BEFORE_EVENT, () => onRequest({ request: post(payload()), env: env(), sendFetch }));
   assert.equal(sent.length, 0);
+});
+
+test("open house RSVP accepts the Facebook page source and names it in the notice only", async () => {
+  const sent = [];
+  const sendFetch = async (url, init) => { sent.push({ url, body: JSON.parse(init.body) }); return new Response("{}", { status: 201 }); };
+  const notifyEnv = env({
+    OPEN_HOUSE_NOTIFY_ENABLED: "true",
+    BREVO_API_KEY: "test-brevo-key-0123456789",
+    BREVO_SENDER_EMAIL: "shahab@apexwellnessnwi.com",
+    BREVO_REPLY_TO_EMAIL: "shahab@apexwellnessnwi.com",
+  });
+  const response = await withClock(BEFORE_EVENT, () => onRequest({ request: post(payload({ source: "facebook" })), env: notifyEnv, sendFetch }));
+  assert.equal(response.status, 200);
+  assert.match(sent[0].body.textContent, /Signed up on: the Facebook ad page/);
+  const [, saveBatch] = notifyEnv.DB.calls;
+  assert.ok(!saveBatch[1].values.includes("facebook"), "the source is not stored");
+
+  sent.length = 0;
+  await withClock(BEFORE_EVENT, () => onRequest({ request: post(payload()), env: notifyEnv, sendFetch }));
+  assert.match(sent[0].body.textContent, /Signed up on: the open house page/);
+
+  const unknown = await withClock(BEFORE_EVENT, () => onRequest({ request: post(payload({ source: "tiktok" })), env: env() }));
+  assert.equal(unknown.status, 422);
+  assert.deepEqual((await unknown.json()).fields, ["source"]);
+});
+
+test("Facebook ad copy of the open house page uses the same form, tags its source and stays out of search", async () => {
+  const html = await readFile(new URL("../public/open-house/fb/index.html", import.meta.url), "utf8");
+  assert.equal(openHouseFacebookPage.slug, "/open-house/fb/");
+  assert.ok(html.includes(openHouseEvent.dateLabel) && html.includes(openHouseEvent.timeLabel));
+  assert.ok(html.includes(`action="${openHouseEvent.endpoint}"`));
+  assert.ok(html.includes(`value="${openHouseEvent.consentVersion}"`));
+  assert.ok(html.includes('<input name="source" type="hidden" value="facebook">'));
+  assert.match(html, /<meta name="robots" content="noindex,follow">/);
+  assert.ok(html.includes('<link rel="canonical" href="https://apexwellnessnwi.com/open-house/fb/">'));
+  assert.ok(html.includes("InBody"));
+  assert.doesNotMatch(html, /while supplies last/i);
+  assert.doesNotMatch(html, /Bakhsh|Atif/i);
+  const main = await readFile(new URL("../public/open-house/index.html", import.meta.url), "utf8");
+  assert.ok(!main.includes('name="source"'), "the main page sends no source");
+  const sitemap = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
+  assert.ok(!sitemap.includes("/open-house/fb/"));
+  assert.ok(sitemap.includes("/open-house/"));
 });
 
 test("worker routes the exact open house RSVP path", async () => {

@@ -911,7 +911,8 @@ function renderBookingLanding(page) {
     </div></section>`;
 }
 
-// The open house sign-up page at /open-house/. Event facts and copy live in src/open-house.mjs.
+// The open house sign-up pages at /open-house/ and /open-house/fb/ (Facebook ads). Event facts and copy live in src/open-house.mjs.
+// A page with `source` adds it as a hidden field so the clinic's notice says where the sign-up came from.
 // The form reuses #consultation-form so src/assets/site.js submits it; its action is the RSVP endpoint.
 function renderOpenHouse(page) {
   const { form } = page;
@@ -943,7 +944,7 @@ function renderOpenHouse(page) {
           <div class="field field-full"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required></div>
           ${questions}
           <div class="field-honeypot" aria-hidden="true"><label for="website">Leave this field blank</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" maxlength="200" aria-hidden="true"></div>
-          <input name="consent_version" type="hidden" value="${escapeHtml(openHouseEvent.consentVersion)}"><input name="form_started_at" type="hidden">
+          <input name="consent_version" type="hidden" value="${escapeHtml(openHouseEvent.consentVersion)}"><input name="form_started_at" type="hidden">${page.source ? `<input name="source" type="hidden" value="${escapeHtml(page.source)}">` : ""}
           <label class="consent field-full" for="contact-consent"><input id="contact-consent" name="contact_consent" type="checkbox" value="true" required><span>${escapeHtml(form.contactConsent)} I have read the <a href="/privacy/">Privacy Policy</a> and <a href="/communications-consent/">Communications Consent</a>.</span></label>
           <label class="consent field-full consent-optional" for="updates-consent"><input id="updates-consent" name="updates_consent" type="checkbox" value="true"><span>${escapeHtml(form.updatesConsent)}</span></label>
           <button class="button" type="submit" data-loading-label="Saving…">${escapeHtml(form.submitLabel)}</button>

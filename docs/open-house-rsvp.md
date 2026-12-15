@@ -2,6 +2,12 @@
 
 Added December 5, 2026 at the owner's request. Page: `/open-house/` (short links `/openhouse` and `/open-house` redirect to it). Endpoint: `POST /api/open-house-rsvp`.
 
+## Facebook ad copy
+
+Added December 15, 2026 at Khalid's request (Atlas), approved by the owner: `/open-house/fb/` is the same form for Facebook ad traffic only. Its headline and highlights match the ad video and the December 15 carousel (InBody scans with Steph Maderas, Dr. Nicole Gray of Pursuit PT, snacks, free parking). It is `noindex`, outside navigation and the sitemap, so it does not compete with `/open-house/` in search.
+
+The form sends a hidden `source=facebook`. The endpoint accepts only the keys in `openHouseSources` and names the source in the clinic notice ("Signed up on: the Facebook ad page"). The RSVP table has no source column, so the owner sign-ups page and CSV do not show it; adding one needs a D1 migration, which the release procedure requires to be approved separately. Page views for this URL count under its own page key in first-party measurement, and UTM tags on the ad link are recorded there too.
+
 ## What it collects
 
 Name, cell phone and email (required), a required consent to be emailed, called or texted about that open house, and an optional consent to Apex news emails. Three optional tap-to-pick questions record what the person would like to change, how long it has been on their mind and what has held them back. There is no free-text field. The Privacy Policy and Communications Consent pages describe this form; keep them in step with any change here.

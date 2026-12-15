@@ -33,6 +33,22 @@ const finalSection = (heading) => ({
   cta: bookingCta
 });
 
+// SEO, December 14, 2026: each peptide page links its long-form guide article, since page copy cannot hold inline links.
+const guideLinks = (items) => ({
+  type: 'linkCards',
+  eyebrow: 'Peptide guide',
+  heading: 'Go deeper on the research.',
+  items
+});
+const guide = {
+  bpc157: { title: 'BPC-157: what the evidence shows', body: 'Where BPC-157 came from, how researchers think it works and what animal and early human studies found.', label: 'Read the BPC-157 guide', href: '/blog/bpc-157-what-the-evidence-shows/' },
+  tb500: { title: 'TB-500 vs. thymosin beta-4', body: 'How TB-500 relates to the protein it comes from and what has been studied so far.', label: 'Read the TB-500 guide', href: '/blog/tb-500-vs-thymosin-beta-4/' },
+  wolverine: { title: 'The Wolverine stack, explained', body: 'Why BPC-157 and TB-500 are discussed together and what research covers each one.', label: 'Read the Wolverine stack guide', href: '/blog/wolverine-stack-bpc-157-tb-500/' },
+  sermorelin: { title: 'Sermorelin: what the research says', body: 'Its history as a medicine, the adult studies and how it compares with other growth hormone peptides.', label: 'Read the sermorelin guide', href: '/blog/sermorelin-what-it-is-what-to-expect/' },
+  ipamorelin: { title: 'Ipamorelin and CJC-1295, explained', body: 'A pairing often discussed alongside sermorelin, and what the human studies show.', label: 'Read the ipamorelin guide', href: '/blog/ipamorelin-cjc-1295-explained/' },
+  gonadorelin: { title: 'Gonadorelin vs. hCG', body: 'How the two compare in men’s hormone care, with the research on each.', label: 'Read the gonadorelin guide', href: '/blog/gonadorelin-vs-hcg-on-trt/' }
+};
+
 const morePeptides = (exclude) => ({
   type: 'linkCards',
   eyebrow: 'Peptide therapy at Apex',
@@ -51,10 +67,10 @@ export const peptideHubPage = {
   slug: '/peptide-therapy/',
   modified: '2026-12-14',
   navLabel: 'Peptide Therapy',
-  title: 'Peptide Therapy in Merrillville, IN | Apex Wellness',
+  title: 'Peptide Therapy Northwest Indiana | Merrillville | Apex Wellness',
   description: 'Peptide therapy in Merrillville for Northwest Indiana: BPC-157, TB-500, sermorelin, ipamorelin, GHK-Cu and more, prescribed after an in-person visit at Apex Wellness.',
   eyebrow: 'Peptide therapy · Merrillville, Indiana',
-  h1: 'Peptide therapy in Merrillville. Prescribed after a real visit.',
+  h1: 'Peptide therapy in Merrillville for Northwest Indiana. Prescribed after a real visit.',
   intro: 'Peptides are short chains of amino acids, the same building blocks as proteins. They have become popular for recovery, sleep, body composition, skin and hormone care, and the research on them is moving quickly. At Apex Wellness in Merrillville, peptide therapy for Northwest Indiana starts with an in-person visit, your history and labs, and a plan built around your goals. Patients come from Crown Point, Schererville, Hobart, Munster, Valparaiso and across Lake and Porter counties.',
   heroImage: 'consultation',
   cta: bookingCta,
@@ -242,6 +258,7 @@ export const bpc157Page = {
       ]
     },
     finalSection('Dealing with a nagging injury? Let’s talk it through.'),
+    guideLinks([guide.bpc157, guide.wolverine]),
     morePeptides('/peptide-therapy/bpc-157/')
   ]
 };
@@ -372,6 +389,7 @@ export const tb500Page = {
       ]
     },
     finalSection('Want to know if TB-500 fits? Book a visit.'),
+    guideLinks([guide.tb500, guide.wolverine]),
     morePeptides('/peptide-therapy/tb-500/')
   ]
 };
@@ -518,6 +536,7 @@ export const wolverineStackPage = {
       ]
     },
     finalSection('Hurt and tired of waiting? Start with a visit.'),
+    guideLinks([guide.wolverine, guide.bpc157, guide.tb500]),
     morePeptides('/peptide-therapy/wolverine-stack/')
   ]
 };
@@ -654,6 +673,7 @@ export const sermorelinPage = {
       ]
     },
     finalSection('Wondering if sermorelin fits? Ask at your first visit.'),
+    guideLinks([guide.sermorelin, guide.ipamorelin]),
     morePeptides('/peptide-therapy/sermorelin/')
   ]
 };
@@ -790,6 +810,7 @@ export const gonadorelinPage = {
       ]
     },
     finalSection('Questions about your hormones? Start with a visit.'),
+    guideLinks([guide.gonadorelin]),
     {
       type: 'linkCards',
       eyebrow: 'Related care',

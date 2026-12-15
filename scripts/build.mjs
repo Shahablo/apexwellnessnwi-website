@@ -144,6 +144,10 @@ function canonicalUrl(slug) {
   return `${site.canonicalUrl}${slug === "/" ? "/" : slug}`;
 }
 
+function firstSectionImage(page) {
+  return (page.sections || []).find((section) => section.image)?.image ?? null;
+}
+
 function imageForPage(pageKey, page) {
   if (page.heroImage === null) return null;
   return imageCatalog[page.heroImage] || heroImages[pageKey] || imageCatalog.shoreline;
@@ -276,7 +280,9 @@ function pageJsonLd(page) {
   }
 
   if (page.kind === "blogPost") {
-    const heroImage = imageForPage("blog-post", page);
+    // SEO, December 14, 2026: an article without a hero image gives search engines its first in-article figure
+    // (e.g. a peptide "at a glance" card). Social share images stay PNG, since some platforms skip WebP.
+    const heroImage = imageForPage("blog-post", page) || firstSectionImage(page);
     graph.push({
       "@type": "BlogPosting",
       "@id": `${url}#article`,

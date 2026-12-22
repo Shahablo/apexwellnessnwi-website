@@ -1,5 +1,9 @@
 # Editorial publication workflow
 
+## Owner takedown (December 22, 2026)
+
+The owner directed on December 22, 2026 that five peptide-guide articles be unpublished for LegitScript Healthcare Certification and after a Google Ads "Unapproved substances" disapproval whose destination named retatrutide: the combined BPC-157 and TB-500 ("stack") guide, ipamorelin and CJC-1295, NAD+, GHK-Cu and retatrutide. They are `status: "draft"` in `src/peptide-guide-articles.mjs`, their addresses redirect, and the combined-use peptide page was removed so BPC-157 and TB-500 appear only as separate single-ingredient prescriptions. The scheduled blog run must not republish these five, write about combinations or blends, or add an article about a medication Apex does not prescribe, an unapproved drug, or a peptide that is not eligible for compounding, unless the owner directs it. `tests/static-site.test.mjs` fails the build if any of these names returns to a public page. The same release added the HIPAA Notice of Privacy Practices at `/notice-of-privacy-practices/`, the legal name Apex Wellness PC in the footer, Privacy Policy and schema, and the footer line that care is in person in Indiana only.
+
 ## Current direction (December 6, 2026)
 
 The owner directed on December 6, 2026 that the blog resume at three articles a week and that posts be auto-approved. This standing approval covers every routine article, including articles with clinical content, so no per-version owner sign-off is needed before release. It does not relax the content rules: no doses, no named or invented reviewer, no prices beyond the published $49 first-visit offer and "Call for pricing", sources cited and rechecked, and every public-identity exclusion in `AGENTS.md`. A scheduled task publishes on Monday, Wednesday and Friday, one article per run, and replaces the daily 9 a.m. check described below, which was not running.

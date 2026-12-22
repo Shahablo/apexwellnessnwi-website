@@ -1,6 +1,10 @@
 // Shahab approved auto-published articles on December 6, 2026 (docs/editorial-publishing.md, "Current direction"),
 // and on December 14, 2026 directed in chat that this peptide guide series be published the same day.
 // Evidence-first education: no doses, no outcome promises, no named reviewer. Published without a clinician read.
+// December 22, 2026 (owner): five guides were unpublished (status "draft") for LegitScript certification and Google Ads
+// policy: the combined-use ("stack") guide, ipamorelin and CJC-1295, NAD+, GHK-Cu and retatrutide. Their addresses
+// redirect in scripts/build.mjs. Do not republish them, or add guides on medications Apex does not prescribe or that
+// are not approved or eligible for compounding, without the owner's direction.
 export const peptideGuideArticles = Object.freeze([
   {
     "slug": "/blog/bpc-157-what-the-evidence-shows/",
@@ -77,7 +81,6 @@ export const peptideGuideArticles = Object.freeze([
       {
         "heading": "BPC-157 in Northwest Indiana",
         "paragraphs": [
-          "BPC-157 is often discussed together with TB-500. We cover the pairing in our article on [the Wolverine stack](/blog/wolverine-stack-bpc-157-tb-500/).",
           "At Apex Wellness in Merrillville, [peptide therapy](/peptide-therapy/) starts with a visit with our nurse practitioner, not a checkout page. She goes over your history and goals, and she’ll say so plainly when the evidence for something is thin. Compounded peptides are not FDA-approved. If one is prescribed, a state-licensed compounding pharmacy prepares it with a prescription in your name. A first visit with labs is $49."
         ]
       }
@@ -248,7 +251,7 @@ export const peptideGuideArticles = Object.freeze([
   },
   {
     "slug": "/blog/wolverine-stack-bpc-157-tb-500/",
-    "status": "published",
+    "status": "draft",
     "editorialType": "clinical-owner-standing-approval",
     "title": "Wolverine Stack: BPC-157 + TB-500 Explained | Apex",
     "description": "What the Wolverine stack is, whether BPC-157 and TB-500 have been studied together, safety, 2026 rules and what tested athletes should know.",
@@ -424,7 +427,7 @@ export const peptideGuideArticles = Object.freeze([
       {
         "heading": "How we approach it at Apex",
         "paragraphs": [
-          "We start with labs and the basics, including sleep, thyroid, testosterone and blood sugar, so the plan fits what is actually going on. If you are comparing options, we also wrote about [ipamorelin and CJC-1295](/blog/ipamorelin-cjc-1295-explained/).",
+          "We start with labs and the basics, including sleep, thyroid, testosterone and blood sugar, so the plan fits what is actually going on.",
           "At Apex Wellness in Merrillville, [peptide therapy](/peptide-therapy/) starts with a visit with our nurse practitioner, not a checkout page. She goes over your history and goals, and she’ll say so plainly when the evidence for something is thin. Compounded peptides are not FDA-approved. If one is prescribed, a state-licensed compounding pharmacy prepares it with a prescription in your name. A first visit with labs is $49."
         ]
       }
@@ -466,7 +469,7 @@ export const peptideGuideArticles = Object.freeze([
   },
   {
     "slug": "/blog/ipamorelin-cjc-1295-explained/",
-    "status": "published",
+    "status": "draft",
     "editorialType": "clinical-owner-standing-approval",
     "title": "Ipamorelin and CJC-1295: What to Know | Apex Merrillville",
     "description": "What ipamorelin and CJC-1295 are, what human studies measured, why FDA advisers voted against them, side effects and sports rules.",
@@ -700,7 +703,7 @@ export const peptideGuideArticles = Object.freeze([
   },
   {
     "slug": "/blog/nad-plus-injections-iv-what-we-know/",
-    "status": "published",
+    "status": "draft",
     "editorialType": "clinical-owner-standing-approval",
     "title": "NAD+ Injections and IVs: What to Know | Apex Merrillville",
     "description": "Do NAD+ injections and IV drips work for energy or longevity? What human studies show, how they compare with NMN and NR pills, and side effects.",
@@ -817,7 +820,7 @@ export const peptideGuideArticles = Object.freeze([
   },
   {
     "slug": "/blog/ghk-cu-copper-peptide-skin-hair/",
-    "status": "published",
+    "status": "draft",
     "editorialType": "clinical-owner-standing-approval",
     "title": "GHK-Cu Copper Peptide: Skin, Hair and Research | Apex",
     "description": "Does GHK-Cu copper peptide work for wrinkles or hair? What small skin studies found, why creams and injections differ, and where FDA stands.",
@@ -1045,7 +1048,7 @@ export const peptideGuideArticles = Object.freeze([
   },
   {
     "slug": "/blog/retatrutide-what-we-know/",
-    "status": "published",
+    "status": "draft",
     "editorialType": "clinical-owner-standing-approval",
     "title": "Retatrutide: Results So Far and Why You Can’t Get It | Apex",
     "description": "Retatrutide is not FDA-approved and cannot be legally sold or compounded. Trial results through December 2026, side effects and what comes next.",

@@ -7,6 +7,7 @@ import { nearbyVisitPages } from './nearby-visit-pages.mjs';
 import { bookingAdPages } from './booking-pages.mjs';
 import { openHouseFacebookPage, openHousePage } from './open-house.mjs';
 import { bookingStatus, callForPricing, clinicHours, grandOpeningOffer, clinicPhone } from './clinic-facts.mjs';
+import { privacyPracticesNoticePage } from './privacy-practices-notice.mjs';
 
 // Sitewide call to action. Since November 16, 2026 it opens the booking page; the Launch List signup is no longer on the site.
 const bookingPageCta = Object.freeze({
@@ -27,6 +28,8 @@ const prelaunchNotice =
 
 export const site = Object.freeze({
   name: 'Apex Wellness',
+  // December 22, 2026 (owner): the legal entity is shown in the footer, policies and schema for LegitScript transparency.
+  legalName: 'Apex Wellness PC',
   canonicalUrl: 'https://apexwellnessnwi.com',
   googleBusinessUrl: 'https://www.google.com/maps/place/Apex+Wellness/data=!4m2!3m1!1s0x8811efe2ce1d593b:0x2689d71d9a9b7eeb?hl=en',
   region: 'Northwest Indiana',
@@ -72,6 +75,7 @@ export const site = Object.freeze({
   ],
   policyNavigation: [
     { label: 'Privacy Policy', href: '/privacy/' },
+    { label: 'Notice of Privacy Practices', href: '/notice-of-privacy-practices/' },
     { label: 'Terms of Use', href: '/terms/' },
     { label: 'Communications Consent', href: '/communications-consent/' },
     { label: 'Accessibility Statement', href: '/accessibility/' },
@@ -90,7 +94,9 @@ export const site = Object.freeze({
       'Weight, metabolic, hormone, and hair-loss care for adults in Northwest Indiana.',
     location:
       `${clinicAddress}.`,
-    copyright: '© 2026 Apex Wellness.'
+    // December 22, 2026 (owner): LegitScript asks that every state served be stated on the site.
+    serviceArea: 'Care is provided in person in Indiana only, at our Merrillville office. Telehealth is not offered.',
+    copyright: '© 2026 Apex Wellness PC. Apex Wellness is the name used by Apex Wellness PC.'
   }
 });
 
@@ -125,6 +131,7 @@ export const pages = Object.freeze({
   'hormone-care-merrillville': hormoneCareHubPage,
   'womens-hormone-replacement-therapy': womensHrtPage,
   ...peptidePages,
+  'notice-of-privacy-practices': privacyPracticesNoticePage,
   'plan-your-visit': visitPlannerPage,
   'open-house': openHousePage,
   'open-house-fb': openHouseFacebookPage,
@@ -969,13 +976,21 @@ export const pages = Object.freeze({
     title: 'Privacy Policy | Apex Wellness',
     description:
       'Read how the Apex Wellness website handles contact requests and optional Pexy website-question follow-ups.',
-    eyebrow: 'Updated December 5, 2026',
+    eyebrow: 'Updated December 22, 2026',
     h1: 'Privacy Policy',
     intro:
       'This policy explains the limited information collected through the Apex Wellness website, its contact forms, and Pexy’s optional follow-up form. It may be updated as clinical services and secure patient systems are introduced.',
     cta: bookingPageCta,
-    effectiveDate: 'December 5, 2026',
+    effectiveDate: 'December 22, 2026',
     sections: [
+      {
+        type: 'policySection',
+        heading: 'Who we are and what this policy covers',
+        paragraphs: [
+          `Apex Wellness is the name used by Apex Wellness PC, the professional corporation that operates the clinic at ${clinicAddress}. Care is provided in person in Indiana only.`,
+          'This policy covers the website. How Apex handles patient health information under HIPAA is described in the separate Notice of Privacy Practices, linked under Policies at the bottom of every page.'
+        ]
+      },
       {
         type: 'policySection',
         heading: 'Information we collect',

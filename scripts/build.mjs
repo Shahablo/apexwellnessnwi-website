@@ -178,6 +178,7 @@ function pageJsonLd(page) {
       "@type": "MedicalClinic",
       "@id": `${site.canonicalUrl}/#organization`,
       name: site.name,
+      legalName: site.legalName,
       url: `${site.canonicalUrl}/`,
       description: site.description,
       sameAs: [
@@ -1087,7 +1088,7 @@ function renderFooter(page) {
       ${page.landing ? `<nav aria-label="Site information"><h2>Information</h2><ul>${[{ label: "Home", href: "/" }, { label: "Plan Your Visit", href: "/plan-your-visit/" }, { label: "Pricing", href: "/pricing/" }, { label: "FAQ", href: "/faq/" }].map(footerLink).join("")}</ul></nav>` : `<nav aria-label="Site information"><h2>Information</h2><ul>${infoLinks}</ul></nav>`}
       <nav aria-label="Policies"><h2>Policies</h2><ul>${policyLinks}</ul></nav>
     </div>
-    <div class="footer-meta"><p>${escapeHtml(site.notices.prelaunch)}</p><p>${escapeHtml(site.notices.medical)}</p><p>${escapeHtml(site.notices.emergency)}</p><p>${escapeHtml(site.footer.copyright)}</p></div>
+    <div class="footer-meta"><p>${escapeHtml(site.notices.prelaunch)}</p><p>${escapeHtml(site.notices.medical)}</p><p>${escapeHtml(site.notices.emergency)}</p><p>${escapeHtml(site.footer.serviceArea)}</p><p>${escapeHtml(site.footer.copyright)}</p></div>
   </div></footer>`;
 }
 
@@ -1344,6 +1345,18 @@ function buildRedirects() {
 /open-house /open-house/ 301
 /openhouse /open-house/ 301
 /openhouse/ /open-house/ 301
+/peptide-therapy/wolverine-stack /peptide-therapy/ 301
+/peptide-therapy/wolverine-stack/ /peptide-therapy/ 301
+/blog/wolverine-stack-bpc-157-tb-500 /peptide-therapy/ 301
+/blog/wolverine-stack-bpc-157-tb-500/ /peptide-therapy/ 301
+/blog/ipamorelin-cjc-1295-explained /blog/ 301
+/blog/ipamorelin-cjc-1295-explained/ /blog/ 301
+/blog/nad-plus-injections-iv-what-we-know /blog/ 301
+/blog/nad-plus-injections-iv-what-we-know/ /blog/ 301
+/blog/ghk-cu-copper-peptide-skin-hair /blog/ 301
+/blog/ghk-cu-copper-peptide-skin-hair/ /blog/ 301
+/blog/retatrutide-what-we-know /blog/ 301
+/blog/retatrutide-what-we-know/ /blog/ 301
 /signups /api/owner/signups 302
 /signups/ /api/owner/signups 302
 `;

@@ -923,7 +923,7 @@ test('every Book online link is the one exact Tebra address, opened in a new tab
   }
 
   // Blog index and policy pages stay informational: no booking link.
-  for (const slug of ['/blog/', '/privacy/', '/terms/', '/communications-consent/', '/accessibility/', '/cancellation-refunds/']) {
+  for (const slug of ['/blog/', '/privacy/', '/notice-of-privacy-practices/', '/terms/', '/communications-consent/', '/accessibility/', '/cancellation-refunds/']) {
     assert.doesNotMatch(htmlBySlug.get(slug), /data-book-online/, `${slug} must not carry a Book online link`);
   }
 
@@ -1111,7 +1111,7 @@ test('October 9 website-reading guide uses its own date, current facts and delib
 });
 
 test('peptide therapy pages are built, linked and keep their copy rules', async () => {
-  const slugs = ['/peptide-therapy/', '/peptide-therapy/bpc-157/', '/peptide-therapy/tb-500/', '/peptide-therapy/wolverine-stack/', '/peptide-therapy/sermorelin/', '/peptide-therapy/gonadorelin/'];
+  const slugs = ['/peptide-therapy/', '/peptide-therapy/bpc-157/', '/peptide-therapy/tb-500/', '/peptide-therapy/sermorelin/', '/peptide-therapy/gonadorelin/'];
   const sitemap = await readFile(join(publicRoot, 'sitemap.xml'), 'utf8');
   assert.ok(site.navigation.some((item) => item.href === '/peptide-therapy/' && item.section === 'care'), 'peptide therapy is in the care menu');
   for (const slug of slugs) {
@@ -1125,6 +1125,61 @@ test('peptide therapy pages are built, linked and keep their copy rules', async 
   }
   const home = await readFile(join(publicRoot, 'index.html'), 'utf8');
   assert.ok(home.includes('href="/peptide-therapy/"'), 'home links to peptide therapy');
+});
+
+test('LegitScript readiness: single-ingredient peptides, retired guides, legal name, Indiana line and HIPAA notice', async () => {
+  // December 22, 2026 (owner). Combination ("stack") branding, guides on peptides Apex no longer offers and the
+  // retatrutide guide were taken down for LegitScript certification and Google Ads policy.
+  const retiredTerms = /wolverine|\bstack(?:s|ed|ing)?\b|retatrutide|ipamorelin|CJC-?1295|GHK-?Cu|NAD\+/i;
+  const sitemap = await readFile(join(publicRoot, 'sitemap.xml'), 'utf8');
+  const feed = await readFile(join(publicRoot, 'blog', 'feed.xml'), 'utf8');
+  assert.doesNotMatch(sitemap, retiredTerms, 'sitemap');
+  assert.doesNotMatch(feed, retiredTerms, 'feed');
+  for (const [slug, html] of htmlBySlug) {
+    assert.doesNotMatch(html, retiredTerms, slug + ' must not name a retired guide or combination');
+    assert.ok(html.includes('© 2026 Apex Wellness PC.'), slug + ' footer names the legal entity');
+    assert.ok(html.includes('Care is provided in person in Indiana only'), slug + ' footer states where care is available');
+    assert.ok(html.includes('href="/notice-of-privacy-practices/"'), slug + ' links the HIPAA notice');
+  }
+
+  const redirects = await readFile(join(publicRoot, '_redirects'), 'utf8');
+  const retired = {
+    '/peptide-therapy/wolverine-stack/': '/peptide-therapy/',
+    '/blog/wolverine-stack-bpc-157-tb-500/': '/peptide-therapy/',
+    '/blog/ipamorelin-cjc-1295-explained/': '/blog/',
+    '/blog/nad-plus-injections-iv-what-we-know/': '/blog/',
+    '/blog/ghk-cu-copper-peptide-skin-hair/': '/blog/',
+    '/blog/retatrutide-what-we-know/': '/blog/'
+  };
+  for (const [from, to] of Object.entries(retired)) {
+    assert.ok(!htmlBySlug.has(from), from + ' is not a page');
+    assert.ok(redirects.includes(`${from} ${to} 301`), from + ' redirects with the trailing slash');
+    assert.ok(redirects.includes(`${from.slice(0, -1)} ${to} 301`), from + ' redirects without the trailing slash');
+  }
+  for (const slug of Object.keys(retired).filter((item) => item.startsWith('/blog/'))) {
+    assert.equal(blogPosts.find((post) => post.slug === slug)?.status, 'draft', slug + ' stays a draft');
+  }
+
+  const hub = htmlBySlug.get('/peptide-therapy/');
+  assert.match(hub, /compounded as a single-ingredient product/);
+
+  const notice = htmlBySlug.get('/notice-of-privacy-practices/');
+  assert.ok(notice, 'the HIPAA notice is built');
+  assert.ok(sitemap.includes('<loc>https://apexwellnessnwi.com/notice-of-privacy-practices/</loc>'));
+  const noticeText = notice.match(/<main[\s\S]*?<\/main>/)?.[0].replace(/<[^>]+>/g, ' ') ?? '';
+  assert.match(noticeText, /This notice describes how medical information about you may be used and disclosed and how you can get access to this information\. Please review it carefully\./);
+  for (const required of [/Effective December 22, 2026/, /Apex Wellness PC/, /Privacy Officer/, /Treatment\./, /Payment\./, /Health care operations\./, /Get a copy of your record/, /Ask us to correct your record/, /Request confidential communications/, /Ask us to limit what we use or share/, /Get a list of those with whom we have shared information/, /Get a copy of this notice/, /Office for Civil Rights/, /We will not retaliate/, /breach/, /We do not sell your health information/, /We can change the terms of this notice/]) {
+    assert.match(noticeText, required, 'notice includes ' + required);
+  }
+  assert.ok(noticeText.includes(clinicPhone.display), 'notice gives the privacy contact phone');
+  assert.doesNotMatch(notice, /data-book-online/, 'the notice stays informational');
+  assert.doesNotMatch(noticeText, /—/);
+
+  const privacy = htmlBySlug.get('/privacy/');
+  assert.match(privacy, /Updated December 22, 2026/);
+  assert.match(privacy, /Notice of Privacy Practices/);
+  assert.match(privacy, /Apex Wellness PC/);
+  assert.match(htmlBySlug.get('/'), /"legalName":"Apex Wellness PC"/);
 });
 
 test('the public phone number lives only in src/clinic-facts.mjs (and the checked copy in Pexy)', async () => {

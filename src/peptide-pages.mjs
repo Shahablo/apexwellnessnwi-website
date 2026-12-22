@@ -6,6 +6,8 @@ import { callForPricing } from './clinic-facts.mjs';
 //   (Federal Register, FR Doc. 2026-22192, published October 30, 2026). It is not FDA approval, it requires a
 //   single active ingredient per compounded product, and it allows TB-500 only by injection.
 // - Sermorelin and gonadorelin are compounded under a patient-specific prescription.
+// December 22, 2026 (owner): single-ingredient prescriptions only. The combined-use ("stack") page and its nickname
+// were removed, and its address redirects to the overview. Do not reintroduce blend or stack wording.
 // Copy rules for these pages: no outcome promises, no "FDA approved", "legal" or "legalized" wording, and no peptide
 // names on the Google Ads landing pages (/founding-patients/ and the booking pages). See tests/static-site.test.mjs.
 
@@ -14,6 +16,9 @@ const ctaNote = 'Peptides are prescribed only after a visit, if they fit your go
 
 const compoundedNote =
   'Compounded peptides are not FDA-approved. If one is prescribed, a state-licensed compounding pharmacy prepares it for you, with a prescription in your name.';
+
+const singleIngredientNote =
+  'Each peptide is its own prescription, compounded as a single-ingredient product. Apex does not prescribe pre-mixed blends.';
 
 const athleteFaq = Object.freeze({
   question: 'I compete in a tested sport. Does that matter?',
@@ -41,7 +46,6 @@ const morePeptides = (exclude) => ({
     { title: 'Peptide therapy overview', body: 'What peptides are, how a visit works and what to know first.', label: 'Read the overview', href: '/peptide-therapy/' },
     { title: 'BPC-157', body: 'The peptide most often asked about for tendon, ligament and gut recovery.', label: 'Read about BPC-157', href: '/peptide-therapy/bpc-157/' },
     { title: 'TB-500', body: 'A fragment of thymosin beta-4, asked about for soft-tissue recovery.', label: 'Read about TB-500', href: '/peptide-therapy/tb-500/' },
-    { title: 'The Wolverine stack', body: 'BPC-157 and TB-500 used together. What that means in practice.', label: 'Read about the Wolverine stack', href: '/peptide-therapy/wolverine-stack/' },
     { title: 'Sermorelin', body: 'A peptide that prompts the body to release its own growth hormone.', label: 'Read about sermorelin', href: '/peptide-therapy/sermorelin/' },
     { title: 'Gonadorelin', body: 'A peptide used in men’s hormone care to support the body’s own signals.', label: 'Read about gonadorelin', href: '/peptide-therapy/gonadorelin/' }
   ].filter((item) => item.href !== exclude)
@@ -49,7 +53,7 @@ const morePeptides = (exclude) => ({
 
 export const peptideHubPage = {
   slug: '/peptide-therapy/',
-  modified: '2026-12-02',
+  modified: '2026-12-22',
   navLabel: 'Peptide Therapy',
   title: 'Peptide Therapy in Merrillville, IN | Apex Wellness',
   description: 'Peptide therapy in Merrillville, Indiana: BPC-157, TB-500, sermorelin and gonadorelin, prescribed after an in-person visit at Apex Wellness on Broadway.',
@@ -67,11 +71,10 @@ export const peptideHubPage = {
       items: [
         { title: 'BPC-157', body: 'Asked about for tendon, ligament, joint and gut recovery. Most research so far is in animals.' },
         { title: 'TB-500', body: 'A fragment of thymosin beta-4, asked about for soft-tissue recovery. Given by injection.' },
-        { title: 'Wolverine stack', body: 'The nickname for BPC-157 and TB-500 used together, each as its own prescription.' },
         { title: 'Sermorelin', body: 'Prompts the pituitary gland to release the body’s own growth hormone.' },
         { title: 'Gonadorelin', body: 'Used in men’s hormone care to support the body’s own hormone signals.' }
       ],
-      note: compoundedNote
+      note: `${singleIngredientNote} ${compoundedNote}`
     },
     {
       type: 'steps',
@@ -168,14 +171,14 @@ export const bpc157Page = {
 
 export const tb500Page = {
   slug: '/peptide-therapy/tb-500/',
-  modified: '2026-12-02',
+  modified: '2026-12-22',
   navLabel: 'TB-500',
   navParent: '/peptide-therapy/',
   title: 'TB-500 in Merrillville, IN | Peptide Therapy | Apex Wellness',
   description: 'TB-500 (thymosin beta-4 fragment) peptide therapy in Merrillville, Indiana. What it is, the evidence so far, how it is given and what to ask first.',
   eyebrow: 'Peptide therapy · TB-500',
   h1: 'TB-500 in Merrillville. What it is and what to expect.',
-  intro: 'TB-500 is a lab-made fragment of thymosin beta-4, a protein the body uses in tissue repair and cell movement. People ask about it for muscle, tendon and soft-tissue recovery, often together with BPC-157. Here is the honest picture.',
+  intro: 'TB-500 is a lab-made fragment of thymosin beta-4, a protein the body uses in tissue repair and cell movement. People ask about it for muscle, tendon and soft-tissue recovery. Here is the honest picture.',
   heroImage: 'clinic',
   cta: bookingCta,
   ctaNote,
@@ -186,8 +189,7 @@ export const tb500Page = {
       heading: 'What brings people to TB-500.',
       items: [
         { title: 'Soft-tissue recovery', body: 'Muscle and tendon injuries, especially ones that keep flaring.' },
-        { title: 'Training recovery', body: 'Active adults who want to keep moving while an injury settles.' },
-        { title: 'Pairing with BPC-157', body: 'The two are often discussed together. See the Wolverine stack page.' }
+        { title: 'Training recovery', body: 'Active adults who want to keep moving while an injury settles.' }
       ],
       note: 'Research on thymosin beta-4 and its fragments is mostly in animals and the lab. Results in people are not established.'
     },
@@ -215,58 +217,6 @@ export const tb500Page = {
     },
     finalSection('Want to know if TB-500 fits? Book a visit.'),
     morePeptides('/peptide-therapy/tb-500/')
-  ]
-};
-
-export const wolverineStackPage = {
-  slug: '/peptide-therapy/wolverine-stack/',
-  modified: '2026-12-02',
-  navLabel: 'Wolverine stack',
-  navParent: '/peptide-therapy/',
-  title: 'Wolverine Stack (BPC-157 + TB-500) in Merrillville, IN | Apex Wellness',
-  description: 'The Wolverine stack is BPC-157 and TB-500 used together. How Apex Wellness in Merrillville approaches it, what the evidence shows and what to ask first.',
-  eyebrow: 'Peptide therapy · Wolverine stack',
-  h1: 'The Wolverine stack. Less superhero, more plan.',
-  intro: 'The “Wolverine stack” is the internet’s name for using BPC-157 and TB-500 together for injury recovery. The name promises a lot. The reality is two separate peptides, each with early-stage evidence, used together under a clinician’s plan.',
-  heroImage: 'clinic',
-  cta: bookingCta,
-  ctaNote,
-  sections: [
-    {
-      type: 'options',
-      eyebrow: 'What it is',
-      heading: 'Two peptides, two prescriptions.',
-      items: [
-        { title: 'BPC-157', body: 'Studied in animals for tendon, ligament, muscle and gut healing.', },
-        { title: 'TB-500', body: 'A fragment of thymosin beta-4, studied for tissue repair.' },
-        { title: 'Kept separate', body: 'Each is compounded as its own product. Pre-mixed blends fall outside the HHS pharmacy conditions.' }
-      ],
-      note: 'There are no published human trials of the two peptides used together. People combine them because of how each works on its own. Both are compounded and not FDA-approved.'
-    },
-    {
-      type: 'steps',
-      eyebrow: 'How Apex approaches it',
-      heading: 'One injury, one plan, a clear end point.',
-      items: [
-        { title: 'Look at the injury', body: 'What happened, how long it has lasted and whether it needs imaging or an orthopedic opinion first.' },
-        { title: 'Decide on one or both', body: 'Sometimes one peptide is enough. Two is not automatically better.' },
-        { title: 'Set the course', body: 'A defined number of weeks, how to inject safely and what to watch for.' },
-        { title: 'Check in', body: 'Keep going, change course or stop, based on how you are actually doing.' }
-      ]
-    },
-    {
-      type: 'faq',
-      heading: 'Wolverine stack questions.',
-      items: [
-        { question: 'Why is it called the Wolverine stack?', answer: 'It is a nickname from fitness forums, after the comic-book character who heals fast. It is marketing, not a medical term.' },
-        { question: 'Can I buy it pre-mixed?', answer: 'Pre-mixed vials sold online are usually “research use only” products not made for people. Apex prescribes each peptide separately through a licensed compounding pharmacy.' },
-        { question: 'Is it safe to combine them?', answer: 'Combined use has not been studied in people. That is one more reason to start with a visit and a defined course rather than open-ended use.' },
-        athleteFaq,
-        costFaq
-      ]
-    },
-    finalSection('Hurt and tired of waiting? Start with a visit.'),
-    morePeptides('/peptide-therapy/wolverine-stack/')
   ]
 };
 
@@ -376,7 +326,6 @@ export const peptidePages = Object.freeze({
   'peptide-therapy': peptideHubPage,
   'peptide-bpc-157': bpc157Page,
   'peptide-tb-500': tb500Page,
-  'peptide-wolverine-stack': wolverineStackPage,
   'peptide-sermorelin': sermorelinPage,
   'peptide-gonadorelin': gonadorelinPage
 });

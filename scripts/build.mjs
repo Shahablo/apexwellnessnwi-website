@@ -840,7 +840,7 @@ function renderBlogPost(page) {
       ${(section.paragraphs || []).map((paragraph) => `<p>${renderBlogInline(paragraph, page.richText)}</p>`).join("\n")}
       ${section.bullets ? `<ul>${section.bullets.map((item) => `<li>${escapeHtml(item)}</li>`).join("\n")}</ul>` : ""}
       ${section.image ? `<figure class="article-photo"><img data-photo-kind="representative" src="${escapeHtml(assetUrl(`images/${section.image.file}`))}" width="${section.image.width}" height="${section.image.height}" alt="${escapeHtml(section.image.alt)}" loading="lazy" decoding="async"><figcaption>${escapeHtml(section.image.caption)}</figcaption></figure>` : ''}
-      ${(section.paragraphsAfterBullets || []).map((paragraph) => `<p>${renderBlogInline(paragraph, page.richText)}</p>`).join("\n")}
+      ${(section.paragraphsAfterBullets || []).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("\n")}
     </section>`;
   }).join("\n");
   const disclaimer = page.disclaimer || "This article is for general education and is not medical advice, diagnosis, or treatment. Talk with a qualified healthcare professional who knows your circumstances before changing your care. For a medical emergency, call 911 or go to the nearest emergency department.";

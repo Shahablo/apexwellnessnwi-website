@@ -42,8 +42,14 @@ export const hairLossCausesArticle = Object.freeze({
         'In women, hair thins across the top of the head and the part gets wider. The hairline usually stays put, and total baldness is rare.'
       ],
       paragraphsAfterBullets: [
-        'More than half of men over 50 have some degree of it. In women it is most likely after menopause, so if your part started widening around the same time as other midlife changes, our guide to [menopause symptoms beyond hot flashes](/blog/menopause-symptoms-more-than-hot-flashes/) may be useful too.',
         'Pattern hair loss tends to progress slowly. The Academy notes that treatment can help stop or slow it, and that starting earlier works better than waiting.'
+      ]
+    },
+    {
+      heading: 'When pattern hair loss tends to show up',
+      paragraphs: [
+        'It can start as early as the teens, and the odds go up with age. More than half of men over 50 have some degree of it.',
+        'In women it is most likely after menopause. If your part started widening around the same time as other midlife changes, our guide to [menopause symptoms beyond hot flashes](/blog/menopause-symptoms-more-than-hot-flashes/) may be useful too.'
       ]
     },
     {
@@ -59,8 +65,13 @@ export const hairLossCausesArticle = Object.freeze({
         'Stopping birth control pills'
       ],
       paragraphsAfterBullets: [
-        'The good news is that this kind of shedding is usually temporary. Once the stressor is behind you, hair typically returns to its usual fullness within six to nine months.',
-        'If you are losing weight on purpose, it helps to know this ahead of time. MedlinePlus notes that crash diets, especially ones low in protein, can set off shedding. Our article on [what medical weight management means](/blog/medical-weight-management-what-it-means/) explains why a supervised plan looks at nutrition and not only the scale.'
+        'The good news is that this kind of shedding is usually temporary. Once the stressor is behind you, hair typically returns to its usual fullness within six to nine months.'
+      ]
+    },
+    {
+      heading: 'If you are losing weight on purpose',
+      paragraphs: [
+        'It helps to know about that delay ahead of time. MedlinePlus notes that crash diets, especially ones low in protein, can set off shedding. Our article on [what medical weight management means](/blog/medical-weight-management-what-it-means/) explains why a supervised plan looks at nutrition and not only the scale.'
       ]
     },
     {

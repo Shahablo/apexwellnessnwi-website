@@ -21,8 +21,10 @@ import { menopauseGsmBoneArticle } from './menopause-gsm-bone-article.mjs';
 import { menopauseVisitArticle } from './menopause-visit-article.mjs';
 import { peptideGuideArticles } from './peptide-guide-articles.mjs';
 import { peptideTherapyExplainedArticle } from './peptide-therapy-explained-article.mjs';
+import { hairLossCausesArticle } from './hair-loss-causes-article.mjs';
 
 export const blogPosts = Object.freeze([
+  hairLossCausesArticle,
   peptideTherapyExplainedArticle,
   menopauseVisitArticle,
   ...peptideGuideArticles,

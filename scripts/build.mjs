@@ -466,6 +466,7 @@ function renderCareDetails(page) {
       <div><dt>${escapeHtml(clinicHours.heading)}</dt><dd>${clinicHours.rows.map((row) => `${escapeHtml(row.label)}: ${escapeHtml(row.hours)}`).join("<br>")}</dd></div>
       <div><dt>Cost</dt><dd><a href="/pricing/">Cash-pay · Pricing details</a></dd></div>
     </dl>
+    <p class="visit-details-note visit-details-clinician">Your visit is with Shanon Mekola, NP. <a href="/about/#shanon-mekola">Meet the team <span aria-hidden="true">→</span></a></p>
     <p class="visit-details-note">Now open. ${escapeHtml(bookingStatus)} ${bookOnlineLinkMarkup()}<a href="${escapeHtml(faqHref)}">Jump to common questions <span aria-hidden="true">↓</span></a></p>
   </div></aside>`;
 }

@@ -1483,3 +1483,28 @@ test('link and button arrows are drawn, never the U+2197 character that iPhones 
   assert.match(css, /\.arrow,\.signature-bottom \.button::after\{[^}]*background:currentColor;-webkit-mask:url\("data:image\/svg\+xml/);
   assert.match(css, /forced-colors:active\)\{\.arrow,\.signature-bottom \.button::after\{forced-color-adjust:none;background:CanvasText\}/);
 });
+
+test('weight and men\'s hormone pages name what people search for without brand, approval or outcome claims', async () => {
+  // December 24, 2026 (owner, LegitScript application in progress): the weight page names the
+  // GLP-1 class and its generic medicines for search relevance, but must not use brand names,
+  // imply approval or sourcing, promise results, or drop the risk language beside the benefits.
+  const visibleMain = async (slug) => {
+    const html = await readFile(join(publicRoot, ...slug.split('/').filter(Boolean), 'index.html'), 'utf8');
+    return (html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  };
+  const weight = await visibleMain('/weight-management/');
+  for (const term of ['GLP-1', 'Semaglutide', 'Tirzepatide', 'medical weight loss', 'boxed warning', 'medullary thyroid carcinoma', 'not recommended during pregnancy', 'No medication is promised before an evaluation', 'Schererville', 'Crown Point']) {
+    assert.ok(weight.includes(term), `weight page includes ${term}`);
+  }
+  assert.doesNotMatch(weight, /Wegovy|Zepbound|Ozempic|Mounjaro|Rybelsus|Saxenda|retatrutide|FDA[- ]approved|compounded|generic|same (active )?ingredient|\bsafe\b|guarantee|pounds|\blbs\b|before and after|\bdoctor\b|physician|Wajeeh|Atif|!/i);
+  const mens = await visibleMain('/mens-hormone-health/');
+  for (const term of ['low T', 'testosterone replacement therapy (TRT)', 'Schererville', 'no hormone treatment']) {
+    assert.ok(mens.includes(term), `men's hormone page includes ${term}`);
+  }
+  assert.doesNotMatch(mens, /still being finalized|before care opens|A November introduction|guarantee|\bdoctor\b|physician|Wajeeh|Atif|!/i);
+  for (const slug of ['/weight-management/', '/mens-hormone-health/', '/womens-midlife-care/', '/hair-loss-care/', '/peptide-therapy/']) {
+    assert.match(await visibleMain(slug), /Your visit is with Shanon Mekola, NP\./, `${slug} names the clinician`);
+  }
+  const crownPoint = await readFile(join(publicRoot, 'visit-from-crown-point', 'index.html'), 'utf8');
+  assert.doesNotMatch(crownPoint.match(/<meta name="description" content="[^"]*"/)[0], /coming[- ]soon/i);
+});

@@ -328,16 +328,16 @@ export const pages = Object.freeze({
 
   'weight-management': {
     slug: '/weight-management/',
-    modified: '2026-11-16',
+    modified: '2026-12-24',
     offerBand: true,
     navLabel: 'Weight & Metabolic',
     title: 'Medical Weight Loss in Merrillville, IN | Apex Wellness',
     description:
-      'Explore medical weight loss and metabolic care at Apex Wellness in Merrillville, with in-person visits. Online booking is open.',
+      'Medical weight loss in Merrillville at Apex Wellness. In-person evaluation and labs, then a plan that may include GLP-1 medication when clinically appropriate.',
     eyebrow: 'Merrillville, Indiana · Weight & metabolic care',
     h1: 'Medical Weight Management in Merrillville, IN',
     intro:
-      'Care starts with an evaluation of your history, goals and relevant measurements, then a plan built around you: nutrition, strength, and medication when clinically appropriate.',
+      'Medical weight loss at Apex starts with an in-person evaluation of your history, goals, labs and relevant measurements. Then comes a plan built around you: nutrition, strength, and prescription medication such as a GLP-1 medicine when it is clinically appropriate.',
     cta: bookingPageCta,
     sections: [
       {
@@ -351,7 +351,7 @@ export const pages = Object.freeze({
         eyebrow: 'Evaluation',
         heading: 'A fuller picture before a plan.',
         body:
-          'The intended evaluation covers relevant medical history and risks, goals, prior approaches, current medications, and factors that may affect weight or metabolic health. Findings and reasonable options, including no medication, are summarized before a treatment decision.'
+          'The evaluation covers relevant medical history and risks, goals, prior approaches, current medications, and factors that may affect weight or metabolic health. Findings and reasonable options, including no medication, are summarized before a treatment decision.'
       },
       {
         type: 'options',
@@ -377,6 +377,35 @@ export const pages = Object.freeze({
         ]
       },
       {
+        // Added December 24, 2026 (owner): Search Console showed this page near position 47 for
+        // weight-loss searches and it never named the medicine class people search for.
+        // LegitScript-aware wording: generic names only, no brand names, no approval or sourcing
+        // claims, no outcome promises, risks stated beside the benefits. Label facts follow the
+        // FDA prescribing information already cited in the GLP-1 blog draft.
+        type: 'options',
+        eyebrow: 'Prescription medication',
+        heading: 'GLP-1 medication, explained plainly.',
+        items: [
+          {
+            title: 'What GLP-1 medicines are',
+            body: 'GLP-1 receptor agonists act on a hormone pathway involved in appetite, fullness and blood sugar. Semaglutide is one example. Tirzepatide acts on both GIP and GLP-1 receptors and is usually grouped with them.'
+          },
+          {
+            title: 'Who may be a candidate',
+            body: 'Candidacy depends on your weight history, health conditions, current medications, lab results and goals. Our nurse practitioner reviews these with you in person before any prescription is considered.'
+          },
+          {
+            title: 'Starting and adjusting',
+            body: 'These medicines start at a low dose and increase gradually. Follow-up visits check how you are tolerating the medicine, how nutrition and strength are holding up, and whether the plan still fits.'
+          },
+          {
+            title: 'Side effects and risks',
+            body: 'Nausea, constipation and other stomach or bowel symptoms are common, especially after a dose change. Semaglutide and tirzepatide weight-management products carry a boxed warning about thyroid C-cell tumors seen in rodents. They are not for anyone with a personal or family history of medullary thyroid carcinoma or MEN 2, and weight-loss medication is not recommended during pregnancy.'
+          }
+        ],
+        note: 'No medication is promised before an evaluation, and medication is never the whole plan. Which medicine is prescribed, if any, and how the prescription is filled are explained at your visit before you decide.'
+      },
+      {
         type: 'faq',
         heading: 'Weight and metabolic care questions',
         items: [
@@ -394,6 +423,21 @@ export const pages = Object.freeze({
             question: 'What if medication is not right for me?',
             answer:
               'Medication is only one possible tool. A plan may focus on other interventions or recommend care from a different clinician.'
+          },
+          {
+            question: 'Do you prescribe semaglutide or tirzepatide?',
+            answer:
+              'They are among the prescription options our nurse practitioner may discuss when a GLP-1 medicine is clinically appropriate. The decision follows an in-person evaluation and labs. No specific medication is promised in advance.'
+          },
+          {
+            question: 'Can I do medical weight loss by telehealth?',
+            answer:
+              `No. Visits are in person at ${clinicAddress}. Telehealth is not offered.`
+          },
+          {
+            question: 'Do you see patients from Crown Point, Schererville and Munster?',
+            answer:
+              'Yes. Apex has one office, in Merrillville, and it serves adults from Crown Point, Schererville, Munster, Hobart, Highland and nearby Northwest Indiana towns. The Merrillville location page lists typical drive times.'
           }
         ]
       }
@@ -402,7 +446,7 @@ export const pages = Object.freeze({
 
   'mens-hormone-health': {
     slug: '/mens-hormone-health/',
-    modified: '2026-11-16',
+    modified: '2026-12-24',
     offerBand: true,
     navLabel: "Men's Hormone Health",
     title: 'Low Testosterone Evaluation & TRT in Merrillville | Apex Wellness',
@@ -417,7 +461,7 @@ export const pages = Object.freeze({
       {
         type: 'linkCards',
         eyebrow: 'From the Apex blog',
-        heading: 'A November introduction to men’s health.',
+        heading: 'An introduction to men’s health at Apex.',
         items: [{
           title: 'The mustache is optional',
           body: 'Read how Apex introduces its men’s health conversations in Merrillville.',
@@ -479,12 +523,24 @@ export const pages = Object.freeze({
           {
             question: 'Will home administration be available?',
             answer:
-              'Visits are in person. Medication fulfillment, administration pathways, training and supply details are still being finalized and will be published before care opens.'
+              'Visits are in person. How treatment is given, what training and supplies are involved, and where a prescription is filled are explained at your visit before you decide.'
           },
           {
             question: 'Does Apex use one “optimal” testosterone number?',
             answer:
               'No single number tells the whole story. Symptoms, appropriately timed and repeated results when needed, risks, goals, and alternative explanations should be considered together.'
+          },
+          {
+            // Added December 24, 2026 (owner): Search Console showed testosterone searches from
+            // Schererville, Munster and St. John landing here near position 70.
+            question: 'I think I have low T. Where do I start?',
+            answer:
+              'With an in-person visit and labs drawn here in the office. Low testosterone, often called low T, is evaluated from your symptoms together with blood tests, repeated when needed. Our nurse practitioner goes over the results and the options with you, including the option of no hormone treatment.'
+          },
+          {
+            question: 'Do you see patients from Schererville, Crown Point, Munster and St. John?',
+            answer:
+              'Yes. Apex has one office, in Merrillville, and it serves men from Schererville, Crown Point, Munster, St. John, Hobart and nearby Northwest Indiana towns. The Merrillville location page lists typical drive times.'
           }
         ]
       }

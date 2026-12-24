@@ -136,9 +136,8 @@ export const pages = Object.freeze({
   'open-house': openHousePage,
   'open-house-fb': openHouseFacebookPage,
   merrillville: merrillvillePage,
-  'visit-from-munster': nearbyVisitPages.munster,
-  'visit-from-crown-point': nearbyVisitPages.crownPoint,
-  'visit-from-schererville': nearbyVisitPages.schererville,
+  // Every town page, keyed by its slug (visit-from-munster, visit-from-hobart and so on).
+  ...Object.fromEntries(Object.values(nearbyVisitPages).map((page) => [page.slug.slice(1, -1), page])),
   home: {
     slug: '/',
     navLabel: 'Home',
@@ -921,7 +920,7 @@ export const pages = Object.freeze({
           {
             question: 'Where is Apex located?',
             answer:
-              `${clinicAddress}. We opened November 20, 2026. ${clinicPhone.callOrText} ${clinicPhone.display}, or email hello@apexwellnessnwi.com. ${clinicHours.sentence} Ask us about parking when you book.`
+              `${clinicAddress}. We opened November 20, 2026. ${clinicPhone.callOrText} ${clinicPhone.display}, or email hello@apexwellnessnwi.com. ${clinicHours.sentence} There is a free parking lot on site.`
           },
           {
             question: 'When can I book an appointment?',

@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 
 import { pages, site } from "../src/content.mjs";
 import { nearbyDriveTimes, visitDetails } from "../src/visit-details.mjs";
+import { nearbyTownCards } from "../src/nearby-visit-pages.mjs";
 import { bookingStatus, callForPricing, clinicHours, grandOpeningOffer, openingDay, clinicPhone } from "../src/clinic-facts.mjs";
 import { bookOnlineUrl, bookingFrameOrigin, bookingFrameUrl, schedulingUrl } from "../src/visit-planner.mjs";
 import { blogPosts } from "../src/blog-posts.mjs";
@@ -200,7 +201,9 @@ function pageJsonLd(page) {
       areaServed: [
         { "@type": "AdministrativeArea", name: site.region },
         { "@type": "City", name: `${site.address.addressLocality}, ${site.address.addressRegion}` },
-        ...nearbyDriveTimes.rows.map((row) => ({ "@type": "City", name: `${row.town}, ${site.address.addressRegion}` })),
+        // December 24, 2026: plus every town that has its own visit page.
+        ...[...new Set([...nearbyDriveTimes.rows.map((row) => row.town), ...nearbyTownCards.map((card) => card.title.replace(/^From /, ''))])]
+          .map((town) => ({ "@type": "City", name: `${town}, ${site.address.addressRegion}` })),
       ],
       availableService: ['weight-management', 'mens-hormone-health', 'womens-midlife-care', 'womens-hormone-replacement-therapy', 'hair-loss-care', 'peptide-therapy']
         .filter((key) => pages[key])

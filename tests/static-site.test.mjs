@@ -1501,7 +1501,7 @@ test('weight and men\'s hormone pages name what people search for without brand,
   }
   assert.doesNotMatch(mens, /still being finalized|before care opens|A November introduction|guarantee|\bdoctor\b|physician|Wajeeh|Atif|!/i);
   for (const slug of ['/weight-management/', '/mens-hormone-health/', '/womens-midlife-care/', '/hair-loss-care/', '/peptide-therapy/']) {
-    assert.match(await visibleMain(slug), /Your visit is with Shanon Mekola, our family nurse practitioner\./, `${slug} names the clinician`);
+    assert.match(await visibleMain(slug), /Your visit is with Shanon Mekola, NP\./, `${slug} names the clinician`);
   }
   const crownPoint = await readFile(join(publicRoot, 'visit-from-crown-point', 'index.html'), 'utf8');
   assert.doesNotMatch(crownPoint.match(/<meta name="description" content="[^"]*"/)[0], /coming[- ]soon/i);

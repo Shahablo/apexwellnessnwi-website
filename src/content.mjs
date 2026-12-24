@@ -865,7 +865,7 @@ export const pages = Object.freeze({
           {
             question: 'Where is Apex located?',
             answer:
-              `${clinicAddress}. We opened November 20, 2026. ${clinicPhone.callOrText} ${clinicPhone.display}, or email hello@apexwellnessnwi.com. ${clinicHours.sentence} Ask us about parking when you book.`
+              `${clinicAddress}. We opened November 20, 2026. ${clinicPhone.callOrText} ${clinicPhone.display}, or email hello@apexwellnessnwi.com. ${clinicHours.sentence} There is a free parking lot on site.`
           },
           {
             question: 'When can I book an appointment?',

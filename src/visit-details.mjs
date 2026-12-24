@@ -21,18 +21,28 @@ export const visitDetails = Object.freeze({
 });
 
 export const merrillvillePage = Object.freeze({
-  slug: '/merrillville/', navLabel: 'Location', modified: '2026-11-16',
+  slug: '/merrillville/', navLabel: 'Location', modified: '2026-12-24',
   title: 'Merrillville Location & In-Person Care | Apex Wellness',
-  description: 'Apex Wellness is open at 8550 Broadway, Suite B, Merrillville, IN 46410. Find directions, clinic hours, in-person visit details and online booking.',
+  description: 'Apex Wellness is at 8550 Broadway, Suite B, Merrillville, IN 46410, half a mile south of US 30. Directions from nearby towns, free parking, hours and booking.',
   eyebrow: 'Our Merrillville location',
   h1: 'A local place to take your next step.',
-  intro: 'We are getting Apex Wellness ready at 8550 Broadway, Suite B, in Merrillville. Weight and metabolic care, men’s hormone health, women’s midlife care and hair-loss care are offered, with visits in person at launch.',
+  intro: 'Apex Wellness is open at 8550 Broadway, Suite B, in Merrillville, about half a mile south of US 30. Weight and metabolic care, men’s hormone health, women’s midlife care and hair-loss care are offered, with every visit in person.',
   heroImage: 'behindWindow',
   cta: { label: 'Book online', href: '/founding-patients/' },
   secondaryCta: { label: 'Open directions', href: visitDetails.directionsUrl },
   ctaNote: `${bookingStatus} Photo: setting up our Merrillville space, October 2026.`,
   sections: [
-    { type: 'locationDetails', heading: 'Find Apex on Broadway.', eyebrow: '8550 Broadway · Suite B', body: 'Use the full address, including Suite B, when planning your trip. Parking and arrival instructions will be shared before appointments begin.' },
+    { type: 'locationDetails', heading: 'Find Apex on Broadway.', eyebrow: '8550 Broadway · Suite B', body: 'Use the full address, including Suite B, when planning your trip. The clinic is on Broadway about half a mile south of the US 30 intersection, and there is a free parking lot on site.' },
+    // Added December 24, 2026 (owner): real route detail for the towns people search from, on the one
+    // location page. Distances and usual routes read from Google Maps directions on December 24, 2026
+    // (town center to the clinic); minutes are the December 11 midday readings in nearbyDriveTimes.
+    // Free on-site parking is owner-confirmed (December 2026). No new town pages.
+    { type: 'options', heading: 'Getting here from nearby towns.', eyebrow: 'Directions', items: [
+      { title: 'From Crown Point', body: 'About 5 miles and about 11 minutes. Most routes head north on Main Street or Broadway (State Road 53) and reach the clinic before US 30.' },
+      { title: 'From Schererville', body: 'About 7 miles and about 15 minutes. Take US 30 east to Broadway, turn south, and the clinic is about half a mile down.' },
+      { title: 'From Hobart', body: 'About 9 miles and about 18 minutes. The usual routes run west on 61st Avenue or on 81st Avenue (US 30), then south on Broadway.' },
+      { title: 'From St. John', body: 'About 8 miles and about 19 minutes. The usual route runs east on 93rd Avenue to Broadway, then north to the clinic.' }
+    ], note: 'Distances and usual routes are from Google Maps, checked December 2026, measured from each town center. Traffic and roadwork change, so check the live route before you leave.' },
     { type: 'detail', heading: 'One Merrillville location. Part of Northwest Indiana.', eyebrow: 'Our community', body: 'Our clinic is in Merrillville, with care intended for adults from Crown Point, Schererville, Munster, Dyer, St. John, Highland, Hobart and surrounding Northwest Indiana communities. These are nearby communities we hope to serve, not additional Apex locations.' },
     { type: 'linkCards', heading: 'Coming from a nearby town?', eyebrow: 'Plan the trip', items: [
       { title: 'From Munster', body: 'Start with the Calumet Avenue and US 30 connection, then check the live route to Suite B.', href: '/visit-from-munster/', label: 'Plan from Munster' },
@@ -47,6 +57,7 @@ export const merrillvillePage = Object.freeze({
     ] },
     { type: 'faq', heading: 'Before planning a visit', items: [
       { question: 'Is the clinic open for appointments or walk-ins?', answer: `Apex is open. ${bookingStatus} Walk-in visits have not been announced, so please book ahead or call ${clinicPhone.display}.`, bookOnline: true },
+      { question: 'Is there parking at the clinic?', answer: 'Yes. There is a free parking lot on site.' },
       { question: 'Do I have to live in Merrillville to visit?', answer: 'No. Neighbors in Munster and elsewhere in Northwest Indiana are welcome too. Apex has one location at 8550 Broadway, Suite B, Merrillville; visits are in person there.' },
       visitDetails.quickAnswers[1],
       { question: 'Can I ask about the location or access?', answer: `Call ${clinicPhone.display} or email hello@apexwellnessnwi.com with a general location or accessibility question. Please keep medical details out of ordinary email.` },

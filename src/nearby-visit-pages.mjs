@@ -35,9 +35,9 @@ export const nearbyVisitPages = Object.freeze({
     ]
   }),
   crownPoint: Object.freeze({
-    slug: '/visit-from-crown-point/', navLabel: 'From Crown Point', modified: '2026-11-16',
+    slug: '/visit-from-crown-point/', navLabel: 'From Crown Point', modified: '2026-12-24',
     title: 'From Crown Point to Apex Wellness | Merrillville Visit Details',
-    description: 'Crown Point visitors can find Apex Wellness at its one coming-soon Merrillville clinic on Broadway. Check a live route, current transit and opening updates.',
+    description: 'From Crown Point, Apex Wellness is about 5 miles north at 8550 Broadway, Suite B, Merrillville. Typical drive, route, free parking and transit notes.',
     eyebrow: 'For Crown Point neighbors',
     h1: 'Crown Point to Apex: find the right Broadway address.',
     intro: 'Broadway runs through Crown Point and toward Merrillville. Apex has one clinic farther north at 8550 Broadway, Suite B, Merrillville. Save the full address before your visit. Online booking is open.',
@@ -46,20 +46,21 @@ export const nearbyVisitPages = Object.freeze({
     secondaryCta: { label: 'Directions from Crown Point', href: directionsFrom('Crown Point, IN') },
     ctaNote: 'Now open. Directions are for planning, not a booked visit. Photo: Shahab setting up the Apex storefront in Merrillville, October 2026.',
     sections: [
-      { type: 'detail', eyebrow: 'The Broadway connection', heading: 'One road name, one Apex address.', body: 'Crown Point’s street map labels Broadway/State Road 53. Apex’s clinic is on Broadway in Merrillville, so the town name and Suite B matter when you enter directions. Check the live route for your starting point and any roadwork instead of relying on a fixed travel-time estimate.' },
+      { type: 'detail', eyebrow: 'The Broadway connection', heading: 'One road name, one Apex address.', body: 'Crown Point’s street map labels Broadway/State Road 53. Apex’s clinic is on Broadway in Merrillville, so the town name and Suite B matter when you enter directions. From the courthouse square the clinic is about 5 miles north, a drive of about 11 minutes at midday, usually along Main Street or Broadway. It sits about half a mile before US 30, and there is a free parking lot on site. Check the live route for your own starting point and any roadwork.' },
       { type: 'linkCards', eyebrow: 'Drive or transit', heading: 'Choose the trip you can verify.', items: [
         { title: 'Driving from Crown Point', body: 'Open current directions to the exact Merrillville address, then replace the suggested origin with your own starting point.', href: directionsFrom('Crown Point, IN'), label: 'Open live directions' },
         { title: 'Checking the Broadway bus', body: 'GPTC lists Broadway Metro Express service through Crown Point and Merrillville. Confirm the current schedule, nearest stop and final walking route; Apex has not verified a stop at Suite B.', href: 'https://gptcbus.com/routes/', label: 'Check GPTC service' },
-        { title: 'The actual clinic', body: 'See the one Merrillville location, clinic hours and what arrival details remain to be confirmed.', href: '/merrillville/', label: 'See our location' }
+        { title: 'The actual clinic', body: 'See the one Merrillville location, clinic hours, parking and directions from other nearby towns.', href: '/merrillville/', label: 'See our location' }
       ] },
       { type: 'faq', heading: 'Questions from Crown Point', items: [
         { question: 'Is Apex located in Crown Point?', answer: 'No. Apex has one clinic at 8550 Broadway, Suite B, Merrillville, IN 46410. This page is for people coming from Crown Point.' },
-        { question: 'Will the Broadway bus drop me at the clinic?', answer: 'We have not verified a stop or accessible final walk at Suite B. Check GPTC’s current route information before planning a transit trip. Apex will share confirmed arrival details before appointments begin.' }
+        { question: 'Will the Broadway bus drop me at the clinic?', answer: 'We have not verified a stop or accessible final walk at Suite B. Check GPTC’s current route information before planning a transit trip, or call us and we will help you plan your arrival.' },
+        { question: 'How far is Apex from Crown Point?', answer: 'About 5 miles from the courthouse square, a drive of about 11 minutes at midday. There is a free parking lot at the clinic.' }
       ] }
     ]
   }),
   schererville: Object.freeze({
-    slug: '/visit-from-schererville/', navLabel: 'From Schererville', modified: '2026-11-16',
+    slug: '/visit-from-schererville/', navLabel: 'From Schererville', modified: '2026-12-24',
     title: 'From Schererville to Apex Wellness | Merrillville Location',
     description: 'Starting in Schererville? Compare live routes from the US 41/US 30 crossroads or downtown to Apex Wellness at its one Merrillville clinic.',
     eyebrow: 'For Schererville neighbors',
@@ -70,7 +71,7 @@ export const nearbyVisitPages = Object.freeze({
     secondaryCta: { label: 'Directions from Schererville', href: directionsFrom('Schererville, IN') },
     ctaNote: 'Now open. Photo: posters in the Apex Merrillville windows, October 2026.',
     sections: [
-      { type: 'detail', eyebrow: 'Two starting points', heading: 'Pick the route that fits your part of town.', body: 'Schererville’s US 41/US 30 crossroads connects with US 30 toward Merrillville. Downtown near Town Hall is a different starting point, so a single townwide travel estimate would be misleading. Open the example that is closest to you, then enter your own address and check current conditions.' },
+      { type: 'detail', eyebrow: 'Two starting points', heading: 'Pick the route that fits your part of town.', body: 'Schererville’s US 41/US 30 crossroads connects with US 30 toward Merrillville. From the center of town the clinic is about 7 miles away, a drive of about 15 minutes at midday: east on US 30 to Broadway, then about half a mile south. There is a free parking lot on site. Downtown near Town Hall is a different starting point, so open the example closest to you, enter your own address and check current conditions.' },
       { type: 'linkCards', eyebrow: 'Compare live directions', heading: 'Start with a place you recognize.', items: [
         { title: 'US 41 and US 30 crossroads', body: 'Use this familiar Schererville junction as a map origin and adjust it to your actual location.', href: directionsFrom('US 41 and US 30, Schererville, IN'), label: 'Open crossroads route' },
         { title: 'Downtown near Town Hall', body: 'Start near 10 E Joliet Street in Schererville, then adjust the map origin before you travel.', href: directionsFrom('10 E Joliet St, Schererville, IN'), label: 'Open downtown route' },
@@ -78,7 +79,7 @@ export const nearbyVisitPages = Object.freeze({
       ] },
       { type: 'faq', heading: 'Questions from Schererville', items: [
         { question: 'Is there an Apex office at the US 41/US 30 crossroads?', answer: 'No. The crossroads is only a suggested starting point for directions. Apex’s one office is at 8550 Broadway, Suite B, Merrillville, IN 46410.' },
-        { question: 'How long will it take to get there?', answer: 'That depends on your starting point and current conditions. Use the live directions above; Apex is not publishing a single drive time for all of Schererville.' }
+        { question: 'How long will it take to get there?', answer: 'About 15 minutes at midday from the center of Schererville, which is about 7 miles. Your own time depends on where you start and on traffic, so use the live directions above.' }
       ] }
     ]
   })

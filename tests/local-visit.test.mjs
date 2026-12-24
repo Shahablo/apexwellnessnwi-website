@@ -62,7 +62,9 @@ test('nearby-town visitor pages have distinct route help and one truthful clinic
     assert.match(html, /href="\/merrillville\/"/);
     assert.match(html, unique);
     assert.match(html, /Online booking is open\./);
-    assert.doesNotMatch(html, /aggregateRating|Book now|free parking|minutes from|Scheduling is not open|not being scheduled/i);
+    // December 24, 2026 (owner): the free on-site parking lot is owner-confirmed and on the Google
+    // profile, so town pages may now say so. "Free parking" was barred here in October, before opening.
+    assert.doesNotMatch(html, /aggregateRating|Book now|minutes from|Scheduling is not open|not being scheduled/i);
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
     assert.ok(title && !titles.has(title), `${slug} needs a distinct title`);
     titles.add(title);
@@ -72,5 +74,24 @@ test('nearby-town visitor pages have distinct route help and one truthful clinic
     assert.ok(directionLinks.length, `${slug} needs a live directions link`);
     assert.ok(directionLinks.some((url) => url.searchParams.get('origin') === origin), `${slug} needs its town origin`);
     assert.ok(directionLinks.every((url) => url.searchParams.get('destination') === site.address.label), `${slug} must point to Suite B`);
+  }
+});
+
+test('location pages give real directions, distances and parking, with no prelaunch wording', async () => {
+  // December 24, 2026 (owner): distances and usual routes read from Google Maps on December 24;
+  // minutes are the December 11 midday readings. One location page carries all four towns.
+  const location = await output('merrillville/index.html');
+  const main = location.match(/<main[\s\S]*?<\/main>/)[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  for (const phrase of ['half a mile south of US 30', 'free parking lot on site', 'From Crown Point', 'From Schererville', 'From Hobart', 'From St. John', 'About 5 miles', 'About 7 miles', 'About 9 miles', 'About 8 miles', '93rd Avenue', 'check the live route before you leave']) {
+    assert.ok(main.includes(phrase), `location page includes ${phrase}`);
+  }
+  assert.doesNotMatch(main, /getting Apex Wellness ready|at launch\.|will be shared before appointments begin|coming soon/i);
+  for (const [path, phrases] of [
+    ['visit-from-crown-point/index.html', ['about 5 miles north', 'about 11 minutes', 'free parking lot']],
+    ['visit-from-schererville/index.html', ['about 7 miles', 'about 15 minutes', 'east on US 30 to Broadway', 'free parking lot']]
+  ]) {
+    const html = await output(path);
+    for (const phrase of phrases) assert.ok(html.includes(phrase), `${path} includes ${phrase}`);
+    assert.doesNotMatch(html, /coming[- ]soon|before appointments begin|remain to be confirmed|not publishing a single drive time/i, `${path} has no prelaunch wording`);
   }
 });

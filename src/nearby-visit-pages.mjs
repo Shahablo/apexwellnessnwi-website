@@ -35,9 +35,9 @@ export const nearbyVisitPages = Object.freeze({
     ]
   }),
   crownPoint: Object.freeze({
-    slug: '/visit-from-crown-point/', navLabel: 'From Crown Point', modified: '2026-11-16',
+    slug: '/visit-from-crown-point/', navLabel: 'From Crown Point', modified: '2026-12-24',
     title: 'From Crown Point to Apex Wellness | Merrillville Visit Details',
-    description: 'Crown Point visitors can find Apex Wellness at its one coming-soon Merrillville clinic on Broadway. Check a live route, current transit and opening updates.',
+    description: 'Crown Point visitors can find Apex Wellness at its one Merrillville clinic on Broadway. Check a live route, current transit and visit details.',
     eyebrow: 'For Crown Point neighbors',
     h1: 'Crown Point to Apex: find the right Broadway address.',
     intro: 'Broadway runs through Crown Point and toward Merrillville. Apex has one clinic farther north at 8550 Broadway, Suite B, Merrillville. Save the full address before your visit. Online booking is open.',

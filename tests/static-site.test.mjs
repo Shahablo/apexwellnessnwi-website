@@ -1456,7 +1456,9 @@ test("men's page names TRT, location sections show drive times, and the clinic s
 
   const ld = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   const clinic = ld.flatMap((doc) => doc['@graph'] || [doc]).find((node) => node['@type'] === 'MedicalClinic');
-  assert.ok(Array.isArray(clinic.areaServed) && clinic.areaServed.length === 9);
+  // Region, Merrillville, and one City for each of the seventeen towns with a visit page (December 24, 2026).
+  assert.ok(Array.isArray(clinic.areaServed) && clinic.areaServed.length === 19);
+  assert.ok(clinic.areaServed.some((area) => area['@type'] === 'City' && area.name === 'Valparaiso, IN'));
   assert.ok(clinic.areaServed.some((area) => area['@type'] === 'City' && area.name === 'Hobart, IN'));
   assert.equal(clinic.availableService.length, 6);
   for (const service of clinic.availableService) assert.match(service.url, /^https:\/\/apexwellnessnwi\.com\/[a-z-]+\/$/);

@@ -43,11 +43,30 @@ test('nearby-town visitor pages have distinct route help and one truthful clinic
   const townCases = [
     { path: 'visit-from-munster', origin: 'Munster, IN', unique: /Calumet Avenue connects Munster to the US 30 corridor/ },
     { path: 'visit-from-crown-point', origin: 'Crown Point, IN', unique: /Broadway Metro Express service through Crown Point and Merrillville/ },
-    { path: 'visit-from-schererville', origin: 'Schererville, IN', unique: /US 41\/US 30 crossroads/ }
+    { path: 'visit-from-schererville', origin: 'Schererville, IN', unique: /US 41\/US 30 crossroads/ },
+    // December 24, 2026 (owner): town pages out to about 15 miles. Each one is pinned to a fact that
+    // is true only of that town, read from Google Maps that day.
+    { path: 'visit-from-winfield', origin: 'Winfield, IN', unique: /west on 109th Avenue and 101st Avenue to Broadway/ },
+    { path: 'visit-from-st-john', origin: 'St. John, IN', unique: /east on 93rd Avenue to Broadway, then north/ },
+    { path: 'visit-from-hobart', origin: 'Hobart, IN', unique: /west on 61st Avenue to Broadway, then south past US 30/ },
+    { path: 'visit-from-griffith', origin: 'Griffith, IN', unique: /by way of Hendricks Street/ },
+    { path: 'visit-from-dyer', origin: 'Dyer, IN', unique: /US 30 east through Schererville to Broadway/ },
+    { path: 'visit-from-highland', origin: 'Highland, IN', unique: /Borman Expressway \(I-80\/94\) east and I-65 south into Merrillville/ },
+    { path: 'visit-from-gary', origin: 'Gary, IN', unique: /Broadway runs from downtown Gary south through Merrillville/ },
+    { path: 'visit-from-lake-station', origin: 'Lake Station, IN', unique: /joins I-65 south to Merrillville and finishes on Broadway/ },
+    { path: 'visit-from-cedar-lake', origin: 'Cedar Lake, IN', unique: /north on Cline Avenue before crossing east to Broadway/ },
+    { path: 'visit-from-valparaiso', origin: 'Valparaiso, IN', unique: /US 30 west into Merrillville and turns south on Broadway/ },
+    { path: 'visit-from-hebron', origin: 'Hebron, IN', unique: /US 231 to I-65 north and comes into Merrillville/ },
+    { path: 'visit-from-lowell', origin: 'Lowell, IN', unique: /north on State Road 55 and then Broadway to the clinic/ },
+    { path: 'visit-from-portage', origin: 'Portage, IN', unique: /starts on Central Avenue before joining I-65, and its typical range is wider/ },
+    { path: 'visit-from-hammond', origin: 'Hammond, IN', unique: /Borman traffic is the main variable/ }
   ];
   const location = await output('merrillville/index.html');
   const sitemap = await output('sitemap.xml');
   const titles = new Set();
+  const descriptions = new Set();
+  const h1s = new Set();
+  assert.equal(townCases.length, (sitemap.match(/\/visit-from-/g) || []).length, 'every town page in the sitemap is covered here');
 
   for (const { path, origin, unique } of townCases) {
     const html = await output(`${path}/index.html`);
@@ -62,7 +81,29 @@ test('nearby-town visitor pages have distinct route help and one truthful clinic
     assert.match(html, /href="\/merrillville\/"/);
     assert.match(html, unique);
     assert.match(html, /Online booking is open\./);
-    assert.doesNotMatch(html, /aggregateRating|Book now|free parking|minutes from|Scheduling is not open|not being scheduled/i);
+    // December 24, 2026 (owner): the free on-site parking lot is owner-confirmed and on the Google
+    // profile, so town pages may now say so. "Free parking" was barred here in October, before opening.
+    assert.doesNotMatch(html, /aggregateRating|Book now|minutes from|Scheduling is not open|not being scheduled/i);
+    // No town page may read as prelaunch, claim a local office, or name a medicine or an outcome.
+    const townMain = html.match(/<main[\s\S]*?<\/main>/)[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    assert.doesNotMatch(townMain, /coming[- ]soon|before visits begin|before appointments begin|future visit|no townwide drive time|remain to be confirmed/i, `${slug} has no prelaunch wording`);
+    // Care is named with the words in the live care page titles; no medicine, price, outcome or peptide wording.
+    assert.doesNotMatch(townMain, /semaglutide|tirzepatide|GLP-1|peptide|\$\d|guarantee|\bsafe\b|pounds|doctor|physician|Wajeeh|Atif/i, `${slug} names care without claims`);
+    const town = origin.replace(/, IN$/, '');
+    const townPattern = town.replace('.', '\\.');
+    assert.match(html, new RegExp(`<title>Weight Loss &amp; Hormone Care Near ${townPattern}, IN \\| Apex Wellness</title>`), `${slug} title names the care and the town`);
+    assert.match(html, new RegExp(`<h1[^>]*>Weight loss and hormone care near ${townPattern},`), `${slug} h1 names the care and the town`);
+    assert.match(townMain, /in-person medical weight loss, hormone care for men and women, and hair-loss care at one clinic in Merrillville/, `${slug} opens with what the clinic offers`);
+    assert.match(townMain, new RegExp(`Care you can drive to from ${townPattern}\\.`), `${slug} care heading`);
+    assert.match(townMain, /free parking lot/, `${slug} mentions parking`);
+    for (const href of ['/weight-management/', '/mens-hormone-health/', '/womens-midlife-care/', '/womens-hormone-replacement-therapy/', '/hair-loss-care/']) assert.ok(html.includes(`href="${href}"`), `${slug}: ${href}`);
+    const description = html.match(/<meta name="description" content="([^"]*)"/)[1].replaceAll('&amp;', '&');
+    assert.ok(description.length <= 160, `${slug} description is ${description.length} characters`);
+    assert.ok(!descriptions.has(description), `${slug} needs a distinct description`);
+    descriptions.add(description);
+    const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1];
+    assert.ok(!h1s.has(h1), `${slug} needs a distinct h1`);
+    h1s.add(h1);
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
     assert.ok(title && !titles.has(title), `${slug} needs a distinct title`);
     titles.add(title);
@@ -72,5 +113,24 @@ test('nearby-town visitor pages have distinct route help and one truthful clinic
     assert.ok(directionLinks.length, `${slug} needs a live directions link`);
     assert.ok(directionLinks.some((url) => url.searchParams.get('origin') === origin), `${slug} needs its town origin`);
     assert.ok(directionLinks.every((url) => url.searchParams.get('destination') === site.address.label), `${slug} must point to Suite B`);
+  }
+});
+
+test('location pages give real directions, distances and parking, with no prelaunch wording', async () => {
+  // December 24, 2026 (owner): distances and usual routes read from Google Maps on December 24;
+  // single minutes are the December 11 midday readings. The location page lists every town page.
+  const location = await output('merrillville/index.html');
+  const main = location.match(/<main[\s\S]*?<\/main>/)[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  for (const phrase of ['half a mile south of US 30', 'free parking lot on site', 'From Crown Point', 'From Schererville', 'From Winfield', 'From St. John', 'From Hobart', 'From Griffith', 'From Dyer', 'From Highland', 'From Gary', 'From Lake Station', 'From Cedar Lake', 'From Munster', 'From Valparaiso', 'From Hebron', 'From Lowell', 'From Portage', 'From Hammond', 'About 5 miles', 'About 7 miles', 'About 9 miles', 'About 8 miles', 'About 15 miles', '93rd Avenue', 'check the live route before you leave']) {
+    assert.ok(main.includes(phrase), `location page includes ${phrase}`);
+  }
+  assert.doesNotMatch(main, /getting Apex Wellness ready|at launch\.|will be shared before appointments begin|coming soon/i);
+  for (const [path, phrases] of [
+    ['visit-from-crown-point/index.html', ['about 5 miles north', 'about 11 minutes', 'free parking lot']],
+    ['visit-from-schererville/index.html', ['about 7 miles', 'about 15 minutes', 'east on US 30 to Broadway', 'free parking lot']]
+  ]) {
+    const html = await output(path);
+    for (const phrase of phrases) assert.ok(html.includes(phrase), `${path} includes ${phrase}`);
+    assert.doesNotMatch(html, /coming[- ]soon|before appointments begin|remain to be confirmed|not publishing a single drive time/i, `${path} has no prelaunch wording`);
   }
 });

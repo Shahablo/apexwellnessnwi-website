@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 
 import { pages, site } from "../src/content.mjs";
 import { nearbyDriveTimes, visitDetails } from "../src/visit-details.mjs";
+import { nearbyTownCards } from "../src/nearby-visit-pages.mjs";
 import { bookingStatus, callForPricing, clinicHours, grandOpeningOffer, openingDay, clinicPhone } from "../src/clinic-facts.mjs";
 import { bookOnlineUrl, bookingFrameOrigin, bookingFrameUrl, schedulingUrl } from "../src/visit-planner.mjs";
 import { blogPosts } from "../src/blog-posts.mjs";
@@ -200,7 +201,9 @@ function pageJsonLd(page) {
       areaServed: [
         { "@type": "AdministrativeArea", name: site.region },
         { "@type": "City", name: `${site.address.addressLocality}, ${site.address.addressRegion}` },
-        ...nearbyDriveTimes.rows.map((row) => ({ "@type": "City", name: `${row.town}, ${site.address.addressRegion}` })),
+        // December 24, 2026: plus every town that has its own visit page.
+        ...[...new Set([...nearbyDriveTimes.rows.map((row) => row.town), ...nearbyTownCards.map((card) => card.title.replace(/^From /, ''))])]
+          .map((town) => ({ "@type": "City", name: `${town}, ${site.address.addressRegion}` })),
       ],
       availableService: ['weight-management', 'mens-hormone-health', 'womens-midlife-care', 'womens-hormone-replacement-therapy', 'hair-loss-care', 'peptide-therapy']
         .filter((key) => pages[key])
@@ -570,7 +573,7 @@ function renderSection(section, index) {
 
   switch (section.type) {
     case 'linkCards':
-      return `<section class="section planning-section" aria-labelledby="${id}"><div class="container">${headingMarkup(section, id)}${planningLinksMarkup(section.items)}</div></section>`;
+      return `<section class="section planning-section" aria-labelledby="${id}"><div class="container">${headingMarkup(section, id)}${planningLinksMarkup(section.items)}${section.note ? `<p class="quiet-note">${escapeHtml(section.note)}</p>` : ''}</div></section>`;
 
     case 'locationDetails':
       return `<section class="section location-details" aria-labelledby="${id}"><div class="container editorial-row">
@@ -741,7 +744,8 @@ function renderBlogIndex(page) {
 }
 
 // "Coming from nearby" (owner, December 11, 2026): one honest service-area block with drive times,
-// shown on the home location section and the Merrillville page. Not separate town pages.
+// shown on the home location section and the Merrillville page. December 24, 2026 (owner): town
+// pages now exist out to about 15 miles (src/nearby-visit-pages.mjs); rows with an href link to them.
 function renderNearbyDrives() {
   const rows = nearbyDriveTimes.rows.map((row) => `<li>${row.href ? `<a href="${escapeHtml(row.href)}">${escapeHtml(row.town)}</a>` : `<span>${escapeHtml(row.town)}</span>`}<span class="nearby-minutes">about ${row.minutes} minutes</span></li>`).join('');
   return `<div class="nearby-drives"><h3>Coming from nearby</h3><ul>${rows}</ul><p class="quiet-note">Typical midday drive times to ${escapeHtml(site.address.streetAddress)} from Google Maps, checked ${escapeHtml(nearbyDriveTimes.checked)}. Check the live route before you leave.</p></div>`;

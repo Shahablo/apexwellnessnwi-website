@@ -570,7 +570,7 @@ function renderSection(section, index) {
 
   switch (section.type) {
     case 'linkCards':
-      return `<section class="section planning-section" aria-labelledby="${id}"><div class="container">${headingMarkup(section, id)}${planningLinksMarkup(section.items)}</div></section>`;
+      return `<section class="section planning-section" aria-labelledby="${id}"><div class="container">${headingMarkup(section, id)}${planningLinksMarkup(section.items)}${section.note ? `<p class="quiet-note">${escapeHtml(section.note)}</p>` : ''}</div></section>`;
 
     case 'locationDetails':
       return `<section class="section location-details" aria-labelledby="${id}"><div class="container editorial-row">
@@ -741,7 +741,8 @@ function renderBlogIndex(page) {
 }
 
 // "Coming from nearby" (owner, December 11, 2026): one honest service-area block with drive times,
-// shown on the home location section and the Merrillville page. Not separate town pages.
+// shown on the home location section and the Merrillville page. December 24, 2026 (owner): town
+// pages now exist out to about 15 miles (src/nearby-visit-pages.mjs); rows with an href link to them.
 function renderNearbyDrives() {
   const rows = nearbyDriveTimes.rows.map((row) => `<li>${row.href ? `<a href="${escapeHtml(row.href)}">${escapeHtml(row.town)}</a>` : `<span>${escapeHtml(row.town)}</span>`}<span class="nearby-minutes">about ${row.minutes} minutes</span></li>`).join('');
   return `<div class="nearby-drives"><h3>Coming from nearby</h3><ul>${rows}</ul><p class="quiet-note">Typical midday drive times to ${escapeHtml(site.address.streetAddress)} from Google Maps, checked ${escapeHtml(nearbyDriveTimes.checked)}. Check the live route before you leave.</p></div>`;

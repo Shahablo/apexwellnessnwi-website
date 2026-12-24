@@ -136,9 +136,8 @@ export const pages = Object.freeze({
   'open-house': openHousePage,
   'open-house-fb': openHouseFacebookPage,
   merrillville: merrillvillePage,
-  'visit-from-munster': nearbyVisitPages.munster,
-  'visit-from-crown-point': nearbyVisitPages.crownPoint,
-  'visit-from-schererville': nearbyVisitPages.schererville,
+  // Every town page, keyed by its slug (visit-from-munster, visit-from-hobart and so on).
+  ...Object.fromEntries(Object.values(nearbyVisitPages).map((page) => [page.slug.slice(1, -1), page])),
   home: {
     slug: '/',
     navLabel: 'Home',

@@ -43,11 +43,26 @@ test('nearby-town visitor pages have distinct route help and one truthful clinic
   const townCases = [
     { path: 'visit-from-munster', origin: 'Munster, IN', unique: /Calumet Avenue connects Munster to the US 30 corridor/ },
     { path: 'visit-from-crown-point', origin: 'Crown Point, IN', unique: /Broadway Metro Express service through Crown Point and Merrillville/ },
-    { path: 'visit-from-schererville', origin: 'Schererville, IN', unique: /US 41\/US 30 crossroads/ }
+    { path: 'visit-from-schererville', origin: 'Schererville, IN', unique: /US 41\/US 30 crossroads/ },
+    // December 24, 2026 (owner): town pages out to about 15 miles. Each one is pinned to a fact that
+    // is true only of that town, read from Google Maps that day.
+    { path: 'visit-from-winfield', origin: 'Winfield, IN', unique: /west on 109th Avenue and 101st Avenue to Broadway/ },
+    { path: 'visit-from-st-john', origin: 'St. John, IN', unique: /east on 93rd Avenue to Broadway, then north/ },
+    { path: 'visit-from-hobart', origin: 'Hobart, IN', unique: /west on 61st Avenue to Broadway, then south past US 30/ },
+    { path: 'visit-from-griffith', origin: 'Griffith, IN', unique: /by way of Hendricks Street/ },
+    { path: 'visit-from-dyer', origin: 'Dyer, IN', unique: /US 30 east through Schererville to Broadway/ },
+    { path: 'visit-from-highland', origin: 'Highland, IN', unique: /Borman Expressway \(I-80\/94\) east and I-65 south into Merrillville/ },
+    { path: 'visit-from-gary', origin: 'Gary, IN', unique: /Broadway runs from downtown Gary south through Merrillville/ },
+    { path: 'visit-from-lake-station', origin: 'Lake Station, IN', unique: /joins I-65 south to Merrillville and finishes on Broadway/ },
+    { path: 'visit-from-cedar-lake', origin: 'Cedar Lake, IN', unique: /north on Cline Avenue before crossing east to Broadway/ },
+    { path: 'visit-from-valparaiso', origin: 'Valparaiso, IN', unique: /US 30 west into Merrillville and turns south on Broadway/ }
   ];
   const location = await output('merrillville/index.html');
   const sitemap = await output('sitemap.xml');
   const titles = new Set();
+  const descriptions = new Set();
+  const h1s = new Set();
+  assert.equal(townCases.length, (sitemap.match(/\/visit-from-/g) || []).length, 'every town page in the sitemap is covered here');
 
   for (const { path, origin, unique } of townCases) {
     const html = await output(`${path}/index.html`);
@@ -65,6 +80,20 @@ test('nearby-town visitor pages have distinct route help and one truthful clinic
     // December 24, 2026 (owner): the free on-site parking lot is owner-confirmed and on the Google
     // profile, so town pages may now say so. "Free parking" was barred here in October, before opening.
     assert.doesNotMatch(html, /aggregateRating|Book now|minutes from|Scheduling is not open|not being scheduled/i);
+    // No town page may read as prelaunch, claim a local office, or name a medicine or an outcome.
+    const townMain = html.match(/<main[\s\S]*?<\/main>/)[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    assert.doesNotMatch(townMain, /coming[- ]soon|before visits begin|before appointments begin|future visit|no townwide drive time|remain to be confirmed/i, `${slug} has no prelaunch wording`);
+    assert.doesNotMatch(townMain, /semaglutide|tirzepatide|GLP-1|testosterone|guarantee|\bsafe\b|pounds|doctor|physician|Wajeeh|Atif/i, `${slug} stays a directions page`);
+    assert.match(townMain, /free parking lot/, `${slug} mentions parking`);
+    assert.match(townMain, /What you can come in for\./, `${slug} links the care pages`);
+    for (const href of ['/weight-management/', '/mens-hormone-health/', '/womens-midlife-care/', '/hair-loss-care/']) assert.ok(html.includes(`href="${href}"`), `${slug}: ${href}`);
+    const description = html.match(/<meta name="description" content="([^"]*)"/)[1].replaceAll('&amp;', '&');
+    assert.ok(description.length <= 160, `${slug} description is ${description.length} characters`);
+    assert.ok(!descriptions.has(description), `${slug} needs a distinct description`);
+    descriptions.add(description);
+    const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1];
+    assert.ok(!h1s.has(h1), `${slug} needs a distinct h1`);
+    h1s.add(h1);
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
     assert.ok(title && !titles.has(title), `${slug} needs a distinct title`);
     titles.add(title);
@@ -79,10 +108,10 @@ test('nearby-town visitor pages have distinct route help and one truthful clinic
 
 test('location pages give real directions, distances and parking, with no prelaunch wording', async () => {
   // December 24, 2026 (owner): distances and usual routes read from Google Maps on December 24;
-  // minutes are the December 11 midday readings. One location page carries all four towns.
+  // single minutes are the December 11 midday readings. The location page lists every town page.
   const location = await output('merrillville/index.html');
   const main = location.match(/<main[\s\S]*?<\/main>/)[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-  for (const phrase of ['half a mile south of US 30', 'free parking lot on site', 'From Crown Point', 'From Schererville', 'From Hobart', 'From St. John', 'About 5 miles', 'About 7 miles', 'About 9 miles', 'About 8 miles', '93rd Avenue', 'check the live route before you leave']) {
+  for (const phrase of ['half a mile south of US 30', 'free parking lot on site', 'From Crown Point', 'From Schererville', 'From Winfield', 'From St. John', 'From Hobart', 'From Griffith', 'From Dyer', 'From Highland', 'From Gary', 'From Lake Station', 'From Cedar Lake', 'From Munster', 'From Valparaiso', 'About 5 miles', 'About 7 miles', 'About 9 miles', 'About 8 miles', 'About 15 miles', '93rd Avenue', 'check the live route before you leave']) {
     assert.ok(main.includes(phrase), `location page includes ${phrase}`);
   }
   assert.doesNotMatch(main, /getting Apex Wellness ready|at launch\.|will be shared before appointments begin|coming soon/i);

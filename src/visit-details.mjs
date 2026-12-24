@@ -1,3 +1,4 @@
+import { nearbyTownCards } from './nearby-visit-pages.mjs';
 import { bookingStatus, callForPricing, clinicPhone } from './clinic-facts.mjs';
 
 // Owner-confirmed October 25 launch format. Online booking and clinic hours were
@@ -37,18 +38,10 @@ export const merrillvillePage = Object.freeze({
     // location page. Distances and usual routes read from Google Maps directions on December 24, 2026
     // (town center to the clinic); minutes are the December 11 midday readings in nearbyDriveTimes.
     // Free on-site parking is owner-confirmed (December 2026). No new town pages.
-    { type: 'options', heading: 'Getting here from nearby towns.', eyebrow: 'Directions', items: [
-      { title: 'From Crown Point', body: 'About 5 miles and about 11 minutes. Most routes head north on Main Street or Broadway (State Road 53) and reach the clinic before US 30.' },
-      { title: 'From Schererville', body: 'About 7 miles and about 15 minutes. Take US 30 east to Broadway, turn south, and the clinic is about half a mile down.' },
-      { title: 'From Hobart', body: 'About 9 miles and about 18 minutes. The usual routes run west on 61st Avenue or on 81st Avenue (US 30), then south on Broadway.' },
-      { title: 'From St. John', body: 'About 8 miles and about 19 minutes. The usual route runs east on 93rd Avenue to Broadway, then north to the clinic.' }
-    ], note: 'Distances and usual routes are from Google Maps, checked December 2026, measured from each town center. Traffic and roadwork change, so check the live route before you leave.' },
+    // December 24, 2026 (owner): town pages now run out to about 15 miles. One list, nearest first,
+    // built from the town pages themselves so the two never disagree.
+    { type: 'linkCards', heading: 'Getting here from nearby towns.', eyebrow: 'Directions', items: nearbyTownCards, note: 'Distances and usual routes are from Google Maps, checked December 2026, measured from each town center. Minutes are typical midday readings. Traffic and roadwork change, so check the live route before you leave.' },
     { type: 'detail', heading: 'One Merrillville location. Part of Northwest Indiana.', eyebrow: 'Our community', body: 'Our clinic is in Merrillville, with care intended for adults from Crown Point, Schererville, Munster, Dyer, St. John, Highland, Hobart and surrounding Northwest Indiana communities. These are nearby communities we hope to serve, not additional Apex locations.' },
-    { type: 'linkCards', heading: 'Coming from a nearby town?', eyebrow: 'Plan the trip', items: [
-      { title: 'From Munster', body: 'Start with the Calumet Avenue and US 30 connection, then check the live route to Suite B.', href: '/visit-from-munster/', label: 'Plan from Munster' },
-      { title: 'From Crown Point', body: 'Find the right Broadway address and check driving or current transit information.', href: '/visit-from-crown-point/', label: 'Plan from Crown Point' },
-      { title: 'From Schererville', body: 'Compare directions from the US 41/US 30 crossroads or downtown before you go.', href: '/visit-from-schererville/', label: 'Plan from Schererville' }
-    ] },
     { type: 'linkCards', heading: 'Explore our care.', eyebrow: 'Four areas of care', items: [
       { title: 'Weight & metabolic care', body: 'Read about the approach to medical weight management.', href: '/weight-management/', label: 'Explore weight care' },
       { title: 'Men’s hormone health', body: 'Read about the approach to hormone evaluation.', href: '/mens-hormone-health/', label: 'Explore men’s care' },
@@ -73,10 +66,10 @@ export const nearbyDriveTimes = Object.freeze({
   rows: Object.freeze([
     { town: 'Crown Point', minutes: 11, href: '/visit-from-crown-point/' },
     { town: 'Schererville', minutes: 15, href: '/visit-from-schererville/' },
-    { town: 'Hobart', minutes: 18 },
-    { town: 'St. John', minutes: 19 },
-    { town: 'Griffith', minutes: 22 },
-    { town: 'Highland', minutes: 23 },
+    { town: 'Hobart', minutes: 18, href: '/visit-from-hobart/' },
+    { town: 'St. John', minutes: 19, href: '/visit-from-st-john/' },
+    { town: 'Griffith', minutes: 22, href: '/visit-from-griffith/' },
+    { town: 'Highland', minutes: 23, href: '/visit-from-highland/' },
     { town: 'Munster', minutes: 25, href: '/visit-from-munster/' },
   ]),
 });

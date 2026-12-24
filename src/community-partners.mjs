@@ -8,25 +8,29 @@ import { clinicPhone } from './clinic-facts.mjs';
 // - A link is added only when the address is confirmed by the partner or the owner. Leave
 //   href off rather than guess one.
 // To add a partner, add one entry to communityPartners. The page and its tests pick it up.
+// Website addresses supplied by the owner on December 24, 2026 and read the same day to confirm
+// each one is the right business. Names are spelled the way each business spells its own.
 export const communityPartners = Object.freeze([
   {
-    name: 'Pursuit PT',
+    name: 'PursuitPT',
     town: 'Crown Point',
-    body: 'A physical therapy clinic in Crown Point. Dr. Nicole Gray, PT, DPT, joined our December 19 open house to answer pain and injury questions.',
-    href: 'https://www.instagram.com/pursuitptnwi/',
-    label: 'Pursuit PT on Instagram'
+    body: 'A physical therapy practice with offices in Crown Point, St. John, Munster and Valparaiso. Dr. Nicole Gray, PT, DPT, joined our December 19 open house to answer pain and injury questions.',
+    href: 'https://pursuitptin.com/',
+    label: 'Visit PursuitPT'
   },
   {
     name: 'Revolution Fitness',
     town: 'Crown Point',
-    body: 'A training studio in Crown Point owned by trainer Steph Maderas, who joined our December 19 open house for a fitness Q&A.'
+    body: 'A small group and personal training studio that has served Crown Point since 2014. Owner and trainer Steph Maderas joined our December 19 open house for a fitness Q&A.',
+    href: 'https://revolutionfitness219.com/',
+    label: 'Visit Revolution Fitness'
   },
   {
     name: 'Sisterhood Social Co.',
     town: 'Northwest Indiana',
-    body: 'A women’s community that hosts wellness events around the Region. Apex is a sponsor of Reset Fest on January 10, 2027.',
-    href: 'https://www.instagram.com/sisterhoodsocial.co/',
-    label: 'Sisterhood Social on Instagram'
+    body: 'A women-led wellness nonprofit for Northwest Indiana and Chicagoland. Apex is a sponsor of Reset Fest on January 10, 2027.',
+    href: 'https://sisterhoodsocial.co/',
+    label: 'Visit Sisterhood Social Co.'
   }
 ]);
 

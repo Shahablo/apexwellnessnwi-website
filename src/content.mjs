@@ -2,6 +2,7 @@ import { womensHrtPage } from './womens-hrt-page.mjs';
 import { hormoneCareHubPage } from './hormone-care-hub.mjs';
 import { peptidePages } from './peptide-pages.mjs';
 import { merrillvillePage, visitDetails } from './visit-details.mjs';
+import { communityPartnersPage } from './community-partners.mjs';
 import { visitPlannerPage } from './visit-planner.mjs';
 import { nearbyVisitPages } from './nearby-visit-pages.mjs';
 import { bookingAdPages } from './booking-pages.mjs';
@@ -69,6 +70,7 @@ export const site = Object.freeze({
     { label: 'From Munster', href: '/visit-from-munster/', section: 'nearby' },
     { label: 'From Crown Point', href: '/visit-from-crown-point/', section: 'nearby' },
     { label: 'From Schererville', href: '/visit-from-schererville/', section: 'nearby' },
+    { label: 'Community Partners', href: '/community-partners/' },
     { label: 'About', href: '/about/' },
     { label: 'Blog', href: '/blog/' },
     { label: 'FAQ', href: '/faq/' }
@@ -136,6 +138,7 @@ export const pages = Object.freeze({
   'open-house': openHousePage,
   'open-house-fb': openHouseFacebookPage,
   merrillville: merrillvillePage,
+  'community-partners': communityPartnersPage,
   // Every town page, keyed by its slug (visit-from-munster, visit-from-hobart and so on).
   ...Object.fromEntries(Object.values(nearbyVisitPages).map((page) => [page.slug.slice(1, -1), page])),
   home: {

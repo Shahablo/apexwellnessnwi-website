@@ -21,7 +21,7 @@ export const communityPartners = Object.freeze([
   {
     name: 'Revolution Fitness',
     town: 'Crown Point',
-    body: 'A small group and personal training studio that has served Crown Point since 2014. Owner and trainer Steph Maderas joined our December 19 open house for a fitness Q&A.',
+    body: 'Led by owner and head coach Steph Maderas, Revolution Fitness offers small-group and semi-private personal training in Crown Point. What stood out to us at our December 19 open house was how much time Steph took to explain each person’s InBody results, answer questions and help them understand their next steps. She brings that same thoughtful, education-first approach to coaching: meeting you where you are, helping you build confidence, and challenging you to become the strongest version of yourself.',
     href: 'https://revolutionfitness219.com/',
     label: 'Visit Revolution Fitness'
   },
@@ -35,7 +35,7 @@ export const communityPartners = Object.freeze([
 ]);
 
 export const communityPartnersPage = Object.freeze({
-  slug: '/community-partners/', navLabel: 'Community Partners', modified: '2026-12-24',
+  slug: '/community-partners/', navLabel: 'Community Partners', modified: '2026-12-29',
   title: 'Community Partners in Northwest Indiana | Apex Wellness',
   description: 'The local gyms, studios, clinics and community groups Apex Wellness in Merrillville works with, and how a Northwest Indiana business can partner with us.',
   eyebrow: 'Community partners',

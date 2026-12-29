@@ -572,6 +572,14 @@ function renderSection(section, index) {
   const alternatingClass = index % 2 ? " section-alt" : "";
 
   switch (section.type) {
+    case 'partnerProfiles':
+      return `<section class="section planning-section" aria-labelledby="${id}"><div class="container">${headingMarkup(section, id)}
+        <div class="partner-profiles">${section.profiles.map((partner) => `<article class="partner-profile${partner.gallery?.length ? ' partner-profile-with-gallery' : ''}">
+          <div class="partner-profile-copy"><p class="eyebrow">${escapeHtml(partner.town)}</p><h3>${escapeHtml(partner.name)}</h3><p>${escapeHtml(partner.body)}</p>${partner.href ? `<a class="text-link" href="${escapeHtml(partner.href)}">${escapeHtml(partner.label)} <span class="arrow" aria-hidden="true"></span></a>` : ''}</div>
+          ${partner.gallery?.length ? `<figure class="partner-gallery"><div class="partner-gallery-grid">${partner.gallery.map((photo) => `<img data-photo-kind="documentary" src="${escapeHtml(assetUrl(`images/${photo.file}`))}" width="${photo.width}" height="${photo.height}" alt="${escapeHtml(photo.alt)}" loading="lazy" decoding="async">`).join('')}</div><figcaption>Photos courtesy of ${escapeHtml(partner.name)}.</figcaption></figure>` : ''}
+        </article>`).join('')}</div>
+      </div></section>`;
+
     case 'linkCards':
       return `<section class="section planning-section" aria-labelledby="${id}"><div class="container">${headingMarkup(section, id)}${planningLinksMarkup(section.items)}${section.note ? `<p class="quiet-note">${escapeHtml(section.note)}</p>` : ''}</div></section>`;
 

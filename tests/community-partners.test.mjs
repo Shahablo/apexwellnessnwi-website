@@ -28,7 +28,16 @@ test('community partners page lists each partner factually and makes no medical 
     if (partner.href) assert.ok(main.includes(`href="${partner.href}"`), `${partner.name} link is rendered`);
   }
   assert.doesNotMatch(main, /href="undefined"|href=""/);
-  assert.match(text, /A listing here is not a medical endorsement by either business\./);
+  assert.doesNotMatch(text, /A listing here is not a medical endorsement by either business\./);
+  assert.match(text, /Care decisions stay between each patient and our nurse practitioner/);
+  assert.match(main, /class="partner-profile partner-profile-with-gallery"/);
+  assert.match(main, /Photos courtesy of Revolution Fitness/);
+  for (const photo of communityPartners[0].gallery) {
+    assert.ok(photo.alt && photo.width && photo.height);
+    assert.ok(main.includes(photo.file), `Gallery renders ${photo.file}`);
+    assert.ok((await readFile(new URL(`../public/assets/images/${photo.file}`, import.meta.url))).length > 1000);
+  }
+  assert.equal(communityPartners[0].gallery.length, 3);
   assert.match(text, /8550 Broadway, Suite B/);
   // No offers, prices, medicines, outcomes, referral language or excluded names.
   assert.doesNotMatch(text, /\$\d|free |complimentary|discount|B12|semaglutide|tirzepatide|GLP-1|testosterone|peptide|guarantee|\bsafe\b|referral|recommended by|doctor|physician|Wajeeh|Atif|coming soon/i);

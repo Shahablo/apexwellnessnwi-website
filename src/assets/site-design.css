@@ -772,3 +772,17 @@ body:not(.page-home) .planning-links{margin-top:1rem}
 .nearby-drives li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--color-border);font-size:.98rem}
 .nearby-drives .nearby-minutes{color:var(--color-muted);white-space:nowrap}
 .nearby-drives .quiet-note{margin-top:.7rem;font-size:.82rem}
+
+/* The community partner feature keeps editorial copy and compact action photos side by side. */
+.partner-profiles{margin-top:2rem;display:grid;gap:2rem}
+.partner-profile{border-top:2px solid var(--color-accent);padding:1.7rem 0 0;display:grid;gap:1.6rem;align-items:start}
+.partner-profile-with-gallery{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem)}
+.partner-profile-copy{min-width:0}
+.partner-profile-copy h3{margin:.2rem 0 1rem;font-size:clamp(2rem,3vw,2.6rem);line-height:1.1}
+.partner-profile-copy p:not(.eyebrow){margin-bottom:1.3rem;font-size:1.05rem;line-height:1.75}
+.partner-gallery{margin:0;min-width:0}
+.partner-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.partner-gallery-grid img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:.45rem}
+.partner-gallery-grid img:nth-child(3):last-child{grid-column:1/-1;aspect-ratio:16/9;object-position:center 60%}
+.partner-gallery figcaption{font-size:.78rem;margin:.55rem 0 0;line-height:1.4;text-align:right}
+@media(max-width:48rem){.partner-profile-with-gallery{grid-template-columns:minmax(0,1fr);gap:1.25rem}.partner-gallery-grid{gap:.5rem}}

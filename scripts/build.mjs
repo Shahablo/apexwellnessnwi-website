@@ -452,7 +452,7 @@ function relatedReadingMarkup(page) {
 }
 
 function planningLinksMarkup(items) {
-  return `<ul class="planning-links">${items.map((item) => `<li><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.body)}</p><a class="text-link" href="${escapeHtml(item.href)}">${escapeHtml(item.label)} <span class="arrow" aria-hidden="true"></span></a></li>`).join('')}</ul>`;
+  return `<ul class="planning-links">${items.map((item) => `<li><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.body)}</p>${item.href ? `<a class="text-link" href="${escapeHtml(item.href)}">${escapeHtml(item.label)} <span class="arrow" aria-hidden="true"></span></a>` : ''}</li>`).join('')}</ul>`;
 }
 
 function renderCareDetails(page) {

@@ -22,8 +22,12 @@ import { menopauseVisitArticle } from './menopause-visit-article.mjs';
 import { peptideGuideArticles } from './peptide-guide-articles.mjs';
 import { peptideTherapyExplainedArticle } from './peptide-therapy-explained-article.mjs';
 import { hairLossCausesArticle } from './hair-loss-causes-article.mjs';
+import { lowTestosteroneSymptomsArticle } from './low-testosterone-symptoms-article.mjs';
+import { newYearResolutionsArticle } from './new-year-resolutions-article.mjs';
 
 export const blogPosts = Object.freeze([
+  newYearResolutionsArticle,
+  lowTestosteroneSymptomsArticle,
   hairLossCausesArticle,
   peptideTherapyExplainedArticle,
   menopauseVisitArticle,

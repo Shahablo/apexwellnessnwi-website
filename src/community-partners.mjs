@@ -10,27 +10,14 @@ import { clinicPhone } from './clinic-facts.mjs';
 // To add a partner, add one entry to communityPartners. The page and its tests pick it up.
 // Website addresses supplied by the owner on December 24, 2026 and read the same day to confirm
 // each one is the right business. Names are spelled the way each business spells its own.
+// Other prospective partners are held until their permission is confirmed.
 export const communityPartners = Object.freeze([
-  {
-    name: 'PursuitPT',
-    town: 'Crown Point',
-    body: 'A physical therapy practice with offices in Crown Point, St. John, Munster and Valparaiso. Dr. Nicole Gray, PT, DPT, joined our December 19 open house to answer pain and injury questions.',
-    href: 'https://pursuitptin.com/',
-    label: 'Visit PursuitPT'
-  },
   {
     name: 'Revolution Fitness',
     town: 'Crown Point',
     body: 'Led by owner and head coach Steph Maderas, Revolution Fitness offers small-group and semi-private personal training in Crown Point. What stood out to us at our December 19 open house was how much time Steph took to explain each person’s InBody results, answer questions and help them understand their next steps. She brings that same thoughtful, education-first approach to coaching: meeting you where you are, helping you build confidence, and challenging you to become the strongest version of yourself.',
     href: 'https://revolutionfitness219.com/',
     label: 'Visit Revolution Fitness'
-  },
-  {
-    name: 'Sisterhood Social Co.',
-    town: 'Northwest Indiana',
-    body: 'A women-led wellness nonprofit for Northwest Indiana and Chicagoland. Apex is a sponsor of Reset Fest on January 10, 2027.',
-    href: 'https://sisterhoodsocial.co/',
-    label: 'Visit Sisterhood Social Co.'
   }
 ]);
 
@@ -40,7 +27,7 @@ export const communityPartnersPage = Object.freeze({
   description: 'The local gyms, studios, clinics and community groups Apex Wellness in Merrillville works with, and how a Northwest Indiana business can partner with us.',
   eyebrow: 'Community partners',
   h1: 'Good neighbors make a better clinic.',
-  intro: 'Apex Wellness is a locally owned clinic in Merrillville, and we like working with the businesses around us. These are the neighbors we have teamed up with so far.',
+  intro: 'Apex Wellness is a locally owned clinic in Merrillville, and we like working with the businesses around us. Meet our featured community partner.',
   heroImage: 'behindWindow',
   cta: { label: 'Partner with us', href: 'mailto:hello@apexwellnessnwi.com?subject=Community%20partnership' },
   secondaryCta: { label: 'See our location', href: '/merrillville/' },

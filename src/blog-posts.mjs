@@ -24,8 +24,10 @@ import { peptideTherapyExplainedArticle } from './peptide-therapy-explained-arti
 import { hairLossCausesArticle } from './hair-loss-causes-article.mjs';
 import { lowTestosteroneSymptomsArticle } from './low-testosterone-symptoms-article.mjs';
 import { newYearResolutionsArticle } from './new-year-resolutions-article.mjs';
+import { winterWalkingLakeCountyArticle } from './winter-walking-lake-county-article.mjs';
 
 export const blogPosts = Object.freeze([
+  winterWalkingLakeCountyArticle,
   newYearResolutionsArticle,
   lowTestosteroneSymptomsArticle,
   hairLossCausesArticle,

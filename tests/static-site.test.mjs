@@ -42,9 +42,10 @@ test('personal-goals release preserves the nonmedical version with October 12 st
   assert.equal(personalGoalsArticle.sections.find(s => s.heading === 'Make a note you can use').bullets.length, 6);
   assert.match(JSON.stringify(personalGoalsArticle), /8550 Broadway, Suite B/);
   assert.doesNotMatch(JSON.stringify(personalGoalsArticle), /8560|medically reviewed by|guaranteed|—/i);
-  for (const slug of ['/blog/glp-1-weight-loss-expectations-side-effects/', '/blog/weight-loss-plateau-what-to-track/']) {
-    assert.equal(blogPosts.find(post => post.slug === slug).status, 'draft');
-  }
+  // The GLP-1 article was rechecked, rewritten and released on January 1, 2027 under the December 6, 2026 standing approval.
+  // The plateau article stays a draft until its own run.
+  assert.equal(blogPosts.find(post => post.slug === '/blog/glp-1-weight-loss-expectations-side-effects/').status, 'published');
+  assert.equal(blogPosts.find(post => post.slug === '/blog/weight-loss-plateau-what-to-track/').status, 'draft');
 });
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
